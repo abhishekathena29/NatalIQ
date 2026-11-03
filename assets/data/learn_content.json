@@ -22,9 +22,18 @@
           "Gentle takeaway: Your body is doing demanding work. Regular meals, flexible expectations, and food choices that work for you are a better foundation than the pressure to “eat perfectly.”"
         ],
         "sources": [
-          "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Nutrients (2021). Used for pregnancy physiology, including plasma-volume expansion, cardiovascular changes, oxygen demand, and nutrient requirements.",
-          "NHS Inform. “Eating well in pregnancy.” Used for practical UK pregnancy nutrition information.",
-          "NICE. “Antenatal care: recommendations.” Used for the recommendation that pregnancy information should include nutrition and diet in a personalised, non-judgemental way."
+          {
+            "text": "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Nutrients (2021). Used for pregnancy physiology, including plasma-volume expansion, cardiovascular changes, oxygen demand, and nutrient requirements.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7926714/"
+          },
+          {
+            "text": "NHS Inform. “Eating well in pregnancy.” Used for practical UK pregnancy nutrition information.",
+            "url": "https://www.nhsinform.scot/ready-steady-baby/pregnancy/looking-after-yourself-and-your-baby/eating-well-in-pregnancy/"
+          },
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Used for the recommendation that pregnancy information should include nutrition and diet in a personalised, non-judgemental way.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          }
         ],
         "extras": []
       },
@@ -47,9 +56,18 @@
           "A healthcare professional can give individual advice if there are concerns about diet, weight change, nausea, anaemia, diabetes, or an eating disorder."
         ],
         "sources": [
-          "Murphy MM, et al. “Adequacy and Sources of Protein Intake among Pregnant Women in the United States, NHANES 2003–2012.” Nutrients (2021). Used for pregnancy protein requirements and protein-source data.",
-          "NHS. “Vegetarian or vegan and pregnant.” Used for plant-based protein, fortified foods, and pregnancy nutrition considerations.",
-          "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Used for broader pregnancy-nutrition context."
+          {
+            "text": "Murphy MM, et al. “Adequacy and Sources of Protein Intake among Pregnant Women in the United States, NHANES 2003–2012.” Nutrients (2021). Used for pregnancy protein requirements and protein-source data.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7997328/"
+          },
+          {
+            "text": "NHS. “Vegetarian or vegan and pregnant.” Used for plant-based protein, fortified foods, and pregnancy nutrition considerations.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/vegetarian-or-vegan-and-pregnant/"
+          },
+          {
+            "text": "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Used for broader pregnancy-nutrition context.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7926714/"
+          }
         ],
         "extras": [
           {
@@ -84,10 +102,22 @@
           "Gentle takeaway: Iron and folate are not about getting every meal “right.” They are steady, everyday nutrients that support your body while it is doing a remarkable amount of work."
         ],
         "sources": [
-          "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Used for iron and folate requirements and discussion of iron deficiency.",
-          "Leeds Teaching Hospitals NHS Trust. “Food and activity support for a healthy pregnancy.” Used for folic-acid guidance before pregnancy and during the first 12 weeks.",
-          "Health Service Executive. “Healthy eating during pregnancy.” Used for food sources and information about tea/coffee and iron absorption.",
-          "NICE. “Antenatal care: recommendations.” Used for routine antenatal blood testing."
+          {
+            "text": "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Used for iron and folate requirements and discussion of iron deficiency.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7926714/"
+          },
+          {
+            "text": "Leeds Teaching Hospitals NHS Trust. “Food and activity support for a healthy pregnancy.” Used for folic-acid guidance before pregnancy and during the first 12 weeks.",
+            "url": "https://www.leedsth.nhs.uk/patients/resources/food-and-activity-support-for-a-healthy-pregnancy/"
+          },
+          {
+            "text": "Health Service Executive. “Healthy eating during pregnancy.” Used for food sources and information about tea/coffee and iron absorption.",
+            "url": "https://www2.hse.ie/pregnancy-birth/keeping-well/food-drink/healthy-eating/"
+          },
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Used for routine antenatal blood testing.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          }
         ],
         "extras": []
       },
@@ -111,10 +141,22 @@
           "Gentle takeaway: Think of calcium and vitamin D as quiet everyday support for a long-term job: helping your body and your baby build strong foundations."
         ],
         "sources": [
-          "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Used for calcium, vitamin D, and fetal skeletal calcium deposition.",
-          "Leeds Teaching Hospitals NHS Trust. “Food and activity support for a healthy pregnancy.” Used for pregnancy vitamin and supplement information.",
-          "NHS. “Vegetarian or vegan and pregnant.” Used for non-dairy and plant-based nutrition information.",
-          "PMC review. “Safety and efficacy of supplements in pregnancy.” Used for cautious supplement language."
+          {
+            "text": "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Used for calcium, vitamin D, and fetal skeletal calcium deposition.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7926714/"
+          },
+          {
+            "text": "Leeds Teaching Hospitals NHS Trust. “Food and activity support for a healthy pregnancy.” Used for pregnancy vitamin and supplement information.",
+            "url": "https://www.leedsth.nhs.uk/patients/resources/food-and-activity-support-for-a-healthy-pregnancy/"
+          },
+          {
+            "text": "NHS. “Vegetarian or vegan and pregnant.” Used for non-dairy and plant-based nutrition information.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/vegetarian-or-vegan-and-pregnant/"
+          },
+          {
+            "text": "PMC review. “Safety and efficacy of supplements in pregnancy.” Used for cautious supplement language.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7558284/"
+          }
         ],
         "extras": []
       },
@@ -138,10 +180,22 @@
           "Gentle takeaway: Nutrition is less about finding one perfect food and more about building a varied pattern that gives your body many different building blocks."
         ],
         "sources": [
-          "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Used for iodine, zinc, magnesium, B12, and other pregnancy nutrient requirements.",
-          "NHS. “Vegetarian or vegan and pregnant.” Used for B12, fortified foods, and plant-based dietary considerations.",
-          "PMC review. “Micronutrients in Food Supplements for Pregnant Women.” Used for food-first and supplement considerations.",
-          "PMC review. “Safety and efficacy of supplements in pregnancy.” Used for supplement-safety context."
+          {
+            "text": "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Used for iodine, zinc, magnesium, B12, and other pregnancy nutrient requirements.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7926714/"
+          },
+          {
+            "text": "NHS. “Vegetarian or vegan and pregnant.” Used for B12, fortified foods, and plant-based dietary considerations.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/vegetarian-or-vegan-and-pregnant/"
+          },
+          {
+            "text": "PMC review. “Micronutrients in Food Supplements for Pregnant Women.” Used for food-first and supplement considerations.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10650409/"
+          },
+          {
+            "text": "PMC review. “Safety and efficacy of supplements in pregnancy.” Used for supplement-safety context.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7558284/"
+          }
         ],
         "extras": []
       },
@@ -165,9 +219,18 @@
           "Gentle takeaway: Food supports development, but pregnancy is not a test you pass by eating perfectly. Consistent, realistic choices matter far more than perfection."
         ],
         "sources": [
-          "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Used for DHA and fetal brain accumulation.",
-          "NHS. “Foods to avoid in pregnancy.” Used for fish, seafood, mercury, and pregnancy food-safety guidance.",
-          "NHS Inform. “Eating well in pregnancy.” Used for practical pregnancy dietary guidance."
+          {
+            "text": "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Used for DHA and fetal brain accumulation.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7926714/"
+          },
+          {
+            "text": "NHS. “Foods to avoid in pregnancy.” Used for fish, seafood, mercury, and pregnancy food-safety guidance.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/"
+          },
+          {
+            "text": "NHS Inform. “Eating well in pregnancy.” Used for practical pregnancy dietary guidance.",
+            "url": "https://www.nhsinform.scot/ready-steady-baby/pregnancy/looking-after-yourself-and-your-baby/eating-well-in-pregnancy/"
+          }
         ],
         "extras": []
       },
@@ -191,9 +254,18 @@
           "Gentle takeaway: Carbs are fuel. A calmer goal is choosing more fibre-rich options most of the time — not cutting out foods you enjoy."
         ],
         "sources": [
-          "NHS Inform. “Eating well in pregnancy.” Used for balanced eating, food groups, and general pregnancy nutrition.",
-          "NHS. “Gestational diabetes.” Used for the need for professional assessment and personalised management rather than a generic app plan.",
-          "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Used for broader pregnancy-nutrition context."
+          {
+            "text": "NHS Inform. “Eating well in pregnancy.” Used for balanced eating, food groups, and general pregnancy nutrition.",
+            "url": "https://www.nhsinform.scot/ready-steady-baby/pregnancy/looking-after-yourself-and-your-baby/eating-well-in-pregnancy/"
+          },
+          {
+            "text": "NHS. “Gestational diabetes.” Used for the need for professional assessment and personalised management rather than a generic app plan.",
+            "url": "https://www.nhs.uk/conditions/gestational-diabetes/"
+          },
+          {
+            "text": "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Used for broader pregnancy-nutrition context.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7926714/"
+          }
         ],
         "extras": []
       },
@@ -218,10 +290,22 @@
           "Gentle takeaway: Think “good enough and varied,” not “Instagram-perfect.” Food should support your day, not become another source of pressure."
         ],
         "sources": [
-          "NHS Inform. “Eating well in pregnancy.” Used for practical pregnancy nutrition information.",
-          "Murphy MM, et al. “Adequacy and Sources of Protein Intake among Pregnant Women.” Used for protein-source information.",
-          "NHS. “Vegetarian or vegan and pregnant.” Used for inclusive plant-based food information.",
-          "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Used for broader nutrient content."
+          {
+            "text": "NHS Inform. “Eating well in pregnancy.” Used for practical pregnancy nutrition information.",
+            "url": "https://www.nhsinform.scot/ready-steady-baby/pregnancy/looking-after-yourself-and-your-baby/eating-well-in-pregnancy/"
+          },
+          {
+            "text": "Murphy MM, et al. “Adequacy and Sources of Protein Intake among Pregnant Women.” Used for protein-source information.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7997328/"
+          },
+          {
+            "text": "NHS. “Vegetarian or vegan and pregnant.” Used for inclusive plant-based food information.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/vegetarian-or-vegan-and-pregnant/"
+          },
+          {
+            "text": "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Used for broader nutrient content.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7926714/"
+          }
         ],
         "extras": []
       },
@@ -245,10 +329,22 @@
           "Gentle takeaway: Keep a drink nearby, sip regularly, and let hydration be a small act of care rather than another number to achieve."
         ],
         "sources": [
-          "NHS. “Foods to avoid in pregnancy.” Used for caffeine guidance and food/drink safety.",
-          "NHS Inform. “Eating well in pregnancy.” Used for general healthy-eating and drink guidance.",
-          "Just One Norfolk. “Eating Well in Pregnancy.” Used for caffeine sources including tea, coffee, energy drinks, cola, and chocolate.",
-          "NICE. “Antenatal care: recommendations.” Used for nausea/vomiting support and escalation."
+          {
+            "text": "NHS. “Foods to avoid in pregnancy.” Used for caffeine guidance and food/drink safety.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/"
+          },
+          {
+            "text": "NHS Inform. “Eating well in pregnancy.” Used for general healthy-eating and drink guidance.",
+            "url": "https://www.nhsinform.scot/ready-steady-baby/pregnancy/looking-after-yourself-and-your-baby/eating-well-in-pregnancy/"
+          },
+          {
+            "text": "Just One Norfolk. “Eating Well in Pregnancy.” Used for caffeine sources including tea, coffee, energy drinks, cola, and chocolate.",
+            "url": "https://www.justonenorfolk.nhs.uk/healthy-lifestyles/eat-better/eating-well-in-pregnancy/"
+          },
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Used for nausea/vomiting support and escalation.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          }
         ],
         "extras": []
       },
@@ -272,9 +368,18 @@
           "Gentle takeaway: Food safety should give you clarity, not fear. Learn the few key cautions, then return to enjoying normal meals."
         ],
         "sources": [
-          "NHS. “Foods to avoid in pregnancy.” Primary source for UK food-safety, fish, dairy, caffeine, alcohol, and food-handling information.",
-          "Cambridge University Press / Public Health Nutrition. “Adherence to national guidance on foods and drinks to limit or avoid during pregnancy in England: the PEAR Study.” Used for the need for clear communication of pregnancy food guidance.",
-          "PMC. “Provision of information by midwives for pregnant women in England on foods/drinks to avoid or limit.” Used for the app-design need for clear, well-sourced guidance."
+          {
+            "text": "NHS. “Foods to avoid in pregnancy.” Primary source for UK food-safety, fish, dairy, caffeine, alcohol, and food-handling information.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/"
+          },
+          {
+            "text": "Cambridge University Press / Public Health Nutrition. “Adherence to national guidance on foods and drinks to limit or avoid during pregnancy in England: the PEAR Study.” Used for the need for clear communication of pregnancy food guidance.",
+            "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A79C09FDFDA8D7DBFF1798FF4B34C407/S1368980024000600a.pdf/div-class-title-adherence-to-national-guidance-on-foods-and-drinks-to-limit-or-avoid-in-pregnancy-in-england-div.pdf"
+          },
+          {
+            "text": "PMC. “Provision of information by midwives for pregnant women in England on foods/drinks to avoid or limit.” Used for the app-design need for clear, well-sourced guidance.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9993745/"
+          }
         ],
         "extras": []
       },
@@ -298,9 +403,18 @@
           "Gentle takeaway: Your body is not failing because it only tolerates plain food today. Be kind to yourself, and reach out if nausea becomes hard to manage."
         ],
         "sources": [
-          "NICE. “Antenatal care: recommendations.” Used for information on nausea and vomiting in pregnancy, including mild-to-moderate symptoms and escalation for severe vomiting/hyperemesis.",
-          "RCOG. “The Management of Nausea and Vomiting of Pregnancy and Hyperemesis Gravidarum.” Used for specialist clinical information on severe nausea and hyperemesis.",
-          "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Used for general pregnancy-nutrition context."
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Used for information on nausea and vomiting in pregnancy, including mild-to-moderate symptoms and escalation for severe vomiting/hyperemesis.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "RCOG. “The Management of Nausea and Vomiting of Pregnancy and Hyperemesis Gravidarum.” Used for specialist clinical information on severe nausea and hyperemesis.",
+            "url": "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/the-management-of-nausea-and-vomiting-of-pregnancy-and-hyperemesis-gravidarum-green-top-guideline-no-69/"
+          },
+          {
+            "text": "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Used for general pregnancy-nutrition context.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7926714/"
+          }
         ],
         "extras": []
       },
@@ -324,9 +438,18 @@
           "Gentle takeaway: Your pregnancy is not a scale score. Your care team looks at the full picture, and you deserve support if weight conversations feel difficult."
         ],
         "sources": [
-          "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Used for gestational weight gain and pregnancy physiology.",
-          "PMC. “Acceptability of the FIGO Nutrition Checklist in Preconception and Early Pregnancy.” Used for nutrition and weight-conversation context.",
-          "NICE. “Antenatal care: recommendations.” Used for booking assessment, height/weight measurement, and individualised care."
+          {
+            "text": "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Used for gestational weight gain and pregnancy physiology.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7926714/"
+          },
+          {
+            "text": "PMC. “Acceptability of the FIGO Nutrition Checklist in Preconception and Early Pregnancy.” Used for nutrition and weight-conversation context.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9460608/"
+          },
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Used for booking assessment, height/weight measurement, and individualised care.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          }
         ],
         "extras": []
       },
@@ -355,10 +478,22 @@
           "Gentle takeaway: If your pregnancy includes a condition, you do not need to become your own clinician. Natal IQ can help you understand the conversation; your care team will guide the plan."
         ],
         "sources": [
-          "NHS. “Gestational diabetes.” Used for GDM screening, diagnosis, and care.",
-          "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Used for broader nutrient context.",
-          "PMC review. “Safety and efficacy of supplements in pregnancy.” Used for careful supplement language.",
-          "NICE. “Antenatal care: recommendations.” Used for individual risk assessment, screening, and personalised care."
+          {
+            "text": "NHS. “Gestational diabetes.” Used for GDM screening, diagnosis, and care.",
+            "url": "https://www.nhs.uk/conditions/gestational-diabetes/"
+          },
+          {
+            "text": "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Used for broader nutrient context.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7926714/"
+          },
+          {
+            "text": "PMC review. “Safety and efficacy of supplements in pregnancy.” Used for careful supplement language.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7558284/"
+          },
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Used for individual risk assessment, screening, and personalised care.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          }
         ],
         "extras": []
       },
@@ -382,10 +517,22 @@
           "Gentle takeaway: After birth, simple food and practical support count. Recovery deserves the same care and attention as pregnancy."
         ],
         "sources": [
-          "Cleveland Clinic. “Postpartum: Stages, Symptoms & Recovery Time.” Used for postpartum stages, symptoms, and recovery.",
-          "NHS. “Your body after the birth.” Used for postnatal bleeding, stitches, bladder and bowel changes, and urgent symptoms.",
-          "Orlando Health. “New Mom? Watch for These 10 Things That Can Happen After Giving Birth.” Used for postnatal symptoms and practical support planning.",
-          "St George’s NHS / DSRF-UK. “Personalised antenatal care of pregnancies suspected or diagnosed with Down syndrome.” Used for neonatal, feeding, breastfeeding, and family-support considerations."
+          {
+            "text": "Cleveland Clinic. “Postpartum: Stages, Symptoms & Recovery Time.” Used for postpartum stages, symptoms, and recovery.",
+            "url": "https://my.clevelandclinic.org/health/articles/postpartum"
+          },
+          {
+            "text": "NHS. “Your body after the birth.” Used for postnatal bleeding, stitches, bladder and bowel changes, and urgent symptoms.",
+            "url": "https://www.nhs.uk/pregnancy/labour-and-birth/your-body/"
+          },
+          {
+            "text": "Orlando Health. “New Mom? Watch for These 10 Things That Can Happen After Giving Birth.” Used for postnatal symptoms and practical support planning.",
+            "url": "https://www.orlandohealth.com/content-hub/new-mom-watch-for-these-10-things-that-can-happen-after-giving-birth"
+          },
+          {
+            "text": "St George’s NHS / DSRF-UK. “Personalised antenatal care of pregnancies suspected or diagnosed with Down syndrome.” Used for neonatal, feeding, breastfeeding, and family-support considerations.",
+            "url": "https://www.stgeorges.nhs.uk/wp-content/uploads/2021/01/Personalised-antenatal-care-of-pregnancies-suspected-or-diagnosed-with-Down-syndrome.pdf"
+          }
         ],
         "extras": []
       }
@@ -415,10 +562,22 @@
           "Gentle takeaway: Routine blood-pressure checks are not a test you pass or fail. They are one of the ways your care team looks after you."
         ],
         "sources": [
-          "NICE. “Antenatal care: recommendations.” States that blood pressure should be measured at every routine face-to-face antenatal appointment and that urine dipstick testing should be offered for proteinuria.",
-          "NHS. “Your antenatal care and appointments.” Covers routine blood-pressure and urine checks in antenatal care.",
-          "NHS 111 Wales. “Routine checks and tests.” Explains blood-pressure and urine checks and their relevance to preeclampsia.",
-          "National Academies / NCBI Bookshelf. “Risks to Maternal Health.” Provides broader maternal-health context, including hypertension and preeclampsia."
+          {
+            "text": "NICE. “Antenatal care: recommendations.” States that blood pressure should be measured at every routine face-to-face antenatal appointment and that urine dipstick testing should be offered for proteinuria.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Your antenatal care and appointments.” Covers routine blood-pressure and urine checks in antenatal care.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/"
+          },
+          {
+            "text": "NHS 111 Wales. “Routine checks and tests.” Explains blood-pressure and urine checks and their relevance to preeclampsia.",
+            "url": "https://111.wales.nhs.uk/LiveWell/pregnancy/RoutineChecks/?print=1"
+          },
+          {
+            "text": "National Academies / NCBI Bookshelf. “Risks to Maternal Health.” Provides broader maternal-health context, including hypertension and preeclampsia.",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK568227/"
+          }
         ],
         "extras": []
       },
@@ -441,10 +600,22 @@
           "Medical interpretation of results and management plans belongs with the maternity care team."
         ],
         "sources": [
-          "NHS. “Gestational diabetes.” Primary source for risk factors, oral glucose tolerance testing, diagnosis, treatment, and follow-up.",
-          "NICE. “Antenatal care: recommendations.” States that people assessed as at risk of GDM should be offered an oral glucose tolerance test between 24 and 28 weeks.",
-          "NHS. “Your antenatal care and appointments.” Covers GDM screening within antenatal care.",
-          "NHS 111 Wales. “Routine checks and tests.” Provides supporting information on GDM testing."
+          {
+            "text": "NHS. “Gestational diabetes.” Primary source for risk factors, oral glucose tolerance testing, diagnosis, treatment, and follow-up.",
+            "url": "https://www.nhs.uk/conditions/gestational-diabetes/"
+          },
+          {
+            "text": "NICE. “Antenatal care: recommendations.” States that people assessed as at risk of GDM should be offered an oral glucose tolerance test between 24 and 28 weeks.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Your antenatal care and appointments.” Covers GDM screening within antenatal care.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/"
+          },
+          {
+            "text": "NHS 111 Wales. “Routine checks and tests.” Provides supporting information on GDM testing.",
+            "url": "https://111.wales.nhs.uk/LiveWell/pregnancy/RoutineChecks/?print=1"
+          }
         ],
         "extras": [
           {
@@ -480,10 +651,22 @@
           "Gentle takeaway: Tiredness is common, but you never need to minimise how you feel. Bringing it up gives your care team a chance to check what is going on."
         ],
         "sources": [
-          "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Used for iron requirements and the discussion of iron deficiency in pregnancy.",
-          "NICE. “Antenatal care: recommendations.” Recommends full blood count testing at the first antenatal appointment and again at 28 weeks.",
-          "Leeds Teaching Hospitals NHS Trust. “Food and activity support for a healthy pregnancy.” Provides NHS-linked nutrition and folic-acid information.",
-          "Health Service Executive. “Healthy eating during pregnancy.” Provides practical food and iron-absorption information."
+          {
+            "text": "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Used for iron requirements and the discussion of iron deficiency in pregnancy.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7926714/"
+          },
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Recommends full blood count testing at the first antenatal appointment and again at 28 weeks.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "Leeds Teaching Hospitals NHS Trust. “Food and activity support for a healthy pregnancy.” Provides NHS-linked nutrition and folic-acid information.",
+            "url": "https://www.leedsth.nhs.uk/patients/resources/food-and-activity-support-for-a-healthy-pregnancy/"
+          },
+          {
+            "text": "Health Service Executive. “Healthy eating during pregnancy.” Provides practical food and iron-absorption information.",
+            "url": "https://www2.hse.ie/pregnancy-birth/keeping-well/food-drink/healthy-eating/"
+          }
         ],
         "extras": []
       },
@@ -507,9 +690,18 @@
           "Gentle takeaway: Severe nausea is not something to “prove” or push through. If it is taking over your day, your maternity team deserves to know."
         ],
         "sources": [
-          "NICE. “Antenatal care: recommendations.” Covers mild-to-moderate nausea, antiemetic discussions, fluids, and inpatient care for severe vomiting/hyperemesis.",
-          "RCOG. “The Management of Nausea and Vomiting of Pregnancy and Hyperemesis Gravidarum.” Specialist clinical guidance on nausea and hyperemesis.",
-          "NICE. “Antenatal care: recommendations.” Supports personalised, compassionate, and non-judgemental antenatal information."
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers mild-to-moderate nausea, antiemetic discussions, fluids, and inpatient care for severe vomiting/hyperemesis.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "RCOG. “The Management of Nausea and Vomiting of Pregnancy and Hyperemesis Gravidarum.” Specialist clinical guidance on nausea and hyperemesis.",
+            "url": "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/the-management-of-nausea-and-vomiting-of-pregnancy-and-hyperemesis-gravidarum-green-top-guideline-no-69/"
+          },
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Supports personalised, compassionate, and non-judgemental antenatal information.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          }
         ],
         "extras": []
       },
@@ -538,9 +730,18 @@
           "Gentle takeaway: If something feels different or uncomfortable, you do not need the perfect words. “I’m worried about a symptom” is enough to start the conversation."
         ],
         "sources": [
-          "NICE. “Antenatal care: recommendations.” Covers symptomatic vaginal discharge in pregnancy, including symptoms that may suggest infection and require investigation.",
-          "NHS. “Your antenatal care and appointments.” Covers routine urine testing within antenatal care.",
-          "NHS 111 Wales. “Routine checks and tests.” Gives supporting information about urine samples at antenatal appointments."
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers symptomatic vaginal discharge in pregnancy, including symptoms that may suggest infection and require investigation.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Your antenatal care and appointments.” Covers routine urine testing within antenatal care.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/"
+          },
+          {
+            "text": "NHS 111 Wales. “Routine checks and tests.” Gives supporting information about urine samples at antenatal appointments.",
+            "url": "https://111.wales.nhs.uk/LiveWell/pregnancy/RoutineChecks/?print=1"
+          }
         ],
         "extras": []
       },
@@ -564,10 +765,22 @@
           "Gentle takeaway: Blood-pressure checks are one of the quiet ways maternity care keeps an eye on wellbeing. You are not expected to interpret the numbers alone."
         ],
         "sources": [
-          "NICE. “Antenatal care: recommendations.” Recommends BP measurement at every routine face-to-face appointment and explains referral for hypertension.",
-          "NHS. “Your antenatal care and appointments.” Covers blood-pressure checks within routine antenatal care.",
-          "NHS 111 Wales. “Routine checks and tests.” Provides an NHS explanation of BP monitoring in pregnancy.",
-          "National Academies / NCBI Bookshelf. “Risks to Maternal Health.” Provides broader maternal-hypertension context."
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Recommends BP measurement at every routine face-to-face appointment and explains referral for hypertension.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Your antenatal care and appointments.” Covers blood-pressure checks within routine antenatal care.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/"
+          },
+          {
+            "text": "NHS 111 Wales. “Routine checks and tests.” Provides an NHS explanation of BP monitoring in pregnancy.",
+            "url": "https://111.wales.nhs.uk/LiveWell/pregnancy/RoutineChecks/?print=1"
+          },
+          {
+            "text": "National Academies / NCBI Bookshelf. “Risks to Maternal Health.” Provides broader maternal-hypertension context.",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK568227/"
+          }
         ],
         "extras": []
       },
@@ -591,10 +804,22 @@
           "Gentle takeaway: You do not need to be certain that something is wrong before contacting your maternity team. A call for reassurance is part of pregnancy care."
         ],
         "sources": [
-          "NHS. “Your baby’s movements.” States that there is no set number of movements and that users should call their midwife or maternity unit immediately for reduced, stopped, or changed movements.",
-          "RCOG. “Reduced Fetal Movements.” States that there is insufficient evidence to recommend formal movement counting with specified alarm limits and emphasises awareness of the individual baby’s pattern.",
-          "NICE. “Antenatal care: recommendations.” Advises maternity contact at any time if there are concerns about baby movements after 24 weeks.",
-          "St George’s NHS / DSRF-UK. “Personalised antenatal care of pregnancies suspected or diagnosed with Down syndrome.” Discusses increased prematurity risk and specialist monitoring."
+          {
+            "text": "NHS. “Your baby’s movements.” States that there is no set number of movements and that users should call their midwife or maternity unit immediately for reduced, stopped, or changed movements.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/"
+          },
+          {
+            "text": "RCOG. “Reduced Fetal Movements.” States that there is insufficient evidence to recommend formal movement counting with specified alarm limits and emphasises awareness of the individual baby’s pattern.",
+            "url": "https://www.rcog.org.uk/media/2gxndsd3/gtg_57.pdf"
+          },
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Advises maternity contact at any time if there are concerns about baby movements after 24 weeks.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "St George’s NHS / DSRF-UK. “Personalised antenatal care of pregnancies suspected or diagnosed with Down syndrome.” Discusses increased prematurity risk and specialist monitoring.",
+            "url": "https://www.stgeorges.nhs.uk/wp-content/uploads/2021/01/Personalised-antenatal-care-of-pregnancies-suspected-or-diagnosed-with-Down-syndrome.pdf"
+          }
         ],
         "extras": []
       },
@@ -618,11 +843,1285 @@
           "Gentle takeaway: Hormone changes are part of pregnancy. If thyroid tests or medication come up in an appointment, it is a chance to ask questions — not a reason to panic."
         ],
         "sources": [
-          "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Discusses iodine requirements and thyroid relevance during pregnancy.",
-          "NICE. “Antenatal care: recommendations.” Supports individual assessment, medical-history review, medication review, and referral where needed.",
-          "NHS. “Vegetarian or vegan and pregnant.” Provides food and supplement-safety context relevant to iodine and B12 discussions."
+          {
+            "text": "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Discusses iodine requirements and thyroid relevance during pregnancy.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7926714/"
+          },
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Supports individual assessment, medical-history review, medication review, and referral where needed.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Vegetarian or vegan and pregnant.” Provides food and supplement-safety context relevant to iodine and B12 discussions.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/vegetarian-or-vegan-and-pregnant/"
+          }
         ],
         "extras": []
+      }
+    ]
+  },
+  {
+    "id": "baby-development",
+    "title": "Baby Development: Week by Week",
+    "safetyNote": "This is general development information. Pregnancy timing and development vary. Your scan and maternity team provide the most accurate information about your pregnancy. If you notice reduced, stopped, or changed baby movements, contact your midwife or maternity unit immediately — do not wait until the next day.",
+    "lessons": [
+      {
+        "id": "week-4",
+        "number": 4,
+        "title": "Week 4 — The journey begins",
+        "body": [
+          "At around week 4, pregnancy is still very early, and a lot of the change is happening quietly. The early structures that will support the pregnancy are developing, including the beginnings of the placenta and early embryonic development.",
+          "This is also a key period for folate. The neural tube, which later develops into the brain and spinal cord, forms very early. That is why folic-acid information is often discussed before pregnancy and in the first 12 weeks.",
+          "You may not feel physically different yet, or you may already notice tiredness, breast tenderness, nausea, mood changes, or no symptoms at all. All of these experiences can vary.",
+          "Gentle takeaway: Early pregnancy can be invisible to everyone else, but your body is already doing meaningful work."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NHS. “Vitamins, supplements and nutrition in pregnancy.” Used for early folic-acid guidance.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/vitamins-supplements-and-nutrition/"
+          },
+          {
+            "text": "Leeds Teaching Hospitals NHS Trust. “Food and activity support for a healthy pregnancy.” Used for folic-acid information before pregnancy and in early pregnancy.",
+            "url": "https://www.leedsth.nhs.uk/patients/resources/food-and-activity-support-for-a-healthy-pregnancy/"
+          },
+          {
+            "text": "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Nutrients (2021). Used for early folate-development context.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7926714/"
+          }
+        ],
+        "extras": [],
+        "related": [
+          "nutrition/nutrition-3"
+        ],
+        "movementCard": false
+      },
+      {
+        "id": "week-5",
+        "number": 5,
+        "title": "Week 5 — Early foundations",
+        "body": [
+          "Around week 5, early development continues at a fast pace. Structures that later support the brain, spinal cord, heart, and other organs are beginning to take shape.",
+          "This can be a time when some people notice early pregnancy symptoms such as fatigue, nausea, breast changes, emotional shifts, or needing to urinate more often. Others may feel no different yet. Symptoms vary between people and do not measure whether a pregnancy is “better” or “stronger.”",
+          "You do not need to monitor every symptom or compare yourself with online timelines. If anything feels concerning, you can raise it with a midwife, GP, or maternity-care service.",
+          "Gentle takeaway: There is no “right” way to feel at week 5. Bodies and symptoms vary widely."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NHS. “Your antenatal care and appointments.” Used for general early-pregnancy care context.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/"
+          },
+          {
+            "text": "NHS. “Vitamins, supplements and nutrition in pregnancy.” Used for early pregnancy folate guidance.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/vitamins-supplements-and-nutrition/"
+          },
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Used for early booking and maternity-care information.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          }
+        ],
+        "extras": [],
+        "related": [
+          "nutrition/nutrition-3",
+          "wellbeing/wellbeing-1"
+        ],
+        "movementCard": false
+      },
+      {
+        "id": "week-6",
+        "number": 6,
+        "title": "Week 6 — Early heart activity",
+        "body": [
+          "At around week 6, early heart activity may begin. The baby is still extremely small, and the body is continuing to build foundational systems.",
+          "This is often a period when tiredness or nausea can become more noticeable. The body is adapting rapidly, and energy can feel different from one day to the next. You may feel excited, worried, numb, or unsure. There is no single emotional response that pregnancy requires.",
+          "Symptoms do not confirm how a pregnancy is developing, and having few or no symptoms does not mean there is a problem. Only a scan and clinical assessment can provide information about your individual pregnancy.",
+          "Gentle takeaway: Early pregnancy can bring big emotions and changing symptoms. You do not have to interpret it all alone."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Used for early antenatal-care and scan pathway context.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Screening tests in pregnancy.” Used for explaining the role of scans and screening rather than symptom-based conclusions.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/screening-tests/"
+          },
+          {
+            "text": "NHS. “Your antenatal care and appointments.” Used for early-care pathways.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/"
+          }
+        ],
+        "extras": [],
+        "related": [
+          "wellbeing/wellbeing-1"
+        ],
+        "movementCard": false
+      },
+      {
+        "id": "week-7",
+        "number": 7,
+        "title": "Week 7 — Building early systems",
+        "body": [
+          "At around week 7, early body systems continue developing. This stage is still mostly invisible from the outside, but a great deal of growth is happening.",
+          "Nausea, food aversions, tiredness, and mood changes can be common around this time. Some people may only tolerate certain foods, have a stronger sense of smell, or feel unusually tired. It is okay if food feels harder right now. Small, manageable meals may be more realistic than aiming for a perfect diet.",
+          "If nausea and vomiting are severe, you cannot keep fluids down, feel faint, or are worried about dehydration, contact your midwife, GP, maternity team, or urgent-care service.",
+          "Gentle takeaway: Early pregnancy can feel like a lot, even when little is visible. Rest and asking for support both count."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers nausea and vomiting in pregnancy, including escalation for severe symptoms.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "RCOG. “The Management of Nausea and Vomiting of Pregnancy and Hyperemesis Gravidarum.” Provides specialist guidance on severe nausea and hyperemesis.",
+            "url": "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/the-management-of-nausea-and-vomiting-of-pregnancy-and-hyperemesis-gravidarum-green-top-guideline-no-69/"
+          },
+          {
+            "text": "NHS. “Your antenatal care and appointments.” Provides early pregnancy care context.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/"
+          }
+        ],
+        "extras": [],
+        "related": [
+          "conditions/conditions-4",
+          "nutrition/nutrition-11"
+        ],
+        "movementCard": false
+      },
+      {
+        "id": "week-8",
+        "number": 8,
+        "title": "Week 8 — Early shape and movement beginnings",
+        "body": [
+          "At around week 8, early limb structures and facial features are continuing to develop. The baby may begin moving, but these movements are far too small to be felt at this stage.",
+          "It can feel strange to know that development is happening while you cannot see or feel it. Many people find early pregnancy uncertain because there may be a long wait before the first scan or before they feel movement. That uncertainty is a normal part of the experience, and it is okay to have questions.",
+          "It can help to write down questions for your booking appointment, like the ones below.",
+          "Gentle takeaway: A lot is happening before you can feel anything. It is okay to want reassurance and information."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Used for booking-appointment and scan-timing information.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Your antenatal care and appointments.” Used for explanations of booking, appointments, scans, and tests.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/"
+          }
+        ],
+        "extras": [
+          {
+            "heading": "Questions for your booking appointment",
+            "items": [
+              "When will I be offered a scan?",
+              "What tests are offered?",
+              "Who should I contact if I have a concern?"
+            ]
+          }
+        ],
+        "related": [
+          "doctor-visits/doctor-visits-1"
+        ],
+        "movementCard": false
+      },
+      {
+        "id": "week-9",
+        "number": 9,
+        "title": "Week 9 — Growth continues",
+        "body": [
+          "At around week 9, the baby’s early organs and body structures continue to develop. The pregnancy is still in the first trimester, a period of rapid change that can feel physically and emotionally intense.",
+          "You may feel more tired than expected, have nausea, experience food aversions, or feel emotionally changeable. Some people feel very connected to the pregnancy; others may not feel connected yet. Both are valid.",
+          "This is a good time to think about support. If you have not yet booked maternity care, early booking can help you access routine appointments, scans, tests, and support.",
+          "Gentle takeaway: You do not have to feel perfectly prepared to begin asking for care and support."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Recommends booking by 10 weeks where possible and supports early care planning.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NICE. “Quality statement 1: Access to antenatal care.” Supports early access to booking care.",
+            "url": "https://www.nice.org.uk/guidance/qs22/chapter/Quality-statement-1-Access-to-antenatal-care"
+          },
+          {
+            "text": "NHS. “Your antenatal care and appointments.” Provides user-facing antenatal-care information.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/"
+          }
+        ],
+        "extras": [],
+        "related": [
+          "doctor-visits/doctor-visits-1",
+          "wellbeing/wellbeing-4"
+        ],
+        "movementCard": false
+      },
+      {
+        "id": "week-10",
+        "number": 10,
+        "title": "Week 10 — Preparing for booking care",
+        "body": [
+          "At around week 10, many people are approaching or attending their booking appointment. This is a chance to talk with a midwife or maternity team about medical history, previous pregnancies, medication, allergies, mental wellbeing, support at home, screening options, and any worries.",
+          "The booking appointment may include blood pressure, urine testing, height and weight, and blood tests. It is not a test you have to “pass.” It is a conversation that helps the care team understand what support may be helpful.",
+          "If you are not yet connected with maternity care, do not panic or feel judged. There are many reasons people book later. The useful next step is simply finding out how to contact a local midwife, maternity unit, GP, or self-referral service.",
+          "Gentle takeaway: Booking care is the start of building your support team, not a test of whether you are doing pregnancy correctly."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers booking-appointment content, tests, risk assessment, and support needs.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NICE. “Quality statement 1: Access to antenatal care.” Supports booking by 10 weeks where possible.",
+            "url": "https://www.nice.org.uk/guidance/qs22/chapter/Quality-statement-1-Access-to-antenatal-care"
+          },
+          {
+            "text": "NHS. “Your antenatal care and appointments.” Explains what antenatal care includes.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/"
+          }
+        ],
+        "extras": [],
+        "related": [
+          "doctor-visits/doctor-visits-1"
+        ],
+        "movementCard": false
+      },
+      {
+        "id": "week-11",
+        "number": 11,
+        "title": "Week 11 — Early scan window opens",
+        "body": [
+          "At around week 11, the early ultrasound scan window may begin. This scan can help estimate gestational age, calculate an estimated due date, identify whether there is more than one baby, and, if chosen, form part of screening for certain chromosomal conditions.",
+          "The scan may bring excitement, relief, worry, or a mix of feelings. There is no correct reaction. It is also okay to bring questions, ask what will happen during the appointment, or ask whether a support person can attend.",
+          "Remember that screening is not diagnosis. It estimates the chance of some conditions. A higher-chance result means a care team can explain further options and support; it does not mean that a diagnosis has been confirmed.",
+          "Gentle takeaway: It is okay to feel many things before a scan. You deserve clear explanations and time to process information."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers the 11+2 to 14+1-week scan and its purposes.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Screening tests in pregnancy.” Explains first-trimester screening and the difference between screening and diagnosis.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/screening-tests/"
+          },
+          {
+            "text": "UK Government. “Down’s syndrome, Edwards’ syndrome and Patau’s syndrome.” Explains the purpose of chromosomal-condition screening.",
+            "url": "https://www.gov.uk/government/publications/screening-tests-for-you-and-your-baby-stfyayb/downs-syndrome-edwards-syndrome-and-pataus-syndrome-combined-or-quadruple-test-taken-on-or-after-1-june-2021"
+          }
+        ],
+        "extras": [],
+        "related": [
+          "doctor-visits/doctor-visits-3"
+        ],
+        "movementCard": false
+      },
+      {
+        "id": "week-12",
+        "number": 12,
+        "title": "Week 12 — First-trimester foundations",
+        "body": [
+          "At around week 12, early foundations are well established and development continues rapidly. The body systems that began forming in the first trimester continue growing and maturing.",
+          "This may be a time when you have a dating scan or receive information about screening. It can also be a time when people choose who to tell about the pregnancy, though there is no required timeline for sharing news.",
+          "Some people find that nausea begins to ease later in the first trimester, while others continue to feel sick for longer. Both can be normal, and symptoms do not give a full picture of how a pregnancy is progressing.",
+          "Gentle takeaway: You are reaching the end of the first trimester, but there is no need to have every answer or decision sorted out."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers early scan and screening pathways, and nausea/vomiting in pregnancy.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Screening tests in pregnancy.” Provides information on screening choices and results.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/screening-tests/"
+          }
+        ],
+        "extras": [
+          {
+            "heading": "Gentle preparation",
+            "items": [
+              "Write down appointment questions.",
+              "Review reliable screening information.",
+              "Save your maternity contacts.",
+              "Connect with one trusted person, if that feels right."
+            ]
+          }
+        ],
+        "related": [
+          "doctor-visits/doctor-visits-3"
+        ],
+        "movementCard": false
+      },
+      {
+        "id": "week-13",
+        "number": 13,
+        "title": "Week 13 — The second trimester begins",
+        "body": [
+          "At around week 13, the second trimester begins. For some people, nausea and fatigue may gradually improve; for others, symptoms continue. Both experiences are possible.",
+          "The baby continues to grow, and the pregnancy may become more visible over the coming weeks. This can bring a new set of practical and emotional changes, including body-image thoughts, changing clothes, work or school conversations, and growing awareness that the baby will eventually arrive.",
+          "Gentle takeaway: The second trimester can bring a shift in energy and emotions. There is no need to compare your experience with anyone else’s."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Supports ongoing discussion of health, wellbeing, and individual concerns at antenatal appointments.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Your antenatal care and appointments.” Provides antenatal-care and appointment context.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/"
+          }
+        ],
+        "extras": [
+          {
+            "heading": "A gentle second-trimester check-in",
+            "items": [
+              "What support would make this trimester easier?",
+              "What questions do you want to take to your next appointment?",
+              "Are there any food, sleep, or emotional wellbeing topics you want to learn about?"
+            ]
+          }
+        ],
+        "related": [
+          "doctor-visits/doctor-visits-2",
+          "wellbeing/wellbeing-7"
+        ],
+        "movementCard": false
+      },
+      {
+        "id": "week-14",
+        "number": 14,
+        "title": "Week 14 — Growing and settling in",
+        "body": [
+          "At around week 14, the baby continues to grow and develop. Some people may notice that early pregnancy symptoms begin to shift. Others may still feel tired, nauseous, or emotionally overwhelmed.",
+          "This can be a useful time to focus on routines that feel manageable: eating what you can tolerate, taking rest where possible, keeping appointments, and noting down questions rather than trying to remember everything.",
+          "The second trimester is not always easier. Many people do feel a change in energy, but experiences vary widely — some people notice a difference, and some do not.",
+          "Gentle takeaway: There is no correct way for a trimester to feel. Your experience is your own."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Supports individualised and non-judgemental antenatal information.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS Inform. “Eating well in pregnancy.” Provides healthy-pregnancy and nutrition context.",
+            "url": "https://www.nhsinform.scot/ready-steady-baby/pregnancy/looking-after-yourself-and-your-baby/eating-well-in-pregnancy/"
+          }
+        ],
+        "extras": [],
+        "related": [
+          "nutrition/nutrition-1"
+        ],
+        "movementCard": false
+      },
+      {
+        "id": "week-15",
+        "number": 15,
+        "title": "Week 15 — Preparing for the next scan",
+        "body": [
+          "At around week 15, the detailed mid-pregnancy scan may be coming closer. You may have questions about what it checks, how long it takes, or whether you can bring a support person.",
+          "The 20-week scan is usually offered between 18 and 21 weeks. It is designed to screen for a range of structural conditions and check the baby’s development and the placenta’s location. It is not a guarantee that every condition can be detected.",
+          "Gentle takeaway: Preparing questions can make a scan feel more understandable without taking away the emotion of the moment."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers the 18+0 to 20+6-week anomaly scan.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Screening tests in pregnancy.” Explains the purpose and timing of the 20-week scan.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/screening-tests/"
+          }
+        ],
+        "extras": [
+          {
+            "heading": "Questions you could ask",
+            "items": [
+              "What will this scan look at?",
+              "Can I ask questions during or after the scan?",
+              "What happens if the sonographer needs another view?",
+              "Can I bring a support person?"
+            ]
+          }
+        ],
+        "related": [
+          "doctor-visits/doctor-visits-4"
+        ],
+        "movementCard": false
+      },
+      {
+        "id": "week-16",
+        "number": 16,
+        "title": "Week 16 — Could that be movement?",
+        "body": [
+          "At around week 16, some people begin to notice early movements. They may feel like bubbles, flutters, swirls, or gentle taps. If this is a first pregnancy, movement may not be felt until later, often after 20 weeks.",
+          "It is normal to wonder whether a feeling was movement, digestion, or something else. At this stage, there is no need to count kicks or expect a consistent daily pattern. The aim is simply to become familiar with the experience over time.",
+          "If you have not felt movement yet, that does not automatically mean something is wrong. The NHS says that many people do not feel their baby move until between 16 and 24 weeks, with first pregnancies often felt later.",
+          "Gentle takeaway: Early movement can be subtle. You do not need to be certain right away."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NHS. “Your baby’s movements.” Explains when people usually start feeling movement and how early movement can feel.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/"
+          },
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers discussion of fetal movements in antenatal care.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          }
+        ],
+        "extras": [],
+        "related": [],
+        "movementCard": false
+      },
+      {
+        "id": "week-17",
+        "number": 17,
+        "title": "Week 17 — Movement may become clearer",
+        "body": [
+          "Around week 17, some people notice movements becoming a little more recognisable. Others may still not feel them, especially if this is a first pregnancy. There is a wide normal range for when movement begins to be felt.",
+          "This is not yet the time to expect a fixed routine. There is no target number of kicks to reach, and no need to compare your experience with another person’s. Every baby has its own developing movement pattern.",
+          "If you feel anxious about movement, speak to your midwife or maternity unit. A log in an app can never prove that everything is fine — your maternity team can.",
+          "Gentle takeaway: Movement develops into a pattern over time. At this stage, it is okay if things still feel uncertain."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NHS. “Your baby’s movements.” Explains the 16–24-week window for first movement and the importance of individual patterns.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/"
+          },
+          {
+            "text": "RCOG. “Reduced Fetal Movements” (Green-top Guideline No. 57). Supports the use of individual movement patterns rather than fixed numerical alarm limits.",
+            "url": "https://www.rcog.org.uk/media/2gxndsd3/gtg_57.pdf"
+          }
+        ],
+        "extras": [],
+        "related": [],
+        "movementCard": false
+      },
+      {
+        "id": "week-18",
+        "number": 18,
+        "title": "Week 18 — Detailed scan window approaches",
+        "body": [
+          "At around week 18, the anomaly-scan window may be beginning. This detailed ultrasound looks at many developing structures and is an important part of the maternity screening pathway.",
+          "Some people feel excited to see the baby again. Others feel nervous about what the scan might show. Both responses are understandable. You can ask what the scan is for, what happens if a view is unclear, and how results will be explained.",
+          "If you are in a pathway involving suspected or confirmed Down syndrome, this period may include more detailed structural assessment or specialist discussion. You deserve balanced, non-directive information and access to support.",
+          "Gentle takeaway: It is okay to bring questions, emotions, and a support person to a detailed scan."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers the 18+0 to 20+6-week anomaly scan.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Screening tests in pregnancy.” Explains the 20-week scan and screening information.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/screening-tests/"
+          },
+          {
+            "text": "St George’s NHS / DSRF-UK. “Personalised antenatal care of pregnancies suspected or diagnosed with Down syndrome.” Supports detailed structural assessment and specialist care where relevant.",
+            "url": "https://www.stgeorges.nhs.uk/wp-content/uploads/2021/01/Personalised-antenatal-care-of-pregnancies-suspected-or-diagnosed-with-Down-syndrome.pdf"
+          }
+        ],
+        "extras": [],
+        "related": [
+          "doctor-visits/doctor-visits-4"
+        ],
+        "movementCard": false
+      },
+      {
+        "id": "week-19",
+        "number": 19,
+        "title": "Week 19 — Getting ready for the anomaly scan",
+        "body": [
+          "At around week 19, many people are preparing for or attending the anomaly scan. The sonographer may look at the baby’s brain, spine, face, heart, kidneys, stomach, limbs, and other structures. The scan can also assess the placenta’s location.",
+          "The scan may take longer than the dating scan. Sometimes the baby’s position makes it difficult to see everything clearly. If this happens, a follow-up scan may be offered. This can feel worrying, but it is often simply because the sonographer needs a better view.",
+          "This is a screening scan, not a promise of certainty. It can identify some physical differences, but it cannot identify every possible condition.",
+          "Gentle takeaway: A follow-up image does not automatically mean bad news — sometimes the camera angle simply needs another try."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers fetal-anomaly screening and placental location assessment at the mid-pregnancy scan.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Screening tests in pregnancy.” Explains the 20-week scan and what it can screen for.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/screening-tests/"
+          }
+        ],
+        "extras": [],
+        "related": [
+          "doctor-visits/doctor-visits-4"
+        ],
+        "movementCard": false
+      },
+      {
+        "id": "week-20",
+        "number": 20,
+        "title": "Week 20 — A detailed look at development",
+        "body": [
+          "At around week 20, many people have the detailed anomaly scan. This scan is a chance to look closely at development, but it can also feel emotionally intense. You may feel excited, anxious, relieved, or uncertain — sometimes in the same appointment.",
+          "The scan provides useful information and can help the maternity team decide whether any follow-up is needed. If something cannot be viewed clearly or needs more assessment, the next step may be another scan or referral to a specialist team. More assessment does not automatically mean a diagnosis.",
+          "Gentle takeaway: A detailed scan is an information appointment. You deserve clear explanations and time to take in what you are told."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers the anomaly-scan pathway.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Screening tests in pregnancy.” Provides user-facing information on the 20-week scan.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/screening-tests/"
+          },
+          {
+            "text": "St George’s NHS / DSRF-UK. “Personalised antenatal care of pregnancies suspected or diagnosed with Down syndrome.” Supports specialist structural assessment and fetal echocardiography where relevant.",
+            "url": "https://www.stgeorges.nhs.uk/wp-content/uploads/2021/01/Personalised-antenatal-care-of-pregnancies-suspected-or-diagnosed-with-Down-syndrome.pdf"
+          }
+        ],
+        "extras": [
+          {
+            "heading": "Questions you could ask",
+            "items": [
+              "Was every view clear today?",
+              "Will I be offered another scan?",
+              "Can you explain what happens next?",
+              "Is there someone I can speak to after the appointment?"
+            ]
+          }
+        ],
+        "related": [
+          "doctor-visits/doctor-visits-4"
+        ],
+        "movementCard": false
+      },
+      {
+        "id": "week-21",
+        "number": 21,
+        "title": "Week 21 — After the detailed scan",
+        "body": [
+          "At around week 21, some people may be waiting for results, attending a repeat scan, or taking time to process their anomaly-scan experience. A repeat appointment can happen because the sonographer did not get a clear view, because the baby’s position made imaging difficult, or because a specialist opinion is needed.",
+          "Waiting for information can be emotionally difficult. Try not to fill that space with worst-case searching — the steps below can help instead.",
+          "If you receive a higher-chance screening result or a suspected diagnosis, your maternity specialist, fetal medicine team, genetic counsellor where available, and peer-support organisations can help. There is no single right decision, and no one should make assumptions about what is right for you.",
+          "Gentle takeaway: Waiting for information can be hard. Support, clear questions, and trusted professionals can help you through the next step."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NHS. “Screening tests in pregnancy.” Explains screening and follow-up information.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/screening-tests/"
+          },
+          {
+            "text": "St George’s NHS / DSRF-UK. “Personalised antenatal care of pregnancies suspected or diagnosed with Down syndrome.” Supports personalised care, emotional support, and specialist pathways.",
+            "url": "https://www.stgeorges.nhs.uk/wp-content/uploads/2021/01/Personalised-antenatal-care-of-pregnancies-suspected-or-diagnosed-with-Down-syndrome.pdf"
+          },
+          {
+            "text": "DSRF-UK. “Pregnancy pathway.” Provides family-support context and links to tailored Down syndrome support.",
+            "url": "https://www.dsrf-uk.org/pregnancypathway/"
+          }
+        ],
+        "extras": [
+          {
+            "heading": "While you wait",
+            "items": [
+              "Write down questions for the next appointment.",
+              "Ask what the next appointment is for.",
+              "Choose someone who can support you after the scan.",
+              "Use trusted sources rather than searching for scary stories online."
+            ]
+          }
+        ],
+        "related": [
+          "wellbeing/wellbeing-3"
+        ],
+        "movementCard": false
+      },
+      {
+        "id": "week-22",
+        "number": 22,
+        "title": "Week 22 — Growth and connection",
+        "body": [
+          "At around week 22, fetal growth continues and movements may become more familiar. Some people find that movement begins to feel like a daily point of connection. Others may still be learning what is normal for their baby.",
+          "This is a good time to begin noticing, without counting or scoring, what movement tends to feel like for your baby. Some babies may be more active at certain times of day. The important thing is that a unique pattern develops over time.",
+          "Sugary drinks, cold drinks, or a fixed “10 kicks in 2 hours” target are not a substitute for contacting care. If movement is later reduced, stopped, or changed from the usual pattern, contact your maternity team immediately.",
+          "Gentle takeaway: Getting to know your baby’s pattern is about awareness, not passing a daily test."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NHS. “Your baby’s movements.” Explains that every baby has a different movement pattern and gives urgent advice for movement changes.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/"
+          },
+          {
+            "text": "RCOG. “Reduced Fetal Movements” (Green-top Guideline No. 57). States that formal movement counting with specified alarm limits is not supported by sufficient evidence.",
+            "url": "https://www.rcog.org.uk/media/2gxndsd3/gtg_57.pdf"
+          }
+        ],
+        "extras": [],
+        "related": [
+          "conditions/conditions-7"
+        ],
+        "movementCard": false
+      },
+      {
+        "id": "week-23",
+        "number": 23,
+        "title": "Week 23 — Growing stronger",
+        "body": [
+          "At around week 23, the baby continues to grow and movements may become more noticeable. You may also notice that your own body is changing: different sleep positions may feel more comfortable, appetite may shift, and energy can vary.",
+          "You do not need to track every body change. A gentle check-in is enough: “How am I feeling in my body today?” If discomfort, sleep problems, pain, dizziness, or anything else feels concerning, add it to your next appointment questions or contact your maternity team.",
+          "This can also be a helpful week for learning about the next routine checks. Some people may be offered blood tests or gestational-diabetes screening later in the second trimester depending on their individual circumstances.",
+          "Gentle takeaway: Growth happens in the baby and in you. You are allowed to notice what your body needs too."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers routine antenatal checks, blood tests, GDM screening, and wellbeing discussions.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Gestational diabetes.” Explains GDM screening and testing.",
+            "url": "https://www.nhs.uk/conditions/gestational-diabetes/"
+          },
+          {
+            "text": "NHS. “Your baby’s movements.” Provides movement-pattern guidance.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/"
+          }
+        ],
+        "extras": [],
+        "related": [
+          "doctor-visits/doctor-visits-5",
+          "conditions/conditions-2"
+        ],
+        "movementCard": false
+      },
+      {
+        "id": "week-24",
+        "number": 24,
+        "title": "Week 24 — Movement awareness becomes important",
+        "body": [
+          "By around week 24, most people will have begun to feel their baby move. The NHS advises contacting a midwife or maternity unit if you have not felt your baby move by 24 weeks.",
+          "From this point onward, what matters is your baby’s usual movement pattern rather than a fixed number. A baby may have active and quieter periods, but should continue to move regularly. If movements are less than usual, stop, or change, contact maternity care immediately and do not wait until the next day.",
+          "Notice your baby’s usual pattern. If movements are reduced, stopped, or changed, call your midwife or maternity unit now.",
+          "Gentle takeaway: Movement is not a score. A change from your baby’s usual pattern is what matters."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NHS. “Your baby’s movements.” States that you should contact your midwife or maternity unit if you have not felt movement by 24 weeks, or if movement later reduces, stops, or changes.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/"
+          },
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Advises contact with maternity care at any time after 24 weeks if there are concerns about movements.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "RCOG. “Reduced Fetal Movements” (Green-top Guideline No. 57). Supports awareness of individual fetal movement patterns rather than fixed counting thresholds.",
+            "url": "https://www.rcog.org.uk/media/2gxndsd3/gtg_57.pdf"
+          }
+        ],
+        "extras": [],
+        "related": [
+          "conditions/conditions-7"
+        ],
+        "movementCard": true
+      },
+      {
+        "id": "week-25",
+        "number": 25,
+        "title": "Week 25 — Your baby’s usual rhythm",
+        "body": [
+          "Around week 25, you may start to recognise a more familiar rhythm of movement. Some babies tend to move more at certain times of day or after certain routines. However, every baby is different, and no single pattern is “normal.”",
+          "What matters is getting to know your baby’s individual pattern. Movement should not be counted against a universal goal. If the pattern feels reduced, stopped, or changed, contact your midwife or maternity unit immediately.",
+          "This week is a good reminder to save your maternity unit’s number, so you can call without searching for it.",
+          "Gentle takeaway: Familiarity grows over time. Your baby’s own usual rhythm matters more than a generic app target."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NHS. “Your baby’s movements.” Covers individual movement patterns and urgent contact for changed movements.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/"
+          },
+          {
+            "text": "RCOG. “Reduced Fetal Movements” (Green-top Guideline No. 57). States that evidence does not support fixed movement-count alarm limits.",
+            "url": "https://www.rcog.org.uk/media/2gxndsd3/gtg_57.pdf"
+          }
+        ],
+        "extras": [],
+        "related": [
+          "conditions/conditions-7"
+        ],
+        "movementCard": true
+      },
+      {
+        "id": "week-26",
+        "number": 26,
+        "title": "Week 26 — Second trimester check-in",
+        "body": [
+          "At around week 26, the second trimester is coming toward its later stages. The baby continues growing, and you may notice changing energy, appetite, sleep, body comfort, and movement awareness.",
+          "You do not need to have organised everything. The aim is to reduce mental load by taking one small step at a time.",
+          "Gentle takeaway: Preparation does not have to happen all at once. One saved number or one written question is progress."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers ongoing antenatal discussions, wellbeing, care planning, and later-pregnancy preparation.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Your antenatal care and appointments.” Provides routine maternity-care context.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/"
+          },
+          {
+            "text": "NHS. “Your baby’s movements.” Provides movement-awareness information.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/"
+          }
+        ],
+        "extras": [
+          {
+            "heading": "A personal check-in",
+            "items": [
+              "Have you saved your maternity unit’s number?",
+              "Are there questions you want to bring to your next appointment?",
+              "Would extra support with rest, food, mood, or practical tasks help?",
+              "Have you looked at what later appointments may involve?"
+            ]
+          }
+        ],
+        "related": [
+          "doctor-visits/doctor-visits-6"
+        ],
+        "movementCard": true
+      },
+      {
+        "id": "week-27",
+        "number": 27,
+        "title": "Week 27 — End of the second trimester",
+        "body": [
+          "At around week 27, the second trimester is nearing its end. The baby continues to grow, and movements may be an increasingly familiar part of the day. You may also be thinking more about birth, leave from work or school, support at home, and what the postpartum period might be like.",
+          "This is a useful point to start exploring third-trimester topics: preparing questions for later appointments, learning about birth preferences, saving support contacts, reviewing postnatal recovery information, and understanding when to contact maternity care.",
+          "No one needs to have a perfect birth plan or fully organised nursery at this point. The goal is to make space for practical and emotional preparation without turning it into pressure.",
+          "Gentle takeaway: You are moving into the final trimester. It is okay to feel excited, nervous, unprepared, or all three."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers later-pregnancy information, birth preparation, postnatal self-care, and feeding discussions.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Your antenatal care and appointments.” Provides routine appointment and care context.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/"
+          }
+        ],
+        "extras": [],
+        "related": [
+          "doctor-visits/doctor-visits-6"
+        ],
+        "movementCard": true
+      },
+      {
+        "id": "week-28",
+        "number": 28,
+        "title": "Week 28 — The third trimester begins",
+        "body": [
+          "At around week 28, the third trimester begins. The baby continues to grow, and you may notice increasing physical changes such as getting tired more easily, changing sleep comfort, heartburn, pelvic pressure, or needing the toilet more often.",
+          "This stage can also bring more birth-related conversations. NICE recommends that after 28 weeks, maternity care includes information about labour and birth, preparing for the postnatal period, newborn screening, feeding, and emotional changes after birth.",
+          "This is not a demand to make every decision immediately. The questions below can help you think it through at your own pace.",
+          "Gentle takeaway: The third trimester is about preparation, not perfection. You can take it one conversation at a time."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers information offered after 28 weeks on labour, birth, postnatal care, feeding, newborn screening, and mood changes.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Your antenatal care and appointments.” Provides routine later-pregnancy-care information.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/"
+          }
+        ],
+        "extras": [
+          {
+            "heading": "Questions to reflect on",
+            "items": [
+              "What matters most to you when thinking about birth?",
+              "Who would you like to support you?",
+              "What would make the first weeks after birth easier?",
+              "What questions do you have about pain relief, feeding, or recovery?"
+            ]
+          }
+        ],
+        "related": [
+          "doctor-visits/doctor-visits-6"
+        ],
+        "movementCard": true
+      },
+      {
+        "id": "week-29",
+        "number": 29,
+        "title": "Week 29 — Growth and comfort changes",
+        "body": [
+          "At around week 29, the baby continues growing and space inside the abdomen becomes more limited. You may feel movements in different places or find that certain positions are more comfortable than others.",
+          "Movement should continue. A different sensation because of changing space is not the same as a reduced or changed movement pattern. If you feel the baby is moving less than usual, has stopped moving, or the usual pattern has changed, contact maternity care immediately.",
+          "Rest is allowed, and sleep is not a score. Sleep can become more interrupted later in pregnancy for many reasons. A short nap or rest period can be a useful wellbeing choice, not a sign of “not doing enough.”",
+          "Gentle takeaway: Your body is making room for a growing baby. Comfort may change, but your concerns still deserve to be heard."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NHS. “Your baby’s movements.” States that movement should continue and gives urgent advice for reduced, stopped, or changed movements.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/"
+          },
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers wellbeing discussions and later-pregnancy care.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          }
+        ],
+        "extras": [],
+        "related": [
+          "conditions/conditions-7"
+        ],
+        "movementCard": true
+      },
+      {
+        "id": "week-30",
+        "number": 30,
+        "title": "Week 30 — Preparing practical support",
+        "body": [
+          "At around week 30, practical preparation may become more important. This does not need to mean buying everything or creating a perfect plan. It can mean simple things such as saving maternity contacts, discussing transport, writing down questions, thinking about meals after birth, or identifying someone who could help with shopping or school pickup.",
+          "A small support list can help — see below.",
+          "For families expecting a baby with Down syndrome, this may also be a time for neonatal-team conversations, feeding support planning, and connection with specialist or peer support.",
+          "Gentle takeaway: Preparation is not only about baby items. Support, saved contacts, and practical help are part of the plan too."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers social support, partner involvement, birth preparation, and postnatal planning.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "St George’s NHS / DSRF-UK. “Personalised antenatal care of pregnancies suspected or diagnosed with Down syndrome.” Covers emotional support, neonatal planning, feeding support, and collaborative care.",
+            "url": "https://www.stgeorges.nhs.uk/wp-content/uploads/2021/01/Personalised-antenatal-care-of-pregnancies-suspected-or-diagnosed-with-Down-syndrome.pdf"
+          },
+          {
+            "text": "DSRF-UK. “Pregnancy pathway.” Provides support-pathway context.",
+            "url": "https://www.dsrf-uk.org/pregnancypathway/"
+          }
+        ],
+        "extras": [
+          {
+            "heading": "Make a small support list",
+            "items": [
+              "One person who can check in emotionally.",
+              "One person who could help with food or practical tasks.",
+              "One maternity contact to call with concerns.",
+              "One place to find trusted information."
+            ]
+          }
+        ],
+        "related": [
+          "wellbeing/wellbeing-4"
+        ],
+        "movementCard": true
+      },
+      {
+        "id": "week-31",
+        "number": 31,
+        "title": "Week 31 — Questions for later appointments",
+        "body": [
+          "At around week 31, later pregnancy appointments may be becoming more frequent. This is a useful time to keep a question list rather than relying on memory.",
+          "For a first pregnancy, routine appointments may include a visit around 31 weeks, but appointment schedules differ by individual needs and local maternity service, so your own team’s plan is the one to follow.",
+          "Gentle takeaway: You do not need to remember every question in the moment. Writing them down is a form of self-support."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers routine appointment schedules and later-pregnancy discussion topics.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "Tommy’s. “Your antenatal appointment schedule.” Provides accessible UK examples of routine appointment timing.",
+            "url": "https://www.tommys.org/pregnancy-information/im-pregnant/antenatal-care/your-antenatal-appointment-schedule"
+          },
+          {
+            "text": "NHS. “Your antenatal care and appointments.” Provides appointment and maternity-care context.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/"
+          }
+        ],
+        "extras": [
+          {
+            "heading": "Questions you could ask",
+            "items": [
+              "How is growth being monitored in my pregnancy?",
+              "Who do I call outside appointment hours?",
+              "What should I know about movements?",
+              "What are my options for birth and pain relief?",
+              "What happens after the baby is born?",
+              "What support is available if I am struggling emotionally?"
+            ]
+          }
+        ],
+        "related": [
+          "doctor-visits/doctor-visits-6"
+        ],
+        "movementCard": true
+      },
+      {
+        "id": "week-32",
+        "number": 32,
+        "title": "Week 32 — Your baby’s changing space",
+        "body": [
+          "At around week 32, the baby continues to grow and has less room to make large movements. Movement may feel different in style, but it should not reduce simply because space is tighter.",
+          "Less space does not mean less movement is normal. NHS guidance is clear: if movements are less than usual, have stopped, or have changed from your baby’s normal pattern, contact your midwife or maternity unit immediately.",
+          "Keep your maternity unit’s number saved so it is always one tap away. A movement log can never replace a check by your maternity team.",
+          "Gentle takeaway: A different feeling is not the same as less movement. If the pattern changes, call maternity care."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NHS. “Your baby’s movements.” Provides urgent guidance for reduced, stopped, or changed movement.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/"
+          },
+          {
+            "text": "RCOG. “Reduced Fetal Movements” (Green-top Guideline No. 57). Supports awareness of each baby’s usual movement pattern rather than fixed-count targets.",
+            "url": "https://www.rcog.org.uk/media/2gxndsd3/gtg_57.pdf"
+          },
+          {
+            "text": "NHS England. “Reduced Fetal Movement Guidelines.” Advises contacting the midwife or maternity unit immediately when movements are reduced or cease.",
+            "url": "https://www.england.nhs.uk/north-west/wp-content/uploads/sites/48/2019/09/Reduced-Fetal-Movement-Guidelines.pdf"
+          }
+        ],
+        "extras": [],
+        "related": [
+          "conditions/conditions-7"
+        ],
+        "movementCard": true
+      },
+      {
+        "id": "week-33",
+        "number": 33,
+        "title": "Week 33 — Growth, rest and support",
+        "body": [
+          "At around week 33, many people feel the physical demands of late pregnancy more strongly. Sleep may be interrupted, getting comfortable can be difficult, and ordinary activities may take more energy.",
+          "It is okay to adjust expectations without guilt. A rest, nap, slower walk, earlier bedtime, help with chores, or simpler meals may be exactly what is needed. There is no step goal or perfect sleep target to hit.",
+          "If tiredness is severe, sudden, or paired with symptoms that worry you, raise it with your maternity team. You can add it to your appointment questions — there is no need to guess the cause yourself.",
+          "Gentle takeaway: Rest is not laziness. Your body is doing demanding work every day."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Supports discussion of general health, wellbeing, and concerns at routine appointments.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Your antenatal care and appointments.” Provides maternity-care context for discussing symptoms and wellbeing.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/"
+          },
+          {
+            "text": "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Nutrients (2021). Provides physiological context for increased demands during pregnancy.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7926714/"
+          }
+        ],
+        "extras": [],
+        "related": [
+          "wellbeing/wellbeing-6"
+        ],
+        "movementCard": true
+      },
+      {
+        "id": "week-34",
+        "number": 34,
+        "title": "Week 34 — Preparing for labour conversations",
+        "body": [
+          "At around week 34, labour and birth conversations may feel more immediate. This is a good time to think about preferences, questions, and practical arrangements, without assuming that a birth plan can predict everything.",
+          "Birth plans are best understood as preference guides, not contracts. Plans can change because of your needs, the baby’s needs, the stage of labour, or the clinical situation. A good care team should keep you informed and involved in decisions.",
+          "Gentle takeaway: Preparing for birth is about being informed and supported, not controlling every detail."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers birth preferences, preparing for labour and birth, feeding, newborn screening, and postnatal care.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Your antenatal care and appointments.” Provides antenatal-care context for discussions and planning.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/"
+          }
+        ],
+        "extras": [
+          {
+            "heading": "Things to reflect on",
+            "items": [
+              "Who you would like with you during labour.",
+              "What helps you feel safe and informed.",
+              "Questions about pain relief.",
+              "Transport and contact plans.",
+              "Feeding preferences.",
+              "Support for the first days after birth."
+            ]
+          }
+        ],
+        "related": [
+          "doctor-visits/doctor-visits-6"
+        ],
+        "movementCard": true
+      },
+      {
+        "id": "week-35",
+        "number": 35,
+        "title": "Week 35 — Support for the weeks after birth",
+        "body": [
+          "At around week 35, it can be useful to focus on the period after birth as well as the birth itself. The postnatal period can involve physical healing, feeding decisions, exhaustion, emotional adjustment, and learning to care for a newborn.",
+          "This is not a checklist to complete perfectly. It is a reminder that care after birth matters too.",
+          "Gentle takeaway: The weeks after birth deserve just as much planning and support as the birth itself."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NHS. “Your body after the birth.” Covers postnatal physical recovery and symptoms.",
+            "url": "https://www.nhs.uk/pregnancy/labour-and-birth/your-body/"
+          },
+          {
+            "text": "Cleveland Clinic. “Postpartum: Stages, Symptoms & Recovery Time.” Covers postpartum recovery and emotional adjustment.",
+            "url": "https://my.clevelandclinic.org/health/articles/postpartum"
+          },
+          {
+            "text": "Orlando Health. “New Mom? Watch for These 10 Things That Can Happen After Giving Birth.” Provides accessible postnatal symptom and support-planning information.",
+            "url": "https://www.orlandohealth.com/content-hub/new-mom-watch-for-these-10-things-that-can-happen-after-giving-birth"
+          },
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers postnatal planning and information after 28 weeks.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          }
+        ],
+        "extras": [
+          {
+            "heading": "Small practical steps",
+            "items": [
+              "Save important care contacts.",
+              "Create a meal or shopping support list.",
+              "Identify someone who could check in emotionally.",
+              "Learn basic information about postnatal bleeding, recovery, and urgent symptoms.",
+              "Add feeding questions to your appointment list.",
+              "Think about who can help with other children, pets, transport, or household tasks."
+            ]
+          }
+        ],
+        "related": [
+          "doctor-visits/doctor-visits-7",
+          "wellbeing/wellbeing-2"
+        ],
+        "movementCard": true
+      },
+      {
+        "id": "week-36",
+        "number": 36,
+        "title": "Week 36 — Term approaches",
+        "body": [
+          "At around week 36, birth may feel close. Some people may have appointments that include discussing the baby’s position, birth preferences, labour signs, and what to do if they have concerns. Individual appointment plans vary, so rely on your own maternity team’s information.",
+          "You may notice more pelvic pressure, more frequent toilet trips, tiredness, or changing comfort. These can be common late-pregnancy experiences, but they should not be dismissed. If something feels severe, unusual, or worrying, contact maternity care.",
+          "For pregnancies with suspected or confirmed Down syndrome, the St George’s pathway may include additional growth and wellbeing assessment around 36 to 37 weeks, along with birth-planning and postnatal discussions. This is specialist care and is not offered to everyone.",
+          "Gentle takeaway: As birth gets closer, the most useful plan is knowing who to call and what support you have around you."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers late-pregnancy appointments, birth planning, and concerns requiring maternity-care discussion.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "St George’s NHS / DSRF-UK. “Personalised antenatal care of pregnancies suspected or diagnosed with Down syndrome.” Includes potential 36–37-week assessments and birth planning.",
+            "url": "https://www.stgeorges.nhs.uk/wp-content/uploads/2021/01/Personalised-antenatal-care-of-pregnancies-suspected-or-diagnosed-with-Down-syndrome.pdf"
+          },
+          {
+            "text": "NHS. “Your baby’s movements.” Gives urgent contact advice for reduced, stopped, or changed movement.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/"
+          }
+        ],
+        "extras": [],
+        "related": [
+          "doctor-visits/doctor-visits-6"
+        ],
+        "movementCard": true
+      },
+      {
+        "id": "week-37",
+        "number": 37,
+        "title": "Week 37 — Full-term milestone",
+        "body": [
+          "At around week 37, many pregnancies are described as reaching term. This can feel like an important milestone, but it does not mean labour will definitely begin immediately. Birth timing varies from person to person.",
+          "There is no need for a pressured due-date countdown. Instead: keep maternity contacts easy to access, know your local advice about labour signs, continue noticing your baby’s usual movement pattern, and bring any questions to appointments.",
+          "If you think labour may be starting, or you have bleeding, your waters breaking, severe pain, reduced movement, or another concern, contact your maternity team for individual advice. Only they can assess whether you are in labour.",
+          "Gentle takeaway: Reaching term is a milestone, not a deadline. Your maternity team is there for questions and concerns."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers labour-and-birth preparation and when to contact maternity care.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Your baby’s movements.” Provides urgent movement-contact guidance.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/"
+          },
+          {
+            "text": "NICE. “Inducing labour” (NG207). Provides information about pregnancy beyond the expected due date and clinical induction decisions.",
+            "url": "https://www.nice.org.uk/guidance/ng207"
+          }
+        ],
+        "extras": [],
+        "related": [],
+        "movementCard": true
+      },
+      {
+        "id": "week-38",
+        "number": 38,
+        "title": "Week 38 — Waiting, watching and staying supported",
+        "body": [
+          "At around week 38, many people are waiting and wondering when labour will begin. This can be exciting, uncomfortable, tiring, or emotionally difficult. Some people feel ready; others feel nervous or not ready at all.",
+          "Waiting does not mean doing nothing. Support can look like resting, keeping meals simple, asking for help, talking through worries, preparing a contact plan, or doing something enjoyable that helps time pass.",
+          "Be cautious of “natural induction” claims. There is no reliable evidence that spicy food, pineapple, supplements, exercise, sex, or other home approaches will start labour. Questions about labour onset or induction belong with your maternity team.",
+          "Gentle takeaway: Waiting can be hard. You do not have to fill every day with preparation or pressure."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NICE. “Inducing labour” (NG207). Provides evidence-based information on induction and birth timing.",
+            "url": "https://www.nice.org.uk/guidance/ng207"
+          },
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers birth preparation and later-pregnancy information.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Your baby’s movements.” Provides urgent movement advice throughout late pregnancy.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/"
+          }
+        ],
+        "extras": [],
+        "related": [
+          "myths/myths-9"
+        ],
+        "movementCard": true
+      },
+      {
+        "id": "week-39",
+        "number": 39,
+        "title": "Week 39 — Birth preparation without pressure",
+        "body": [
+          "At around week 39, labour may begin soon, or pregnancy may continue for longer. Both can be normal. A due date is an estimate, not a precise appointment the baby must keep.",
+          "You have not “failed” if labour has not started, and there is no need to try unproven labour-starting methods. Stay calm and keep your support plan close.",
+          "Gentle takeaway: You are not behind schedule. Due dates are estimates, and your support plan matters more than a countdown."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NICE. “Inducing labour” (NG207). Covers clinical considerations around timing and induction.",
+            "url": "https://www.nice.org.uk/guidance/ng207"
+          },
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Supports later-pregnancy preparation and ongoing care discussions.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Your baby’s movements.” Provides movement-contact guidance throughout late pregnancy.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/"
+          }
+        ],
+        "extras": [
+          {
+            "heading": "Check a few practical details",
+            "items": [
+              "Is your maternity unit number saved?",
+              "Do you know who will support you?",
+              "Are there questions you want to ask at your next appointment?",
+              "Do you have a plan for transport or childcare if labour begins?",
+              "Is someone available to check in with you emotionally?"
+            ]
+          }
+        ],
+        "related": [],
+        "movementCard": true
+      },
+      {
+        "id": "week-40",
+        "number": 40,
+        "title": "Week 40 — Due-date window",
+        "body": [
+          "At around week 40, the estimated due date may be reached. This date is calculated from pregnancy dating information and is not a guarantee that labour will begin on that exact day.",
+          "Some people will give birth before the due date, some around it, and some after it. Your maternity team may discuss what happens if pregnancy continues beyond the expected due date, including additional monitoring or induction options depending on individual circumstances and local guidance.",
+          "This can be an emotionally intense time. It is normal to feel impatient, uncomfortable, anxious, excited, or all of these together. Rest where possible, keep contacts accessible, continue noticing usual movement patterns, and ask questions at appointments.",
+          "Gentle takeaway: A due date is an estimate, not a deadline. You are still supported while you wait."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NICE. “Inducing labour” (NG207). Provides evidence-based guidance about pregnancy beyond the expected due date and induction.",
+            "url": "https://www.nice.org.uk/guidance/ng207"
+          },
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers prolonged pregnancy information and later-pregnancy care.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Your baby’s movements.” Provides urgent advice for movement changes.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/"
+          }
+        ],
+        "extras": [],
+        "related": [],
+        "movementCard": true
+      },
+      {
+        "id": "week-41-plus",
+        "number": 41,
+        "title": "Week 41+ — Extra support while you wait",
+        "body": [
+          "If pregnancy continues beyond the estimated due date, the maternity team may discuss additional appointments, fetal monitoring, induction, or other options. The appropriate plan depends on your pregnancy, health history, preferences, local service, and clinical assessment.",
+          "The choice is yours to make with your care team — no app can tell you what to choose. The questions below can help the conversation.",
+          "Throughout this period, baby movements remain important. If movement is reduced, stopped, or changed from the usual pattern, contact maternity care immediately.",
+          "Gentle takeaway: You do not have to make decisions alone. Ask questions, take in information, and use your support system."
+        ],
+        "keyPoints": [],
+        "sources": [
+          {
+            "text": "NICE. “Inducing labour” (NG207). Provides evidence-based guidance on prolonged pregnancy and induction discussions.",
+            "url": "https://www.nice.org.uk/guidance/ng207"
+          },
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers information and support for pregnancy continuing beyond the estimated due date.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Your baby’s movements.” States that reduced, stopped, or changed movement requires immediate contact with a midwife or maternity unit.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/"
+          }
+        ],
+        "extras": [
+          {
+            "heading": "Questions you could ask",
+            "items": [
+              "What are my options now?",
+              "What are the benefits and risks of waiting or induction in my situation?",
+              "What monitoring will be offered?",
+              "Who can I contact if I have concerns?",
+              "Can I have time to discuss this with my support person?"
+            ]
+          }
+        ],
+        "related": [],
+        "movementCard": true
       }
     ]
   },
@@ -649,10 +2148,22 @@
           "Gentle takeaway: You do not have to feel one “correct” way about pregnancy. Your feelings are information, and you deserve space to share them."
         ],
         "sources": [
-          "St George’s NHS / DSRF-UK. “Personalised antenatal care of pregnancies suspected or diagnosed with Down syndrome.” Includes emotional and psychological support as a core care area.",
-          "DSRF-UK. “Pregnancy pathway.” Explains the need for tailored support for families expecting a baby with a high-chance or confirmed Down syndrome diagnosis.",
-          "PMC. “Perinatal mental health: a review of progress and challenges.” Provides research context on mental health during pregnancy and after birth.",
-          "NICE. “Antenatal care: recommendations.” Supports discussion of emotional wellbeing, social support, concerns at home, and individualised antenatal care."
+          {
+            "text": "St George’s NHS / DSRF-UK. “Personalised antenatal care of pregnancies suspected or diagnosed with Down syndrome.” Includes emotional and psychological support as a core care area.",
+            "url": "https://www.stgeorges.nhs.uk/wp-content/uploads/2021/01/Personalised-antenatal-care-of-pregnancies-suspected-or-diagnosed-with-Down-syndrome.pdf"
+          },
+          {
+            "text": "DSRF-UK. “Pregnancy pathway.” Explains the need for tailored support for families expecting a baby with a high-chance or confirmed Down syndrome diagnosis.",
+            "url": "https://www.dsrf-uk.org/pregnancypathway/"
+          },
+          {
+            "text": "PMC. “Perinatal mental health: a review of progress and challenges.” Provides research context on mental health during pregnancy and after birth.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7491613/"
+          },
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Supports discussion of emotional wellbeing, social support, concerns at home, and individualised antenatal care.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          }
         ],
         "extras": []
       },
@@ -676,10 +2187,22 @@
           "Gentle takeaway: You do not need to wait until you are at breaking point. Support is valid the moment things feel heavier than you can carry alone."
         ],
         "sources": [
-          "NHS. “Postnatal depression.” Primary source for postnatal-depression symptoms, treatment, and support routes.",
-          "NHS. “Your body after the birth.” Provides postnatal recovery information and emergency-care context.",
-          "Cleveland Clinic. “Postpartum: Stages, Symptoms & Recovery Time.” Covers baby blues, postpartum depression, anxiety, and psychosis.",
-          "Somerset NHS Foundation Trust. “Your emotional wellbeing and mental health.” Provides NHS maternity information on baby blues and postnatal depression."
+          {
+            "text": "NHS. “Postnatal depression.” Primary source for postnatal-depression symptoms, treatment, and support routes.",
+            "url": "https://www.nhs.uk/mental-health/conditions/postnatal-depression/"
+          },
+          {
+            "text": "NHS. “Your body after the birth.” Provides postnatal recovery information and emergency-care context.",
+            "url": "https://www.nhs.uk/pregnancy/labour-and-birth/your-body/"
+          },
+          {
+            "text": "Cleveland Clinic. “Postpartum: Stages, Symptoms & Recovery Time.” Covers baby blues, postpartum depression, anxiety, and psychosis.",
+            "url": "https://my.clevelandclinic.org/health/articles/postpartum"
+          },
+          {
+            "text": "Somerset NHS Foundation Trust. “Your emotional wellbeing and mental health.” Provides NHS maternity information on baby blues and postnatal depression.",
+            "url": "https://www.somersetft.nhs.uk/maternity-new/maternity/after-your-babys-birth/for-you/your-emotional-wellbeing-and-mental-health/"
+          }
         ],
         "extras": []
       },
@@ -703,11 +2226,26 @@
           "Gentle takeaway: You do not need certainty to deserve support. If worry is taking up too much space, let someone help you carry it."
         ],
         "sources": [
-          "PMC. “Diagnosis and management of perinatal depression and anxiety in general practice.” Reviews perinatal anxiety/depression and barriers to seeking support.",
-          "PMC. “Perinatal mental health: a review of progress and challenges.” Provides evidence context on mental health during pregnancy and the postnatal period.",
-          "PMC. “Who is actually asked about their mental health in pregnancy and the postnatal period?” Examines gaps in mental-health enquiry and support.",
-          "NHS. “Postnatal depression.” Provides user-facing support and signposting.",
-          "St George’s NHS / DSRF-UK. “Personalised antenatal care of pregnancies suspected or diagnosed with Down syndrome.” Supports sensitive, non-directive emotional care."
+          {
+            "text": "PMC. “Diagnosis and management of perinatal depression and anxiety in general practice.” Reviews perinatal anxiety/depression and barriers to seeking support.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5519125/"
+          },
+          {
+            "text": "PMC. “Perinatal mental health: a review of progress and challenges.” Provides evidence context on mental health during pregnancy and the postnatal period.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7491613/"
+          },
+          {
+            "text": "PMC. “Who is actually asked about their mental health in pregnancy and the postnatal period?” Examines gaps in mental-health enquiry and support.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5025550/"
+          },
+          {
+            "text": "NHS. “Postnatal depression.” Provides user-facing support and signposting.",
+            "url": "https://www.nhs.uk/mental-health/conditions/postnatal-depression/"
+          },
+          {
+            "text": "St George’s NHS / DSRF-UK. “Personalised antenatal care of pregnancies suspected or diagnosed with Down syndrome.” Supports sensitive, non-directive emotional care.",
+            "url": "https://www.stgeorges.nhs.uk/wp-content/uploads/2021/01/Personalised-antenatal-care-of-pregnancies-suspected-or-diagnosed-with-Down-syndrome.pdf"
+          }
         ],
         "extras": []
       },
@@ -736,10 +2274,22 @@
           "Gentle takeaway: You do not need a huge network. One safe person, one useful contact, or one honest message can be a meaningful starting point."
         ],
         "sources": [
-          "St George’s NHS / DSRF-UK. “Personalised antenatal care of pregnancies suspected or diagnosed with Down syndrome.” Includes emotional, psychological, antenatal, and postnatal support as core care areas.",
-          "DSRF-UK. “Pregnancy pathway.” Explains the need for tailored support for families expecting a baby with a high-chance or confirmed diagnosis.",
-          "NICE. “Antenatal care: recommendations.” Recommends discussing potential benefits of peer support and providing information about local and national peer-support services.",
-          "JMIR. “Characteristics and Quality of Mobile Apps Containing Prenatal Genetic Testing Information.” Supports the need for credible, customisable pregnancy-app information and support features."
+          {
+            "text": "St George’s NHS / DSRF-UK. “Personalised antenatal care of pregnancies suspected or diagnosed with Down syndrome.” Includes emotional, psychological, antenatal, and postnatal support as core care areas.",
+            "url": "https://www.stgeorges.nhs.uk/wp-content/uploads/2021/01/Personalised-antenatal-care-of-pregnancies-suspected-or-diagnosed-with-Down-syndrome.pdf"
+          },
+          {
+            "text": "DSRF-UK. “Pregnancy pathway.” Explains the need for tailored support for families expecting a baby with a high-chance or confirmed diagnosis.",
+            "url": "https://www.dsrf-uk.org/pregnancypathway/"
+          },
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Recommends discussing potential benefits of peer support and providing information about local and national peer-support services.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "JMIR. “Characteristics and Quality of Mobile Apps Containing Prenatal Genetic Testing Information.” Supports the need for credible, customisable pregnancy-app information and support features.",
+            "url": "https://mhealth.jmir.org/2021/10/e30404"
+          }
         ],
         "extras": []
       },
@@ -768,9 +2318,18 @@
           "Gentle takeaway: You do not have to solve every future problem today. One honest conversation about one practical need can make the week feel lighter."
         ],
         "sources": [
-          "NICE. “Antenatal care: recommendations.” Covers partner involvement, respectful communication, social support, and opportunities to discuss concerns at home or domestic abuse.",
-          "National Academies / NCBI Bookshelf. “Risks to Maternal Health.” Includes maternal mental-health and intimate-partner-violence context.",
-          "St George’s NHS / DSRF-UK. “Personalised antenatal care of pregnancies suspected or diagnosed with Down syndrome.” Supports sensitive, family-centred, non-directive communication."
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers partner involvement, respectful communication, social support, and opportunities to discuss concerns at home or domestic abuse.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "National Academies / NCBI Bookshelf. “Risks to Maternal Health.” Includes maternal mental-health and intimate-partner-violence context.",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK568227/"
+          },
+          {
+            "text": "St George’s NHS / DSRF-UK. “Personalised antenatal care of pregnancies suspected or diagnosed with Down syndrome.” Supports sensitive, family-centred, non-directive communication.",
+            "url": "https://www.stgeorges.nhs.uk/wp-content/uploads/2021/01/Personalised-antenatal-care-of-pregnancies-suspected-or-diagnosed-with-Down-syndrome.pdf"
+          }
         ],
         "extras": []
       },
@@ -793,10 +2352,22 @@
           "Persistent distress still deserves professional support."
         ],
         "sources": [
-          "PMC. “A Mobile App for the Self-Report of Psychological Well-Being During Pregnancy (BrightSelf).” Discusses design considerations for pregnancy wellbeing self-report apps.",
-          "PMC. “Diagnosis and management of perinatal depression and anxiety in general practice.” Reviews support needs and barriers to care.",
-          "NHS. “Postnatal depression.” Provides user-facing support and escalation information, reinforcing that self-help does not replace professional care.",
-          "PMC. “Perinatal mental health: a review of progress and challenges.” Provides wider research context on perinatal mental-health interventions and services."
+          {
+            "text": "PMC. “A Mobile App for the Self-Report of Psychological Well-Being During Pregnancy (BrightSelf).” Discusses design considerations for pregnancy wellbeing self-report apps.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6290271/"
+          },
+          {
+            "text": "PMC. “Diagnosis and management of perinatal depression and anxiety in general practice.” Reviews support needs and barriers to care.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5519125/"
+          },
+          {
+            "text": "NHS. “Postnatal depression.” Provides user-facing support and escalation information, reinforcing that self-help does not replace professional care.",
+            "url": "https://www.nhs.uk/mental-health/conditions/postnatal-depression/"
+          },
+          {
+            "text": "PMC. “Perinatal mental health: a review of progress and challenges.” Provides wider research context on perinatal mental-health interventions and services.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7491613/"
+          }
         ],
         "extras": [
           {
@@ -836,10 +2407,22 @@
           "Gentle takeaway: You do not have to adore every change to respect what your body is doing. Adjustment takes time."
         ],
         "sources": [
-          "NHS. “Your body after the birth.” Covers postnatal bleeding, stitches, piles, bladder changes, breast changes, and recovery.",
-          "Cleveland Clinic. “Postpartum: Stages, Symptoms & Recovery Time.” Covers physical, emotional, and longer-term recovery changes.",
-          "Orlando Health. “New Mom? Watch for These 10 Things That Can Happen After Giving Birth.” Covers hair loss, night sweats, pelvic-floor issues, fatigue, and baby blues.",
-          "St George’s NHS / DSRF-UK. “Personalised antenatal care of pregnancies suspected or diagnosed with Down syndrome.” Provides emotional-support context for families receiving a suspected or confirmed diagnosis."
+          {
+            "text": "NHS. “Your body after the birth.” Covers postnatal bleeding, stitches, piles, bladder changes, breast changes, and recovery.",
+            "url": "https://www.nhs.uk/pregnancy/labour-and-birth/your-body/"
+          },
+          {
+            "text": "Cleveland Clinic. “Postpartum: Stages, Symptoms & Recovery Time.” Covers physical, emotional, and longer-term recovery changes.",
+            "url": "https://my.clevelandclinic.org/health/articles/postpartum"
+          },
+          {
+            "text": "Orlando Health. “New Mom? Watch for These 10 Things That Can Happen After Giving Birth.” Covers hair loss, night sweats, pelvic-floor issues, fatigue, and baby blues.",
+            "url": "https://www.orlandohealth.com/content-hub/new-mom-watch-for-these-10-things-that-can-happen-after-giving-birth"
+          },
+          {
+            "text": "St George’s NHS / DSRF-UK. “Personalised antenatal care of pregnancies suspected or diagnosed with Down syndrome.” Provides emotional-support context for families receiving a suspected or confirmed diagnosis.",
+            "url": "https://www.stgeorges.nhs.uk/wp-content/uploads/2021/01/Personalised-antenatal-care-of-pregnancies-suspected-or-diagnosed-with-Down-syndrome.pdf"
+          }
         ],
         "extras": []
       },
@@ -866,10 +2449,22 @@
           "Gentle takeaway: Reaching out does not mean you have failed to cope. It means you are taking your wellbeing seriously."
         ],
         "sources": [
-          "NHS. “Postnatal depression.” Covers symptoms, treatment, support routes, PANDAS, and Samaritans information.",
-          "NHS. “Your body after the birth.” Provides postpartum physical and emergency-care context.",
-          "Cleveland Clinic. “Postpartum: Stages, Symptoms & Recovery Time.” Covers postpartum depression, anxiety, and psychosis.",
-          "PMC. “Perinatal mental health: a review of progress and challenges.” Provides broader perinatal mental-health context."
+          {
+            "text": "NHS. “Postnatal depression.” Covers symptoms, treatment, support routes, PANDAS, and Samaritans information.",
+            "url": "https://www.nhs.uk/mental-health/conditions/postnatal-depression/"
+          },
+          {
+            "text": "NHS. “Your body after the birth.” Provides postpartum physical and emergency-care context.",
+            "url": "https://www.nhs.uk/pregnancy/labour-and-birth/your-body/"
+          },
+          {
+            "text": "Cleveland Clinic. “Postpartum: Stages, Symptoms & Recovery Time.” Covers postpartum depression, anxiety, and psychosis.",
+            "url": "https://my.clevelandclinic.org/health/articles/postpartum"
+          },
+          {
+            "text": "PMC. “Perinatal mental health: a review of progress and challenges.” Provides broader perinatal mental-health context.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7491613/"
+          }
         ],
         "extras": []
       }
@@ -898,10 +2493,22 @@
           "Gentle takeaway: The booking appointment is not an exam. It is the start of a care relationship where the team gets to know what support you may need."
         ],
         "sources": [
-          "NICE. “Antenatal care: recommendations.” Covers booking appointments, routine appointment numbers, history-taking, risk assessment, and booking tests.",
-          "NHS. “Your antenatal care and appointments.” Provides user-facing information on routine antenatal appointments, scans, and tests.",
-          "NHS. “Screening tests in pregnancy.” Explains that screening tests estimate the chance of some conditions and that choices are discussed with maternity professionals.",
-          "NICE. “Quality statement 1: Access to antenatal care.” Supports early access to antenatal care and the booking appointment by 10 weeks where possible."
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers booking appointments, routine appointment numbers, history-taking, risk assessment, and booking tests.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Your antenatal care and appointments.” Provides user-facing information on routine antenatal appointments, scans, and tests.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/"
+          },
+          {
+            "text": "NHS. “Screening tests in pregnancy.” Explains that screening tests estimate the chance of some conditions and that choices are discussed with maternity professionals.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/screening-tests/"
+          },
+          {
+            "text": "NICE. “Quality statement 1: Access to antenatal care.” Supports early access to antenatal care and the booking appointment by 10 weeks where possible.",
+            "url": "https://www.nice.org.uk/guidance/qs22/chapter/Quality-statement-1-Access-to-antenatal-care"
+          }
         ],
         "extras": []
       },
@@ -925,10 +2532,22 @@
           "Gentle takeaway: Routine appointments are not only for tests. They are regular chances to be heard."
         ],
         "sources": [
-          "NICE. “Antenatal care: recommendations.” Covers the content of routine antenatal appointments, including blood pressure, urine testing, wellbeing discussion, and care-plan review.",
-          "NHS. “Your antenatal care and appointments.” Provides user-facing information about antenatal appointments, scans, and tests.",
-          "NHS 111 Wales. “Routine checks and tests.” Supports explanations of routine urine and blood-pressure testing.",
-          "Tommy’s. “Your antenatal appointment schedule.” Provides an accessible overview of typical antenatal appointment timing."
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers the content of routine antenatal appointments, including blood pressure, urine testing, wellbeing discussion, and care-plan review.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Your antenatal care and appointments.” Provides user-facing information about antenatal appointments, scans, and tests.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/"
+          },
+          {
+            "text": "NHS 111 Wales. “Routine checks and tests.” Supports explanations of routine urine and blood-pressure testing.",
+            "url": "https://111.wales.nhs.uk/LiveWell/pregnancy/RoutineChecks/?print=1"
+          },
+          {
+            "text": "Tommy’s. “Your antenatal appointment schedule.” Provides an accessible overview of typical antenatal appointment timing.",
+            "url": "https://www.tommys.org/pregnancy-information/im-pregnant/antenatal-care/your-antenatal-appointment-schedule"
+          }
         ],
         "extras": []
       },
@@ -956,10 +2575,22 @@
           "Gentle takeaway: A scan can bring many emotions. You do not have to understand every term immediately — your care team should explain it clearly and give you time."
         ],
         "sources": [
-          "NICE. “Antenatal care: recommendations.” Covers the 11+2 to 14+1-week ultrasound scan for gestational age, multiple pregnancy, and optional screening.",
-          "NHS. “Screening tests in pregnancy.” Explains that screening indicates a higher or lower chance and cannot provide certainty.",
-          "UK Government. “Down’s syndrome, Edwards’ syndrome and Patau’s syndrome.” Explains the purpose of screening for these conditions.",
-          "St George’s NHS / DSRF-UK. “Personalised antenatal care of pregnancies suspected or diagnosed with Down syndrome.” Supports specialist, personalised, non-directive care."
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers the 11+2 to 14+1-week ultrasound scan for gestational age, multiple pregnancy, and optional screening.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Screening tests in pregnancy.” Explains that screening indicates a higher or lower chance and cannot provide certainty.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/screening-tests/"
+          },
+          {
+            "text": "UK Government. “Down’s syndrome, Edwards’ syndrome and Patau’s syndrome.” Explains the purpose of screening for these conditions.",
+            "url": "https://www.gov.uk/government/publications/screening-tests-for-you-and-your-baby-stfyayb/downs-syndrome-edwards-syndrome-and-pataus-syndrome-combined-or-quadruple-test-taken-on-or-after-1-june-2021"
+          },
+          {
+            "text": "St George’s NHS / DSRF-UK. “Personalised antenatal care of pregnancies suspected or diagnosed with Down syndrome.” Supports specialist, personalised, non-directive care.",
+            "url": "https://www.stgeorges.nhs.uk/wp-content/uploads/2021/01/Personalised-antenatal-care-of-pregnancies-suspected-or-diagnosed-with-Down-syndrome.pdf"
+          }
         ],
         "extras": []
       },
@@ -983,9 +2614,18 @@
           "Gentle takeaway: A detailed scan can feel big because it is big — but you do not have to hold the emotions or questions alone."
         ],
         "sources": [
-          "NICE. “Antenatal care: recommendations.” Recommends an ultrasound scan between 18+0 and 20+6 weeks for fetal-anomaly screening and placental location.",
-          "NHS. “Screening tests in pregnancy.” Provides the NHS timeline and explanation for the 20-week scan.",
-          "St George’s NHS / DSRF-UK. “Personalised antenatal care of pregnancies suspected or diagnosed with Down syndrome.” Supports detailed structural assessment and fetal echocardiography in suspected or confirmed DS pregnancies."
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Recommends an ultrasound scan between 18+0 and 20+6 weeks for fetal-anomaly screening and placental location.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Screening tests in pregnancy.” Provides the NHS timeline and explanation for the 20-week scan.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/screening-tests/"
+          },
+          {
+            "text": "St George’s NHS / DSRF-UK. “Personalised antenatal care of pregnancies suspected or diagnosed with Down syndrome.” Supports detailed structural assessment and fetal echocardiography in suspected or confirmed DS pregnancies.",
+            "url": "https://www.stgeorges.nhs.uk/wp-content/uploads/2021/01/Personalised-antenatal-care-of-pregnancies-suspected-or-diagnosed-with-Down-syndrome.pdf"
+          }
         ],
         "extras": []
       },
@@ -1009,10 +2649,22 @@
           "Gentle takeaway: Screening is information-gathering. The aim is to give you and your care team a clearer picture, not to judge you."
         ],
         "sources": [
-          "NHS. “Gestational diabetes.” Explains GDM screening, fasting, oral glucose tolerance testing, diagnosis, and follow-up.",
-          "NICE. “Antenatal care: recommendations.” Recommends an oral glucose tolerance test between 24 and 28 weeks for people assessed as at risk of GDM.",
-          "NHS. “Your antenatal care and appointments.” Covers GDM testing within the routine antenatal pathway.",
-          "NHS 111 Wales. “Routine checks and tests.” Gives additional NHS information about glucose-tolerance testing."
+          {
+            "text": "NHS. “Gestational diabetes.” Explains GDM screening, fasting, oral glucose tolerance testing, diagnosis, and follow-up.",
+            "url": "https://www.nhs.uk/conditions/gestational-diabetes/"
+          },
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Recommends an oral glucose tolerance test between 24 and 28 weeks for people assessed as at risk of GDM.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Your antenatal care and appointments.” Covers GDM testing within the routine antenatal pathway.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/"
+          },
+          {
+            "text": "NHS 111 Wales. “Routine checks and tests.” Gives additional NHS information about glucose-tolerance testing.",
+            "url": "https://111.wales.nhs.uk/LiveWell/pregnancy/RoutineChecks/?print=1"
+          }
         ],
         "extras": []
       },
@@ -1041,10 +2693,22 @@
           "Gentle takeaway: Later appointments are there to turn uncertainty into a clearer plan, one conversation at a time."
         ],
         "sources": [
-          "NICE. “Antenatal care: recommendations.” Covers later-pregnancy appointments, birth preparation, newborn screening, postnatal planning, and discussion of birth preferences.",
-          "Tommy’s. “Your antenatal appointment schedule.” Provides accessible UK information on common antenatal appointment timing.",
-          "St George’s NHS / DSRF-UK. “Personalised antenatal care of pregnancies suspected or diagnosed with Down syndrome.” Provides specialist growth, placental, wellbeing, and birth-planning context.",
-          "NHS. “Your baby’s movements.” Provides urgent movement-contact guidance relevant to later pregnancy."
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers later-pregnancy appointments, birth preparation, newborn screening, postnatal planning, and discussion of birth preferences.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "Tommy’s. “Your antenatal appointment schedule.” Provides accessible UK information on common antenatal appointment timing.",
+            "url": "https://www.tommys.org/pregnancy-information/im-pregnant/antenatal-care/your-antenatal-appointment-schedule"
+          },
+          {
+            "text": "St George’s NHS / DSRF-UK. “Personalised antenatal care of pregnancies suspected or diagnosed with Down syndrome.” Provides specialist growth, placental, wellbeing, and birth-planning context.",
+            "url": "https://www.stgeorges.nhs.uk/wp-content/uploads/2021/01/Personalised-antenatal-care-of-pregnancies-suspected-or-diagnosed-with-Down-syndrome.pdf"
+          },
+          {
+            "text": "NHS. “Your baby’s movements.” Provides urgent movement-contact guidance relevant to later pregnancy.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/"
+          }
         ],
         "extras": []
       },
@@ -1068,10 +2732,22 @@
           "Gentle takeaway: Postnatal care is not an afterthought. You deserve recovery support, honest conversations, and help that fits your family."
         ],
         "sources": [
-          "NHS. “Your body after the birth.” Covers physical recovery, bleeding, stitches, bladder and bowel changes, and urgent symptoms.",
-          "Cleveland Clinic. “Postpartum: Stages, Symptoms & Recovery Time.” Covers physical, emotional, and longer-term postpartum recovery.",
-          "Orlando Health. “New Mom? Watch for These 10 Things That Can Happen After Giving Birth.” Covers common postpartum symptoms and practical support planning.",
-          "St George’s NHS / DSRF-UK. “Personalised antenatal care of pregnancies suspected or diagnosed with Down syndrome.” Covers neonatal planning, feeding, breastfeeding, and family support."
+          {
+            "text": "NHS. “Your body after the birth.” Covers physical recovery, bleeding, stitches, bladder and bowel changes, and urgent symptoms.",
+            "url": "https://www.nhs.uk/pregnancy/labour-and-birth/your-body/"
+          },
+          {
+            "text": "Cleveland Clinic. “Postpartum: Stages, Symptoms & Recovery Time.” Covers physical, emotional, and longer-term postpartum recovery.",
+            "url": "https://my.clevelandclinic.org/health/articles/postpartum"
+          },
+          {
+            "text": "Orlando Health. “New Mom? Watch for These 10 Things That Can Happen After Giving Birth.” Covers common postpartum symptoms and practical support planning.",
+            "url": "https://www.orlandohealth.com/content-hub/new-mom-watch-for-these-10-things-that-can-happen-after-giving-birth"
+          },
+          {
+            "text": "St George’s NHS / DSRF-UK. “Personalised antenatal care of pregnancies suspected or diagnosed with Down syndrome.” Covers neonatal planning, feeding, breastfeeding, and family support.",
+            "url": "https://www.stgeorges.nhs.uk/wp-content/uploads/2021/01/Personalised-antenatal-care-of-pregnancies-suspected-or-diagnosed-with-Down-syndrome.pdf"
+          }
         ],
         "extras": []
       }
@@ -1095,9 +2771,18 @@
         ],
         "keyPoints": [],
         "sources": [
-          "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Used for pregnancy physiology and nutrient-requirement context.",
-          "NHS Inform. “Eating well in pregnancy.” Used for practical healthy-eating information during pregnancy.",
-          "NICE. “Antenatal care: recommendations.” Supports nutrition and diet information as part of antenatal care."
+          {
+            "text": "Jouanne M, et al. “Nutrient Requirements during Pregnancy and Lactation.” Used for pregnancy physiology and nutrient-requirement context.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7926714/"
+          },
+          {
+            "text": "NHS Inform. “Eating well in pregnancy.” Used for practical healthy-eating information during pregnancy.",
+            "url": "https://www.nhsinform.scot/ready-steady-baby/pregnancy/looking-after-yourself-and-your-baby/eating-well-in-pregnancy/"
+          },
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Supports nutrition and diet information as part of antenatal care.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          }
         ],
         "extras": []
       },
@@ -1115,9 +2800,18 @@
         ],
         "keyPoints": [],
         "sources": [
-          "NHS. “Foods to avoid in pregnancy.” States that pregnant people should have no more than 200 mg of caffeine per day.",
-          "NHS Inform. “Eating well in pregnancy.” Provides broader pregnancy food-and-drink guidance.",
-          "Just One Norfolk. “Eating Well in Pregnancy.” Notes caffeine sources including tea, coffee, energy drinks, cola, and chocolate."
+          {
+            "text": "NHS. “Foods to avoid in pregnancy.” States that pregnant people should have no more than 200 mg of caffeine per day.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/"
+          },
+          {
+            "text": "NHS Inform. “Eating well in pregnancy.” Provides broader pregnancy food-and-drink guidance.",
+            "url": "https://www.nhsinform.scot/ready-steady-baby/pregnancy/looking-after-yourself-and-your-baby/eating-well-in-pregnancy/"
+          },
+          {
+            "text": "Just One Norfolk. “Eating Well in Pregnancy.” Notes caffeine sources including tea, coffee, energy drinks, cola, and chocolate.",
+            "url": "https://www.justonenorfolk.nhs.uk/healthy-lifestyles/eat-better/eating-well-in-pregnancy/"
+          }
         ],
         "extras": []
       },
@@ -1135,9 +2829,18 @@
         ],
         "keyPoints": [],
         "sources": [
-          "NHS. “Foods to avoid in pregnancy.” Primary source for pregnancy food safety, including dairy, meat, eggs, fish, caffeine, alcohol, and food hygiene.",
-          "Cambridge University Press / Public Health Nutrition. “Adherence to national guidance on foods and drinks to limit or avoid during pregnancy in England.” Supports the need for clear communication about food guidance.",
-          "PMC. “Provision of information by midwives for pregnant women in England on foods/drinks to avoid or limit.” Supports the importance of accurate, accessible pregnancy food guidance."
+          {
+            "text": "NHS. “Foods to avoid in pregnancy.” Primary source for pregnancy food safety, including dairy, meat, eggs, fish, caffeine, alcohol, and food hygiene.",
+            "url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/"
+          },
+          {
+            "text": "Cambridge University Press / Public Health Nutrition. “Adherence to national guidance on foods and drinks to limit or avoid during pregnancy in England.” Supports the need for clear communication about food guidance.",
+            "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A79C09FDFDA8D7DBFF1798FF4B34C407/S1368980024000600a.pdf/div-class-title-adherence-to-national-guidance-on-foods-and-drinks-to-limit-or-avoid-in-pregnancy-in-england-div.pdf"
+          },
+          {
+            "text": "PMC. “Provision of information by midwives for pregnant women in England on foods/drinks to avoid or limit.” Supports the importance of accurate, accessible pregnancy food guidance.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9993745/"
+          }
         ],
         "extras": []
       },
@@ -1155,9 +2858,18 @@
         ],
         "keyPoints": [],
         "sources": [
-          "NICE. “Antenatal care: recommendations.” States that information about physical activity should be discussed in a non-judgemental, compassionate, and personalised way.",
-          "NHS Inform. “Eating well in pregnancy.” Provides healthy-pregnancy and lifestyle context.",
-          "NICE. “Antenatal care: recommendations.” Supports individual assessment and more tailored care where personal circumstances require it."
+          {
+            "text": "NICE. “Antenatal care: recommendations.” States that information about physical activity should be discussed in a non-judgemental, compassionate, and personalised way.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS Inform. “Eating well in pregnancy.” Provides healthy-pregnancy and lifestyle context.",
+            "url": "https://www.nhsinform.scot/ready-steady-baby/pregnancy/looking-after-yourself-and-your-baby/eating-well-in-pregnancy/"
+          },
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Supports individual assessment and more tailored care where personal circumstances require it.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          }
         ],
         "extras": []
       },
@@ -1175,9 +2887,18 @@
         ],
         "keyPoints": [],
         "sources": [
-          "NHS Inform. “Eating well in pregnancy.” Provides evidence-based pregnancy nutrition guidance.",
-          "NICE. “Antenatal care: recommendations.” Supports evidence-based, individualised health information during pregnancy.",
-          "NHS. “Screening tests in pregnancy.” Shows that recognised screening and diagnostic pathways — rather than cravings — are used to assess certain conditions during pregnancy."
+          {
+            "text": "NHS Inform. “Eating well in pregnancy.” Provides evidence-based pregnancy nutrition guidance.",
+            "url": "https://www.nhsinform.scot/ready-steady-baby/pregnancy/looking-after-yourself-and-your-baby/eating-well-in-pregnancy/"
+          },
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Supports evidence-based, individualised health information during pregnancy.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Screening tests in pregnancy.” Shows that recognised screening and diagnostic pathways — rather than cravings — are used to assess certain conditions during pregnancy.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/screening-tests/"
+          }
         ],
         "extras": []
       },
@@ -1195,8 +2916,14 @@
         ],
         "keyPoints": [],
         "sources": [
-          "NHS. “Your antenatal care and appointments.” Provides maternity-care context and encourages discussion of individual concerns with the care team.",
-          "NICE. “Antenatal care: recommendations.” Supports individualised antenatal care and discussion of personal needs."
+          {
+            "text": "NHS. “Your antenatal care and appointments.” Provides maternity-care context and encourages discussion of individual concerns with the care team.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/"
+          },
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Supports individualised antenatal care and discussion of personal needs.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          }
         ],
         "extras": []
       },
@@ -1214,8 +2941,14 @@
         ],
         "keyPoints": [],
         "sources": [
-          "NICE. “Antenatal care: recommendations.” Includes a heartburn section, with information on dietary/lifestyle changes and consideration of antacids or alginate treatment.",
-          "NHS Inform. “Eating well in pregnancy.” Provides general pregnancy food and wellbeing context."
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Includes a heartburn section, with information on dietary/lifestyle changes and consideration of antacids or alginate treatment.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS Inform. “Eating well in pregnancy.” Provides general pregnancy food and wellbeing context.",
+            "url": "https://www.nhsinform.scot/ready-steady-baby/pregnancy/looking-after-yourself-and-your-baby/eating-well-in-pregnancy/"
+          }
         ],
         "extras": []
       },
@@ -1233,9 +2966,18 @@
         ],
         "keyPoints": [],
         "sources": [
-          "NICE. “Antenatal care: recommendations.” Covers fundal-height measurement, concerns about fetal growth, and when ultrasound assessment may be needed.",
-          "NHS. “Screening tests in pregnancy.” Covers ultrasound and clinical screening pathways during pregnancy.",
-          "Just One Norfolk. “Pregnancy Journey Timeline.” Provides scan and pregnancy-timeline context."
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers fundal-height measurement, concerns about fetal growth, and when ultrasound assessment may be needed.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NHS. “Screening tests in pregnancy.” Covers ultrasound and clinical screening pathways during pregnancy.",
+            "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/screening-tests/"
+          },
+          {
+            "text": "Just One Norfolk. “Pregnancy Journey Timeline.” Provides scan and pregnancy-timeline context.",
+            "url": "https://www.justonenorfolk.nhs.uk/pregnancy-early-days/your-pregnancy-journey/pregnancy-journey/"
+          }
         ],
         "extras": []
       },
@@ -1253,9 +2995,18 @@
         ],
         "keyPoints": [],
         "sources": [
-          "NICE. “Antenatal care: recommendations.” Covers birth-preference discussion, prolonged pregnancy, and referral to induction-of-labour guidance.",
-          "NICE. “Inducing labour.” Provides evidence-based guidance on induction rather than unproven self-induction methods.",
-          "NICE. “Antenatal care: recommendations.” Includes heartburn guidance relevant to food choices that may aggravate symptoms for some people."
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Covers birth-preference discussion, prolonged pregnancy, and referral to induction-of-labour guidance.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          },
+          {
+            "text": "NICE. “Inducing labour.” Provides evidence-based guidance on induction rather than unproven self-induction methods.",
+            "url": "https://www.nice.org.uk/guidance/ng207"
+          },
+          {
+            "text": "NICE. “Antenatal care: recommendations.” Includes heartburn guidance relevant to food choices that may aggravate symptoms for some people.",
+            "url": "https://www.nice.org.uk/guidance/ng201/chapter/recommendations"
+          }
         ],
         "extras": []
       },
@@ -1273,10 +3024,22 @@
         ],
         "keyPoints": [],
         "sources": [
-          "NHS. “Postnatal depression.” Covers symptoms, treatment, help-seeking, and available support.",
-          "Cleveland Clinic. “Postpartum: Stages, Symptoms & Recovery Time.” Covers postpartum depression, anxiety, psychosis, and recovery.",
-          "DSRF-UK. “Pregnancy pathway.” Provides support context for families expecting a baby with a high-chance or confirmed Down syndrome diagnosis.",
-          "PMC. “Diagnosis and management of perinatal depression and anxiety in general practice.” Provides research evidence on perinatal anxiety/depression and barriers to seeking support."
+          {
+            "text": "NHS. “Postnatal depression.” Covers symptoms, treatment, help-seeking, and available support.",
+            "url": "https://www.nhs.uk/mental-health/conditions/postnatal-depression/"
+          },
+          {
+            "text": "Cleveland Clinic. “Postpartum: Stages, Symptoms & Recovery Time.” Covers postpartum depression, anxiety, psychosis, and recovery.",
+            "url": "https://my.clevelandclinic.org/health/articles/postpartum"
+          },
+          {
+            "text": "DSRF-UK. “Pregnancy pathway.” Provides support context for families expecting a baby with a high-chance or confirmed Down syndrome diagnosis.",
+            "url": "https://www.dsrf-uk.org/pregnancypathway/"
+          },
+          {
+            "text": "PMC. “Diagnosis and management of perinatal depression and anxiety in general practice.” Provides research evidence on perinatal anxiety/depression and barriers to seeking support.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5519125/"
+          }
         ],
         "extras": []
       }

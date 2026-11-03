@@ -5,6 +5,7 @@ import 'package:natal_iq/features/auth/services/auth_service.dart';
 import 'package:natal_iq/features/community/models/community.dart';
 import 'package:natal_iq/features/community/models/community_comment.dart';
 import 'package:natal_iq/features/community/models/community_post.dart';
+import 'package:natal_iq/features/community/services/cloudinary_service.dart';
 
 /// Firestore-backed communities (join/leave, create), posts, 2-level comment
 /// threads, and likes. Mirrors [AuthService]'s `users/{uid}` convention:
@@ -55,7 +56,7 @@ class CommunityService {
     return _communities.doc(communityId).snapshots().map((d) => d.exists ? Community.fromDoc(d) : null);
   }
 
-  static Future<String> createCommunity({required String name, required String description}) async {
+  static Future<String> createCommunity({required String name, required String description, Uint8List? image}) async {
     final uid = AuthService.instance.uid;
     if (uid == null) throw StateError('Must be logged in to create a community.');
     final community = Community(
@@ -66,10 +67,18 @@ class CommunityService {
       creatorName: AuthService.instance.displayName,
       memberCount: 1,
       createdAt: DateTime.now(),
+      imageUrl: image == null ? null : await CloudinaryService.uploadImage(image),
     );
     final doc = await _communities.add(community.toJson());
     await doc.collection('members').doc(uid).set({'joinedAt': FieldValue.serverTimestamp()});
     return doc.id;
+  }
+
+  /// Uploads [image] to Cloudinary and stores its URL on the community, or
+  /// with null removes it. Only the creator sees this option in the UI.
+  static Future<void> setCommunityImage(String communityId, Uint8List? image) async {
+    final imageUrl = image == null ? null : await CloudinaryService.uploadImage(image);
+    await _communities.doc(communityId).update({'imageUrl': imageUrl ?? FieldValue.delete()});
   }
 
   static Stream<bool> watchIsMember(String communityId) {
@@ -97,6 +106,20 @@ class CommunityService {
         tx.update(communityRef, {'memberCount': FieldValue.increment(1)});
         return true;
       }
+    });
+  }
+
+  /// Leaves [communityId] if currently a member; a no-op otherwise.
+  static Future<void> leaveCommunity(String communityId) async {
+    final uid = AuthService.instance.uid;
+    if (uid == null) throw StateError('Must be logged in to leave a community.');
+    final communityRef = _communities.doc(communityId);
+    final memberRef = communityRef.collection('members').doc(uid);
+    await _firestore.runTransaction<void>((tx) async {
+      final memberSnap = await tx.get(memberRef);
+      if (!memberSnap.exists) return;
+      tx.delete(memberRef);
+      tx.update(communityRef, {'memberCount': FieldValue.increment(-1)});
     });
   }
 

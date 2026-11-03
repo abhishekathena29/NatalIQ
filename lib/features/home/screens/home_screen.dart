@@ -8,6 +8,8 @@ import 'package:natal_iq/features/community/models/community_post.dart';
 import 'package:natal_iq/features/community/services/community_service.dart';
 import 'package:natal_iq/features/community/widgets/post_card.dart';
 import 'package:natal_iq/features/home/widgets/journal_suggestions_section.dart';
+import 'package:natal_iq/features/learn/models/learn_module.dart';
+import 'package:natal_iq/features/learn/services/learn_content_service.dart';
 import 'package:natal_iq/core/theme/app_theme.dart';
 import 'package:natal_iq/core/widgets/common.dart';
 import 'package:natal_iq/core/widgets/mobile_shell.dart';
@@ -24,10 +26,10 @@ class HomeScreen extends StatelessWidget {
   ];
 
   static const _modules = [
-    (path: '/doctors', label: 'Doctors & experts', icon: LucideIcons.stethoscope, note: 'Verified advice'),
+    (path: '/hospitals', label: 'Hospitals & care', icon: LucideIcons.hospital, note: 'Find care on Google Maps'),
     (path: '/community', label: 'Community', icon: LucideIcons.users, note: 'Peer support'),
     (path: '/videos', label: 'Videos & yoga', icon: LucideIcons.video, note: 'Gentle practice'),
-    (path: '/reminders', label: 'Reminders', icon: LucideIcons.bell, note: 'Meds & water'),
+    (path: '/reminders', label: 'Reminders', icon: LucideIcons.bell, note: 'Vitamins, water & more'),
     (path: '/caregiver', label: 'Caregiver mode', icon: LucideIcons.handHeart, note: 'For family'),
   ];
 
@@ -117,19 +119,7 @@ class HomeScreen extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 4),
-                          Text(
-                            'Your baby is the size of a papaya',
-                            style: displayFont(fontSize: 20, fontWeight: FontWeight.w600),
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            'Tiny eyebrows are forming this week. Keep hydrated and take gentle walks.',
-                            style: sansFont(
-                              fontSize: 13,
-                              color: AppColors.mutedForeground,
-                              height: 1.5,
-                            ),
-                          ),
+                          _ThisWeekCard(week: week),
                           const SizedBox(height: 16),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -314,6 +304,50 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// This week's Baby Development card, shortened for the dashboard: title,
+/// gentle takeaway, and a link to the full card.
+class _ThisWeekCard extends StatelessWidget {
+  final int week;
+  const _ThisWeekCard({required this.week});
+
+  static const _takeawayPrefix = 'Gentle takeaway:';
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<LearnLesson?>(
+      future: LearnContentService.babyDevelopmentWeek(week),
+      builder: (context, snapshot) {
+        final lesson = snapshot.data;
+        if (lesson == null) return const SizedBox(height: 48);
+        final takeaway = lesson.body.lastWhere((p) => p.startsWith(_takeawayPrefix), orElse: () => lesson.body.first);
+        return GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => context.push('/learn/$kBabyDevelopmentModuleId/${lesson.id}'),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                lesson.title.split(' — ').last,
+                style: displayFont(fontSize: 20, fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                takeaway.replaceFirst(_takeawayPrefix, '').trim(),
+                style: sansFont(fontSize: 13, color: AppColors.mutedForeground, height: 1.5),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Read this week’s card →',
+                style: sansFont(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

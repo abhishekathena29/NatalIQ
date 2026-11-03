@@ -17,6 +17,9 @@ class Community {
   final int memberCount;
   final DateTime createdAt;
 
+  /// Cloudinary URL of the creator-set image (≤512px JPEG).
+  final String? imageUrl;
+
   const Community({
     required this.id,
     required this.name,
@@ -25,6 +28,7 @@ class Community {
     required this.creatorName,
     required this.memberCount,
     required this.createdAt,
+    this.imageUrl,
   });
 
   factory Community.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
@@ -37,6 +41,7 @@ class Community {
       creatorName: data['creatorName'] as String? ?? 'Member',
       memberCount: data['memberCount'] as int? ?? 0,
       createdAt: (data['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
+      imageUrl: data['imageUrl'] as String?,
     );
   }
 
@@ -47,5 +52,6 @@ class Community {
         'creatorName': creatorName,
         'memberCount': memberCount,
         'createdAt': FieldValue.serverTimestamp(),
+        if (imageUrl != null) 'imageUrl': imageUrl,
       };
 }

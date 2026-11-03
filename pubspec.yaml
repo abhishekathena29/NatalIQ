@@ -43,10 +43,13 @@ dependencies:
   firebase_core:
   firebase_auth:
   cloud_firestore:
-  home_widget:
   flutter_local_notifications:
   timezone:
   http:
+  url_launcher: ^6.3.3
+  youtube_player_iframe: ^6.0.2
+  image_picker: ^1.2.4
+  flutter_timezone: ^5.1.1
 
 dev_dependencies:
   flutter_test:

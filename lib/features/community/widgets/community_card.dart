@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import 'package:natal_iq/core/theme/app_theme.dart';
 import 'package:natal_iq/core/widgets/common.dart';
 import 'package:natal_iq/features/community/models/community.dart';
+import 'package:natal_iq/features/community/widgets/community_avatar.dart';
 import 'package:natal_iq/features/community/widgets/join_button.dart';
 
 class CommunityCard extends StatelessWidget {
@@ -14,13 +14,12 @@ class CommunityCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tone = toneForCommunity(community.id);
     return AppCard(
       onTap: onTap,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ToneIconTile(icon: LucideIcons.users, tone: tone),
+          CommunityAvatar.of(community),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -50,7 +49,7 @@ class CommunityCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 10),
-          JoinButton(communityId: community.id),
+          JoinButton(communityId: community.id, communityName: community.name),
         ],
       ),
     );

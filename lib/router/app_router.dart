@@ -8,7 +8,7 @@ import 'package:natal_iq/features/community/screens/community_screen.dart';
 import 'package:natal_iq/features/community/screens/create_community_screen.dart';
 import 'package:natal_iq/features/community/screens/create_post_screen.dart';
 import 'package:natal_iq/features/community/screens/post_detail_screen.dart';
-import 'package:natal_iq/features/more/screens/doctors_screen.dart';
+import 'package:natal_iq/features/hospitals/screens/hospitals_screen.dart';
 import 'package:natal_iq/features/home/screens/home_screen.dart';
 import 'package:natal_iq/features/journal/screens/journal_entry_screen.dart';
 import 'package:natal_iq/features/journal/screens/journal_screen.dart';
@@ -16,6 +16,7 @@ import 'package:natal_iq/features/learn/screens/exercise_practice_screen.dart';
 import 'package:natal_iq/features/learn/screens/exercises_screen.dart';
 import 'package:natal_iq/features/learn/screens/learn_lesson_screen.dart';
 import 'package:natal_iq/features/learn/screens/learn_module_screen.dart';
+import 'package:natal_iq/features/learn/screens/video_player_screen.dart';
 import 'package:natal_iq/features/more/screens/learn_screen.dart';
 import 'package:natal_iq/features/auth/screens/login_screen.dart';
 import 'package:natal_iq/features/more/screens/more_screen.dart';
@@ -99,7 +100,11 @@ final appRouter = GoRouter(
     GoRoute(path: '/quiz', builder: (context, state) => const QuizScreen()),
     GoRoute(path: '/reminders', builder: (context, state) => const RemindersScreen()),
     GoRoute(path: '/videos', builder: (context, state) => const VideosScreen()),
-    GoRoute(path: '/doctors', builder: (context, state) => const DoctorsScreen()),
+    GoRoute(
+      path: '/videos/:videoId',
+      builder: (context, state) => VideoPlayerScreen(youtubeId: state.pathParameters['videoId']!),
+    ),
+    GoRoute(path: '/hospitals', builder: (context, state) => const HospitalsScreen()),
     GoRoute(path: '/caregiver', builder: (context, state) => const CaregiverScreen()),
     GoRoute(path: '/journal', builder: (context, state) => const JournalScreen()),
     GoRoute(

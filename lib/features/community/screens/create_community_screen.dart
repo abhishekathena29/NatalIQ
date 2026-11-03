@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -5,6 +7,7 @@ import 'package:natal_iq/core/theme/app_theme.dart';
 import 'package:natal_iq/core/widgets/common.dart';
 import 'package:natal_iq/core/widgets/mobile_shell.dart';
 import 'package:natal_iq/features/community/services/community_service.dart';
+import 'package:natal_iq/features/community/widgets/community_avatar.dart';
 
 class CreateCommunityScreen extends StatefulWidget {
   const CreateCommunityScreen({super.key});
@@ -18,12 +21,24 @@ class _CreateCommunityScreenState extends State<CreateCommunityScreen> {
   final _descController = TextEditingController();
   bool _submitting = false;
   String? _error;
+  Uint8List? _image;
 
   @override
   void dispose() {
     _nameController.dispose();
     _descController.dispose();
     super.dispose();
+  }
+
+  Future<void> _pickImage() async {
+    try {
+      final image = await pickCommunityImage();
+      if (image != null && mounted) setState(() => _image = image);
+    } on StateError catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } catch (_) {
+      if (mounted) setState(() => _error = "Couldn't open your photos.");
+    }
   }
 
   Future<void> _submit() async {
@@ -37,6 +52,7 @@ class _CreateCommunityScreenState extends State<CreateCommunityScreen> {
       final id = await CommunityService.createCommunity(
         name: name,
         description: _descController.text.trim(),
+        image: _image,
       );
       if (!mounted) return;
       context.pushReplacement('/community/$id');
@@ -59,6 +75,26 @@ class _CreateCommunityScreenState extends State<CreateCommunityScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            SectionLabel('Image (optional)', padding: const EdgeInsets.only(bottom: 6)),
+            Row(
+              children: [
+                CommunityAvatar(communityId: 'new', imageBytes: _image, size: 64),
+                const SizedBox(width: 14),
+                TextButton(
+                  onPressed: _pickImage,
+                  child: Text(
+                    _image == null ? 'Choose a photo' : 'Change photo',
+                    style: sansFont(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primary),
+                  ),
+                ),
+                if (_image != null)
+                  TextButton(
+                    onPressed: () => setState(() => _image = null),
+                    child: Text('Remove', style: sansFont(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.mutedForeground)),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 16),
             SectionLabel('Name', padding: const EdgeInsets.only(bottom: 6)),
             Container(
               decoration: BoxDecoration(
@@ -69,7 +105,6 @@ class _CreateCommunityScreenState extends State<CreateCommunityScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: TextField(
                 controller: _nameController,
-                autofocus: true,
                 maxLength: 40,
                 style: sansFont(fontSize: 14),
                 decoration: InputDecoration(

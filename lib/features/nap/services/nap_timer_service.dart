@@ -1,30 +1,23 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:home_widget/home_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:natal_iq/features/nap/models/nap_session.dart';
 import 'package:natal_iq/features/nap/services/nap_notifications.dart';
 import 'package:natal_iq/features/nap/services/nap_storage.dart';
 
-/// The App Group shared between the app and the iOS NapWidget extension.
-/// Must match the group id configured on both Xcode targets — see
-/// ios/NapWidget/README.md.
-const napWidgetAppGroupId = 'group.com.example.natalIq.nap';
-
-const _androidWidgetProviderName = 'NapWidgetProvider';
-const _iosWidgetName = 'NapWidget';
-
 /// Tracks the in-progress nap (if any), same `ChangeNotifier` singleton shape
-/// as [AuthService]. Persists the running session's start time immediately so
-/// an app kill mid-nap doesn't lose it, and mirrors status to the Android/iOS
-/// home screen widgets via `home_widget` on every change.
+/// as [AuthService]. Persists the running session immediately so an app kill
+/// mid-nap doesn't lose it; the alarm itself is scheduled with the OS, so it
+/// still fires while the app is closed.
 class NapTimerService extends ChangeNotifier {
   NapTimerService._();
   static final NapTimerService instance = NapTimerService._();
 
-  static const _kRunningStart = 'aanya.nap.running.startMillis.v1';
+  static const _kRunning = 'aanya.nap.running.v2';
+  static const _kLegacyRunningStart = 'aanya.nap.running.startMillis.v1';
 
   NapSession? _running;
 
@@ -32,25 +25,47 @@ class NapTimerService extends ChangeNotifier {
   bool get isRunning => _running != null;
   Duration get elapsed => _running == null ? Duration.zero : DateTime.now().difference(_running!.startTime);
 
-  Future<void> init() async {
-    HomeWidget.setAppGroupId(napWidgetAppGroupId);
-    final prefs = await SharedPreferences.getInstance();
-    final startMillis = prefs.getInt(_kRunningStart);
-    if (startMillis != null) {
-      _running = NapSession(id: NapStorage.newSessionId(), startTime: DateTime.fromMillisecondsSinceEpoch(startMillis));
-      await _pushWidgetUpdate();
-    }
+  /// Time left on a countdown nap (never negative), or null if open-ended.
+  Duration? get remaining {
+    final alarmAt = _running?.alarmAt;
+    if (alarmAt == null) return null;
+    final left = alarmAt.difference(DateTime.now());
+    return left.isNegative ? Duration.zero : left;
   }
 
-  Future<void> start() async {
-    if (_running != null) return;
-    final now = DateTime.now();
-    _running = NapSession(id: NapStorage.newSessionId(), startTime: now);
+  Future<void> init() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt(_kRunningStart, now.millisecondsSinceEpoch);
+    final raw = prefs.getString(_kRunning);
+    if (raw != null) {
+      try {
+        _running = NapSession.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+      } catch (_) {
+        await prefs.remove(_kRunning);
+      }
+    } else {
+      final legacyStart = prefs.getInt(_kLegacyRunningStart);
+      if (legacyStart != null) {
+        _running = NapSession(id: NapStorage.newSessionId(), startTime: DateTime.fromMillisecondsSinceEpoch(legacyStart));
+        await prefs.remove(_kLegacyRunningStart);
+        await prefs.setString(_kRunning, jsonEncode(_running!.toJson()));
+      }
+    }
+    if (_running != null) unawaited(NapNotifications.instance.restoreOngoing(_running!));
+  }
+
+  Future<void> start({String? label, Duration? target}) async {
+    if (_running != null) return;
+    final trimmed = label?.trim();
+    _running = NapSession(
+      id: NapStorage.newSessionId(),
+      startTime: DateTime.now(),
+      label: (trimmed?.isEmpty ?? true) ? null : trimmed,
+      target: target,
+    );
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_kRunning, jsonEncode(_running!.toJson()));
     notifyListeners();
-    await _pushWidgetUpdate();
-    unawaited(NapNotifications.instance.scheduleStillNappingReminder(now));
+    unawaited(NapNotifications.instance.onNapStarted(_running!));
   }
 
   Future<void> stop({String? note}) async {
@@ -60,15 +75,8 @@ class NapTimerService extends ChangeNotifier {
     await NapStorage.addSession(finished);
     _running = null;
     final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(_kRunningStart);
+    await prefs.remove(_kRunning);
     notifyListeners();
-    await _pushWidgetUpdate();
-    unawaited(NapNotifications.instance.cancelReminder());
-  }
-
-  Future<void> _pushWidgetUpdate() async {
-    await HomeWidget.saveWidgetData<bool>('nap_is_running', isRunning);
-    await HomeWidget.saveWidgetData<String>('nap_start_iso', _running?.startTime.toIso8601String());
-    await HomeWidget.updateWidget(androidName: _androidWidgetProviderName, iOSName: _iosWidgetName);
+    unawaited(NapNotifications.instance.cancelAll());
   }
 }

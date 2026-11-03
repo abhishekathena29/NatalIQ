@@ -15,7 +15,7 @@ class MoreScreen extends StatelessWidget {
     (
       label: 'Care',
       items: [
-        (path: '/doctors', label: 'Doctors & experts', icon: LucideIcons.stethoscope),
+        (path: '/hospitals', label: 'Hospitals & care', icon: LucideIcons.hospital),
         (path: '/quiz', label: 'Symptom checker', icon: LucideIcons.clipboardList),
         (path: '/reminders', label: 'Reminders', icon: LucideIcons.bell),
       ],

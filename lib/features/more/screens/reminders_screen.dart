@@ -4,17 +4,17 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:natal_iq/core/theme/app_theme.dart';
 import 'package:natal_iq/core/widgets/common.dart';
 import 'package:natal_iq/core/widgets/mobile_shell.dart';
+import 'package:natal_iq/features/more/models/reminder.dart';
+import 'package:natal_iq/features/more/services/reminder_notifications.dart';
+import 'package:natal_iq/features/more/services/reminder_storage.dart';
 
-class _Reminder {
-  final String id;
-  final String label;
-  final String time;
-  final IconData icon;
-  bool on;
-  final AppTone tone;
-
-  _Reminder({required this.id, required this.label, required this.time, required this.icon, required this.on, required this.tone});
-}
+/// Quick-fill ideas shown in the add sheet.
+const _suggestions = [
+  (label: 'Prenatal vitamin', iconKey: 'pill', hour: 8, minute: 0),
+  (label: 'Iron supplement', iconKey: 'pill', hour: 13, minute: 0),
+  (label: 'Drink some water', iconKey: 'water', hour: 11, minute: 0),
+  (label: 'Gentle walk', iconKey: 'walk', hour: 18, minute: 30),
+];
 
 class RemindersScreen extends StatefulWidget {
   const RemindersScreen({super.key});
@@ -24,15 +24,50 @@ class RemindersScreen extends StatefulWidget {
 }
 
 class _RemindersScreenState extends State<RemindersScreen> {
-  final _reminders = [
-    _Reminder(id: '1', label: 'Prenatal vitamin', time: '8:00 AM', icon: LucideIcons.pill, on: true, tone: AppTone.blush),
-    _Reminder(id: '2', label: 'Iron supplement', time: '1:00 PM', icon: LucideIcons.pill, on: true, tone: AppTone.peach),
-    _Reminder(id: '3', label: 'Water break', time: 'Every 2h', icon: LucideIcons.droplet, on: true, tone: AppTone.sage),
-    _Reminder(id: '4', label: 'Evening walk', time: '6:30 PM', icon: LucideIcons.footprints, on: false, tone: AppTone.peach),
-  ];
+  List<Reminder>? _reminders;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final reminders = await ReminderStorage.load();
+    if (mounted) setState(() => _reminders = reminders);
+  }
+
+  Future<void> _save(Reminder reminder) async {
+    await ReminderStorage.upsert(reminder);
+    await ReminderNotifications.instance.sync(reminder);
+    await _load();
+  }
+
+  Future<void> _delete(Reminder reminder) async {
+    await ReminderNotifications.instance.cancel(reminder);
+    await ReminderStorage.delete(reminder.id);
+    await _load();
+  }
+
+  Future<void> _openEditor([Reminder? existing]) async {
+    final result = await showModalBottomSheet<_EditorResult>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.card,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+      builder: (_) => _ReminderEditor(existing: existing),
+    );
+    if (result == null) return;
+    if (result.delete && existing != null) {
+      await _delete(existing);
+    } else if (result.reminder != null) {
+      await _save(result.reminder!);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    final reminders = _reminders;
     return MobileShell(
       title: 'Reminders',
       subtitle: 'Little nudges of care',
@@ -41,36 +76,270 @@ class _RemindersScreenState extends State<RemindersScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            ..._reminders.map((r) => Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: AppCard(
-                    child: Row(
-                      children: [
-                        ToneIconTile(icon: r.icon, tone: r.tone, size: 44),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(r.label, style: sansFont(fontSize: 14, fontWeight: FontWeight.w700)),
-                              Text(r.time, style: sansFont(fontSize: 11, color: AppColors.mutedForeground)),
-                            ],
-                          ),
-                        ),
-                        _ReminderSwitch(
-                          on: r.on,
-                          onChanged: () => setState(() => r.on = !r.on),
-                        ),
-                      ],
-                    ),
+            if (reminders == null)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 40),
+                child: Center(child: CircularProgressIndicator(color: AppColors.primary)),
+              )
+            else if (reminders.isEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 28),
+                child: Center(
+                  child: Text(
+                    'No reminders yet. Add one for vitamins, water,\nappointments — anything you want a nudge for.',
+                    textAlign: TextAlign.center,
+                    style: sansFont(fontSize: 13, color: AppColors.mutedForeground, height: 1.5),
                   ),
-                )),
+                ),
+              )
+            else
+              ...reminders.map((r) => Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Dismissible(
+                      key: ValueKey(r.id),
+                      direction: DismissDirection.endToStart,
+                      confirmDismiss: (_) async {
+                        await _delete(r);
+                        return false;
+                      },
+                      background: Container(
+                        alignment: Alignment.centerRight,
+                        padding: const EdgeInsets.symmetric(horizontal: 24),
+                        decoration: BoxDecoration(
+                          color: AppColors.destructive.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(AppRadius.x2l),
+                        ),
+                        child: const Icon(LucideIcons.trash2, color: AppColors.destructive, size: 18),
+                      ),
+                      child: AppCard(
+                        onTap: () => _openEditor(r),
+                        child: Row(
+                          children: [
+                            ToneIconTile(icon: r.icon, tone: r.tone, size: 44),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(r.label, style: sansFont(fontSize: 14, fontWeight: FontWeight.w700)),
+                                  Text('Every day · ${r.time.format(context)}', style: sansFont(fontSize: 11, color: AppColors.mutedForeground)),
+                                ],
+                              ),
+                            ),
+                            _ReminderSwitch(
+                              on: r.enabled,
+                              onChanged: () => _save(r.copyWith(enabled: !r.enabled)),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  )),
             DottedButton(
-              onTap: () {},
+              onTap: () => _openEditor(),
               icon: LucideIcons.bell,
               label: 'Add reminder',
             ),
+            if (reminders != null && reminders.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Center(
+                  child: Text(
+                    'Tap a reminder to edit it, or swipe left to delete.',
+                    style: sansFont(fontSize: 11, color: AppColors.mutedForeground),
+                  ),
+                ),
+              ),
             const SizedBox(height: 20),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _EditorResult {
+  final Reminder? reminder;
+  final bool delete;
+  const _EditorResult.save(this.reminder) : delete = false;
+  const _EditorResult.delete()
+      : reminder = null,
+        delete = true;
+}
+
+class _ReminderEditor extends StatefulWidget {
+  final Reminder? existing;
+  const _ReminderEditor({this.existing});
+
+  @override
+  State<_ReminderEditor> createState() => _ReminderEditorState();
+}
+
+class _ReminderEditorState extends State<_ReminderEditor> {
+  late final TextEditingController _label;
+  late TimeOfDay _time;
+  late String _iconKey;
+
+  @override
+  void initState() {
+    super.initState();
+    final e = widget.existing;
+    _label = TextEditingController(text: e?.label ?? '');
+    _time = e?.time ?? const TimeOfDay(hour: 9, minute: 0);
+    _iconKey = e?.iconKey ?? 'pill';
+  }
+
+  @override
+  void dispose() {
+    _label.dispose();
+    super.dispose();
+  }
+
+  Future<void> _pickTime() async {
+    final picked = await showTimePicker(context: context, initialTime: _time);
+    if (picked != null) setState(() => _time = picked);
+  }
+
+  void _submit() {
+    final label = _label.text.trim();
+    if (label.isEmpty) return;
+    final e = widget.existing;
+    final reminder = e != null
+        ? e.copyWith(label: label, time: _time, iconKey: _iconKey, enabled: true)
+        : Reminder(
+            id: ReminderStorage.newId(),
+            label: label,
+            time: _time,
+            iconKey: _iconKey,
+            enabled: true,
+            notificationId: ReminderStorage.newNotificationId(),
+          );
+    Navigator.pop(context, _EditorResult.save(reminder));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isEdit = widget.existing != null;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + MediaQuery.of(context).viewInsets.bottom),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(isEdit ? 'Edit reminder' : 'New reminder', style: displayFont(fontSize: 20)),
+            if (!isEdit) ...[
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final s in _suggestions)
+                    ActionChip(
+                      label: Text(s.label, style: sansFont(fontSize: 12, fontWeight: FontWeight.w700)),
+                      backgroundColor: AppColors.background,
+                      side: const BorderSide(color: AppColors.border),
+                      shape: const StadiumBorder(),
+                      onPressed: () => setState(() {
+                        _label.text = s.label;
+                        _iconKey = s.iconKey;
+                        _time = TimeOfDay(hour: s.hour, minute: s.minute);
+                      }),
+                    ),
+                ],
+              ),
+            ],
+            const SizedBox(height: 16),
+            SectionLabel('What should we remind you about?', padding: const EdgeInsets.only(bottom: 6)),
+            Container(
+              decoration: BoxDecoration(
+                color: AppColors.background,
+                border: Border.all(color: AppColors.border),
+                borderRadius: BorderRadius.circular(AppRadius.x2l),
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: TextField(
+                controller: _label,
+                autofocus: !isEdit,
+                maxLength: 40,
+                textCapitalization: TextCapitalization.sentences,
+                style: sansFont(fontSize: 14),
+                decoration: InputDecoration(
+                  border: InputBorder.none,
+                  counterText: '',
+                  hintText: 'e.g. Prenatal vitamin',
+                  hintStyle: sansFont(fontSize: 14, color: AppColors.mutedForeground),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            SectionLabel('Time (every day)', padding: const EdgeInsets.only(bottom: 6)),
+            AppCard(
+              onTap: _pickTime,
+              child: Row(
+                children: [
+                  const Icon(LucideIcons.clock, size: 18, color: AppColors.primary),
+                  const SizedBox(width: 10),
+                  Expanded(child: Text(_time.format(context), style: sansFont(fontSize: 15, fontWeight: FontWeight.w700))),
+                  Text('Change', style: sansFont(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+            SectionLabel('Icon', padding: const EdgeInsets.only(bottom: 6)),
+            Wrap(
+              spacing: 10,
+              runSpacing: 10,
+              children: [
+                for (final entry in reminderIcons.entries)
+                  GestureDetector(
+                    onTap: () => setState(() => _iconKey = entry.key),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(AppRadius.x2l),
+                        border: Border.all(color: _iconKey == entry.key ? AppColors.primary : Colors.transparent, width: 2),
+                      ),
+                      padding: const EdgeInsets.all(2),
+                      child: ToneIconTile(icon: entry.value.icon, tone: entry.value.tone, size: 40),
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 24),
+            Row(
+              children: [
+                if (isEdit) ...[
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () => Navigator.pop(context, const _EditorResult.delete()),
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        side: const BorderSide(color: AppColors.border),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.x2l)),
+                      ),
+                      child: Text('Delete', style: sansFont(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.destructive)),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                ],
+                Expanded(
+                  flex: 2,
+                  child: ValueListenableBuilder<TextEditingValue>(
+                    valueListenable: _label,
+                    builder: (context, value, _) => ElevatedButton(
+                      onPressed: value.text.trim().isEmpty ? null : _submit,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                        foregroundColor: AppColors.primaryForeground,
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.x2l)),
+                      ),
+                      child: Text(isEdit ? 'Save changes' : 'Add reminder', style: sansFont(fontSize: 14, fontWeight: FontWeight.w700)),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ],
         ),
       ),

@@ -4,12 +4,15 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import 'package:natal_iq/core/theme/app_theme.dart';
 import 'package:natal_iq/core/widgets/common.dart';
+import 'package:natal_iq/core/services/external_links.dart';
 import 'package:natal_iq/core/widgets/mobile_shell.dart';
 import 'package:natal_iq/features/learn/data/exercises_data.dart';
 import 'package:natal_iq/features/learn/models/exercise.dart';
+import 'package:natal_iq/features/learn/widgets/support_sheet.dart';
 
 /// Guided, step-by-step practice flow for one exercise — lets a user "play
-/// through" the steps one at a time rather than just reading a list.
+/// through" the steps one at a time rather than just reading a list. Every
+/// step offers "Rest instead" and "Stop / get support" — rest always counts.
 class ExercisePracticeScreen extends StatefulWidget {
   final String exerciseId;
   const ExercisePracticeScreen({super.key, required this.exerciseId});
@@ -21,6 +24,7 @@ class ExercisePracticeScreen extends StatefulWidget {
 class _ExercisePracticeScreenState extends State<ExercisePracticeScreen> {
   int _stepIndex = 0;
   bool _finished = false;
+  bool? _checkedIn;
 
   Exercise? get _exercise {
     for (final e in kExercises) {
@@ -41,24 +45,44 @@ class _ExercisePracticeScreenState extends State<ExercisePracticeScreen> {
     if (_stepIndex > 0) setState(() => _stepIndex--);
   }
 
+  void _rest() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Rest counts. Come back whenever it feels right.')),
+    );
+    context.pop();
+  }
+
   @override
   Widget build(BuildContext context) {
     final exercise = _exercise;
+    final needsCheckIn = exercise != null && exercise.checkInFirst && _checkedIn != true;
     return MobileShell(
       title: exercise?.title ?? 'Exercise',
       subtitle: exercise == null
           ? null
-          : (_finished ? 'Complete' : 'Step ${_stepIndex + 1} of ${exercise.steps.length}'),
+          : needsCheckIn
+              ? 'Quick check-in'
+              : (_finished ? 'Complete' : 'Step ${_stepIndex + 1} of ${exercise.steps.length}'),
       child: exercise == null
           ? const SizedBox.shrink()
           : Padding(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-              child: _finished ? _CompletionCard(exercise: exercise) : _StepCard(
-                  exercise: exercise,
-                  stepIndex: _stepIndex,
-                  onBack: _stepIndex > 0 ? _back : null,
-                  onNext: () => _next(exercise),
-                ),
+              child: needsCheckIn
+                  ? _CheckInCard(
+                      onReady: () => setState(() => _checkedIn = true),
+                      onRest: _rest,
+                      onConcern: () => showExerciseSupportSheet(context),
+                    )
+                  : _finished
+                      ? _CompletionCard(exercise: exercise)
+                      : _StepCard(
+                          exercise: exercise,
+                          stepIndex: _stepIndex,
+                          onBack: _stepIndex > 0 ? _back : null,
+                          onNext: () => _next(exercise),
+                          onRest: _rest,
+                          onSupport: () => showExerciseSupportSheet(context),
+                        ),
             ),
     );
   }
@@ -69,8 +93,17 @@ class _StepCard extends StatelessWidget {
   final int stepIndex;
   final VoidCallback? onBack;
   final VoidCallback onNext;
+  final VoidCallback onRest;
+  final VoidCallback onSupport;
 
-  const _StepCard({required this.exercise, required this.stepIndex, required this.onBack, required this.onNext});
+  const _StepCard({
+    required this.exercise,
+    required this.stepIndex,
+    required this.onBack,
+    required this.onNext,
+    required this.onRest,
+    required this.onSupport,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -114,7 +147,7 @@ class _StepCard extends StatelessWidget {
                   children: [
                     const Icon(LucideIcons.triangleAlert, size: 14, color: AppColors.peachForeground),
                     const SizedBox(width: 6),
-                    Text('Before you start', style: sansFont(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.peachForeground)),
+                    Text('What to remember', style: sansFont(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.peachForeground)),
                   ],
                 ),
                 const SizedBox(height: 8),
@@ -159,6 +192,65 @@ class _StepCard extends StatelessWidget {
             ),
           ],
         ),
+        const SizedBox(height: 8),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            TextButton(
+              onPressed: onRest,
+              child: Text('Rest instead', style: sansFont(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.mutedForeground)),
+            ),
+            const Text('·', style: TextStyle(color: AppColors.mutedForeground)),
+            TextButton(
+              onPressed: onSupport,
+              child: Text('Stop / get support', style: sansFont(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.destructive)),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// "How does your body feel today?" — shown before postnatal exercises. Pain
+/// or a concern routes to contact options rather than an exercise routine.
+class _CheckInCard extends StatelessWidget {
+  final VoidCallback onReady;
+  final VoidCallback onRest;
+  final VoidCallback onConcern;
+  const _CheckInCard({required this.onReady, required this.onRest, required this.onConcern});
+
+  @override
+  Widget build(BuildContext context) {
+    Widget option(IconData icon, String label, AppTone tone, VoidCallback onTap) => Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: AppCard(
+            onTap: onTap,
+            child: Row(
+              children: [
+                ToneIconTile(icon: icon, tone: tone, size: 40, iconSize: 18),
+                const SizedBox(width: 12),
+                Expanded(child: Text(label, style: sansFont(fontSize: 14, fontWeight: FontWeight.w700))),
+                const Icon(Icons.chevron_right, color: AppColors.mutedForeground),
+              ],
+            ),
+          ),
+        );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 8),
+        Text('How does your body feel today?', style: displayFont(fontSize: 22, height: 1.3)),
+        const SizedBox(height: 6),
+        Text(
+          'Your recovery is personal. Choose what feels true right now.',
+          style: sansFont(fontSize: 13, color: AppColors.mutedForeground),
+        ),
+        const SizedBox(height: 20),
+        option(LucideIcons.sprout, 'Ready for a gentle movement', AppTone.sage, onReady),
+        option(LucideIcons.moon, 'I need rest', AppTone.peach, onRest),
+        option(LucideIcons.circleAlert, 'I have pain or a concern', AppTone.blush, onConcern),
       ],
     );
   }
@@ -195,17 +287,44 @@ class _CompletionCard extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 24),
-        SectionLabel('Why it helps'),
-        const SizedBox(height: 10),
-        for (final benefit in exercise.benefits)
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: AppColors.blush.withValues(alpha: 0.5),
+            border: Border.all(color: AppColors.border),
+            borderRadius: BorderRadius.circular(AppRadius.x2l),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(LucideIcons.heart, size: 16, color: AppColors.primary),
+              const SizedBox(width: 10),
+              Expanded(child: Text(exercise.takeaway, style: displayFont(fontSize: 16, height: 1.45, color: AppColors.blushForeground))),
+            ],
+          ),
+        ),
+        const SizedBox(height: 20),
+        SectionLabel('Sources reviewed'),
+        const SizedBox(height: 8),
+        for (final source in exercise.sources)
           Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Row(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(LucideIcons.heart, size: 14, color: AppColors.primary),
-                const SizedBox(width: 8),
-                Expanded(child: Text(benefit, style: sansFont(fontSize: 13, height: 1.4))),
+                Text(source.text, style: sansFont(fontSize: 11, color: AppColors.mutedForeground, height: 1.4)),
+                if (source.url != null)
+                  GestureDetector(
+                    onTap: () => ExternalLinks.open(context, source.url!),
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Text(
+                        'Read the original · ${Uri.parse(source.url!).host.replaceFirst('www.', '')}',
+                        style: sansFont(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primary),
+                      ),
+                    ),
+                  ),
               ],
             ),
           ),
