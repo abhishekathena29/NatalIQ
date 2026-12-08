@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:natal_iq/features/more/screens/caregiver_screen.dart';
@@ -55,12 +56,23 @@ final appRouter = GoRouter(
     GoRoute(path: '/signup', builder: (context, state) => const SignupScreen()),
     GoRoute(path: '/onboarding', builder: (context, state) => const OnboardingScreen()),
     GoRoute(path: '/', builder: (context, state) => const HomeScreen()),
-    GoRoute(path: '/chat', builder: (context, state) => const ChatEntryScreen()),
+    // `/chat` is the chat home; `/chat?q=<question>[&mode=caregiver]` opens a
+    // new thread that auto-sends the question (see ChatEntryScreen).
+    GoRoute(
+      path: '/chat',
+      builder: (context, state) => ChatEntryScreen(
+        // Keyed by the query so a new deep link rebuilds the screen.
+        key: ValueKey(state.uri.query),
+        initialQuery: state.uri.queryParameters['q'],
+        mode: state.uri.queryParameters['mode'],
+      ),
+    ),
     GoRoute(
       path: '/chat/:threadId',
       builder: (context, state) => ChatThreadScreen(
         threadId: state.pathParameters['threadId']!,
         seedQuestion: state.uri.queryParameters['q'],
+        mode: state.uri.queryParameters['mode'],
       ),
     ),
     GoRoute(path: '/track', builder: (context, state) => const TrackScreen()),

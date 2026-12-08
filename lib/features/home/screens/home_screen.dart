@@ -14,8 +14,46 @@ import 'package:natal_iq/core/theme/app_theme.dart';
 import 'package:natal_iq/core/widgets/common.dart';
 import 'package:natal_iq/core/widgets/mobile_shell.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
+  /// Cached so rebuilds (auth changes, resume) don't resubscribe Firestore.
+  late Stream<List<CommunityPost>> _postsStream;
+
+  @override
+  void initState() {
+    super.initState();
+    _postsStream = CommunityService.watchPosts(limit: 5);
+    AuthService.instance.addListener(_onAuthChanged);
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    AuthService.instance.removeListener(_onAuthChanged);
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  void _onAuthChanged() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Pregnancy week / due countdown are computed from "today" in build, so
+    // a rebuild on resume keeps them current across midnight.
+    if (state == AppLifecycleState.resumed && mounted) setState(() {});
+  }
+
+  void _retryPosts() {
+    setState(() => _postsStream = CommunityService.watchPosts(limit: 5));
+  }
 
   static const _quickTiles = [
     (path: '/chat', label: 'Ask Aanya', icon: LucideIcons.messageCircleHeart, tone: AppTone.blush),
@@ -46,13 +84,54 @@ class HomeScreen extends StatelessWidget {
     return 'THIRD TRIMESTER';
   }
 
+  static String _plural(int n, String unit) => '$n $unit${n == 1 ? '' : 's'}';
+
+  static String _dueLabel(int days) {
+    if (days < 0) return 'Past due date — check in with your doctor';
+    if (days == 0) return 'Due today';
+    if (days < 7) return 'Due in ${_plural(days, 'day')}';
+    final weeks = days ~/ 7;
+    final rest = days % 7;
+    if (rest == 0) return 'Due in ${_plural(weeks, 'week')}';
+    return 'Due in ${_plural(weeks, 'week')}, ${_plural(rest, 'day')}';
+  }
+
+  Widget _quickTile(BuildContext context, ({String path, String label, IconData icon, AppTone tone}) t) {
+    return AppCard(
+      onTap: () => navigateTo(context, t.path),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ToneIconTile(icon: t.icon, tone: t.tone),
+          const SizedBox(height: 10),
+          Text(
+            t.label,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: sansFont(fontSize: 14, fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            'Tap to open',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: sansFont(fontSize: 11, color: AppColors.mutedForeground),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final onboarding = AuthService.instance.onboarding;
     final name = onboarding?.name.trim().isNotEmpty == true ? onboarding!.name.trim() : 'there';
-    final week = onboarding?.pregnancyWeek ?? 22;
-    const totalWeeks = 40;
-    final progress = week / totalWeeks;
+    // Recomputed from today's date on every build, so the bar moves daily.
+    final int? week = onboarding?.currentWeek;
+    final int? daysUntilDue = onboarding?.daysUntilDue;
+    final double progress = onboarding?.progress ?? 0;
+    final quickTiles = _quickTiles;
 
     return MobileShell(
       floatingActionButton: FloatingActionButton(
@@ -65,7 +144,7 @@ class HomeScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 32, 20, 16),
+            padding: EdgeInsets.fromLTRB(20, MediaQuery.paddingOf(context).top + 16, 20, 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -109,44 +188,64 @@ class HomeScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            'WEEK $week · ${_trimester(week)}',
-                            style: sansFont(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.primary,
-                              letterSpacing: 1.1,
+                          if (week == null || daysUntilDue == null)
+                            Text(
+                              'Your pregnancy, week by week',
+                              style: displayFont(fontSize: 20, fontWeight: FontWeight.w600),
+                            )
+                          else ...[
+                            Text(
+                              'WEEK $week · ${_trimester(week)}',
+                              style: sansFont(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.primary,
+                                letterSpacing: 1.1,
+                              ),
                             ),
-                          ),
-                          const SizedBox(height: 4),
-                          _ThisWeekCard(week: week),
-                          const SizedBox(height: 16),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text('Week $week', style: sansFont(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.mutedForeground)),
-                              Text('Due in ${totalWeeks - week} weeks', style: sansFont(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.mutedForeground)),
-                            ],
-                          ),
-                          const SizedBox(height: 6),
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(999),
-                            child: Container(
-                              height: 8,
-                              color: AppColors.muted,
-                              child: FractionallySizedBox(
-                                alignment: Alignment.centerLeft,
-                                widthFactor: progress,
-                                child: Container(
-                                  decoration: const BoxDecoration(
-                                    gradient: LinearGradient(
-                                      colors: [AppColors.blush, AppColors.primary],
+                            const SizedBox(height: 4),
+                            _ThisWeekCard(week: week),
+                            const SizedBox(height: 16),
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text('Week $week', style: sansFont(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.mutedForeground)),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Text(
+                                    _dueLabel(daysUntilDue),
+                                    textAlign: TextAlign.end,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: sansFont(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w700,
+                                      color: daysUntilDue < 0 ? AppColors.primary : AppColors.mutedForeground,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 6),
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(999),
+                              child: Container(
+                                height: 8,
+                                color: AppColors.muted,
+                                child: FractionallySizedBox(
+                                  alignment: Alignment.centerLeft,
+                                  widthFactor: progress.clamp(0.0, 1.0),
+                                  child: Container(
+                                    decoration: const BoxDecoration(
+                                      gradient: LinearGradient(
+                                        colors: [AppColors.blush, AppColors.primary],
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
                             ),
-                          ),
+                          ],
                         ],
                       ),
                     ),
@@ -157,48 +256,31 @@ class HomeScreen extends StatelessWidget {
           ),
 
           // Journal + today's suggestion, right under the hero card.
-          const JournalSuggestionsSection(),
+          JournalSuggestionsSection(week: week),
 
           // Quick tiles.
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
-            child: GridView.count(
-              crossAxisCount: 2,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: 12,
-              crossAxisSpacing: 12,
-              childAspectRatio: 1.3,
-              children: _quickTiles.map((t) {
-                return AppCard(
-                  onTap: () => navigateTo(context, t.path),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      ToneIconTile(icon: t.icon, tone: t.tone),
-                      const SizedBox(height: 10),
-                      Flexible(
-                        child: Text(
-                          t.label,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: sansFont(fontSize: 14, fontWeight: FontWeight.w700),
+            // Rows of Expanded cards (not a fixed-aspect grid) so tile height
+            // follows the content at narrow widths / large text sizes.
+            child: Column(
+              children: [
+                for (var i = 0; i < quickTiles.length; i += 2) ...[
+                  if (i > 0) const SizedBox(height: 12),
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(child: _quickTile(context, quickTiles[i])),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: i + 1 < quickTiles.length ? _quickTile(context, quickTiles[i + 1]) : const SizedBox.shrink(),
                         ),
-                      ),
-                      const SizedBox(height: 2),
-                      Flexible(
-                        child: Text(
-                          'Tap to open',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: sansFont(fontSize: 11, color: AppColors.mutedForeground),
-                        ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                );
-              }).toList(),
+                ],
+              ],
             ),
           ),
 
@@ -213,7 +295,7 @@ class HomeScreen extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const SectionLabel('From the community'),
+                      const Flexible(child: SectionLabel('From the community')),
                       GestureDetector(
                         onTap: () => context.go('/community'),
                         child: Text('See all', style: sansFont(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
@@ -225,9 +307,40 @@ class HomeScreen extends StatelessWidget {
                 SizedBox(
                   height: 168,
                   child: StreamBuilder<List<CommunityPost>>(
-                    stream: CommunityService.watchPosts(limit: 5),
+                    stream: _postsStream,
                     builder: (context, snapshot) {
-                      final posts = snapshot.data ?? const <CommunityPost>[];
+                      if (snapshot.hasError && !snapshot.hasData) {
+                        return Padding(
+                          padding: const EdgeInsets.only(right: 20),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Couldn’t load community posts right now. Check your connection and try again.',
+                                style: sansFont(fontSize: 12, color: AppColors.mutedForeground),
+                              ),
+                              TextButton(
+                                onPressed: _retryPosts,
+                                style: TextButton.styleFrom(padding: EdgeInsets.zero, foregroundColor: AppColors.primary),
+                                child: Text('Try again', style: sansFont(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                              ),
+                            ],
+                          ),
+                        );
+                      }
+                      if (!snapshot.hasData) {
+                        return const Center(
+                          child: Padding(
+                            padding: EdgeInsets.only(right: 20),
+                            child: SizedBox(
+                              width: 24,
+                              height: 24,
+                              child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.primary),
+                            ),
+                          ),
+                        );
+                      }
+                      final posts = snapshot.data!;
                       if (posts.isEmpty) {
                         return Padding(
                           padding: const EdgeInsets.only(right: 20),
@@ -279,8 +392,8 @@ class HomeScreen extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(m.label, style: sansFont(fontSize: 14, fontWeight: FontWeight.w700)),
-                                Text(m.note, style: sansFont(fontSize: 11, color: AppColors.mutedForeground)),
+                                Text(m.label, maxLines: 1, overflow: TextOverflow.ellipsis, style: sansFont(fontSize: 14, fontWeight: FontWeight.w700)),
+                                Text(m.note, maxLines: 1, overflow: TextOverflow.ellipsis, style: sansFont(fontSize: 11, color: AppColors.mutedForeground)),
                               ],
                             ),
                           ),
@@ -310,20 +423,40 @@ class HomeScreen extends StatelessWidget {
 
 /// This week's Baby Development card, shortened for the dashboard: title,
 /// gentle takeaway, and a link to the full card.
-class _ThisWeekCard extends StatelessWidget {
+class _ThisWeekCard extends StatefulWidget {
   final int week;
   const _ThisWeekCard({required this.week});
 
+  @override
+  State<_ThisWeekCard> createState() => _ThisWeekCardState();
+}
+
+class _ThisWeekCardState extends State<_ThisWeekCard> {
   static const _takeawayPrefix = 'Gentle takeaway:';
+
+  // babyDevelopmentWeek clamps to the weeks that have lessons.
+  late Future<LearnLesson?> _future = LearnContentService.babyDevelopmentWeek(widget.week);
+
+  @override
+  void didUpdateWidget(covariant _ThisWeekCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.week != widget.week) {
+      _future = LearnContentService.babyDevelopmentWeek(widget.week);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<LearnLesson?>(
-      future: LearnContentService.babyDevelopmentWeek(week),
+      future: _future,
       builder: (context, snapshot) {
         final lesson = snapshot.data;
         if (lesson == null) return const SizedBox(height: 48);
-        final takeaway = lesson.body.lastWhere((p) => p.startsWith(_takeawayPrefix), orElse: () => lesson.body.first);
+        final body = lesson.body.where((p) => p.trim().isNotEmpty).toList();
+        final takeaway = body.isEmpty
+            ? ''
+            : body.lastWhere((p) => p.startsWith(_takeawayPrefix), orElse: () => body.first);
+        final takeawayText = takeaway.replaceFirst(_takeawayPrefix, '').trim();
         return GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () => context.push('/learn/$kBabyDevelopmentModuleId/${lesson.id}'),
@@ -334,11 +467,13 @@ class _ThisWeekCard extends StatelessWidget {
                 lesson.title.split(' — ').last,
                 style: displayFont(fontSize: 20, fontWeight: FontWeight.w600),
               ),
-              const SizedBox(height: 8),
-              Text(
-                takeaway.replaceFirst(_takeawayPrefix, '').trim(),
-                style: sansFont(fontSize: 13, color: AppColors.mutedForeground, height: 1.5),
-              ),
+              if (takeawayText.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(
+                  takeawayText,
+                  style: sansFont(fontSize: 13, color: AppColors.mutedForeground, height: 1.5),
+                ),
+              ],
               const SizedBox(height: 8),
               Text(
                 'Read this week’s card →',

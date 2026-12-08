@@ -46,12 +46,17 @@ class NapSession {
         'targetSeconds': target?.inSeconds,
       };
 
-  factory NapSession.fromJson(Map<String, dynamic> json) => NapSession(
-        id: json['id'] as String,
-        startTime: DateTime.fromMillisecondsSinceEpoch(json['startTime'] as int),
-        endTime: json['endTime'] == null ? null : DateTime.fromMillisecondsSinceEpoch(json['endTime'] as int),
-        note: json['note'] as String?,
-        label: json['label'] as String?,
-        target: json['targetSeconds'] == null ? null : Duration(seconds: json['targetSeconds'] as int),
-      );
+  /// Tolerates missing optional fields; only `id` and `startTime` are required.
+  factory NapSession.fromJson(Map<String, dynamic> json) {
+    final end = json['endTime'] as num?;
+    final targetSeconds = json['targetSeconds'] as num?;
+    return NapSession(
+      id: json['id'] as String,
+      startTime: DateTime.fromMillisecondsSinceEpoch((json['startTime'] as num).toInt()),
+      endTime: end == null ? null : DateTime.fromMillisecondsSinceEpoch(end.toInt()),
+      note: json['note'] as String?,
+      label: json['label'] as String?,
+      target: targetSeconds == null || targetSeconds <= 0 ? null : Duration(seconds: targetSeconds.toInt()),
+    );
+  }
 }

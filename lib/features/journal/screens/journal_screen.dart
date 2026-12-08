@@ -58,7 +58,7 @@ class _JournalScreenState extends State<JournalScreen> {
         ],
       ),
     );
-    if (confirmed != true) return;
+    if (confirmed != true || !mounted) return;
     await JournalStorage.deleteEntry(entry.id);
     _load();
   }
@@ -189,6 +189,7 @@ class _JournalScreenState extends State<JournalScreen> {
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
+                                const SizedBox(width: 8),
                                 Text(_formatDate(e.updatedAt), style: sansFont(fontSize: 11, color: AppColors.mutedForeground)),
                               ],
                             ),

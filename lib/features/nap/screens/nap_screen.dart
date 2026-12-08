@@ -24,7 +24,7 @@ class NapScreen extends StatefulWidget {
   State<NapScreen> createState() => _NapScreenState();
 }
 
-class _NapScreenState extends State<NapScreen> {
+class _NapScreenState extends State<NapScreen> with WidgetsBindingObserver {
   final _timer = NapTimerService.instance;
   final _labelController = TextEditingController();
   Timer? _ticker;
@@ -36,6 +36,8 @@ class _NapScreenState extends State<NapScreen> {
   void initState() {
     super.initState();
     _timer.addListener(_onTimerChanged);
+    _labelController.addListener(_onLabelChanged);
+    WidgetsBinding.instance.addObserver(this);
     _loadHistory();
     _syncTicker();
     _checkExactAlarms();
@@ -44,9 +46,23 @@ class _NapScreenState extends State<NapScreen> {
   @override
   void dispose() {
     _timer.removeListener(_onTimerChanged);
+    WidgetsBinding.instance.removeObserver(this);
     _ticker?.cancel();
     _labelController.dispose();
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Returning from the "Alarms & reminders" settings page.
+    if (state == AppLifecycleState.resumed) _checkExactAlarms();
+  }
+
+  String _lastLabel = '';
+  void _onLabelChanged() {
+    if (_labelController.text == _lastLabel) return;
+    _lastLabel = _labelController.text;
+    if (mounted) setState(() {});
   }
 
   void _onTimerChanged() {
@@ -70,7 +86,11 @@ class _NapScreenState extends State<NapScreen> {
 
   Future<void> _checkExactAlarms() async {
     final allowed = await LocalNotifications.instance.canScheduleExact();
-    if (mounted) setState(() => _exactAlarmsAllowed = allowed);
+    if (!mounted) return;
+    final newlyAllowed = allowed && !_exactAlarmsAllowed;
+    setState(() => _exactAlarmsAllowed = allowed);
+    // The running nap's alarm was scheduled inexact; re-schedule it as exact.
+    if (newlyAllowed) unawaited(_timer.rescheduleAlarm());
   }
 
   Future<void> _allowExactAlarms() async {
@@ -85,7 +105,15 @@ class _NapScreenState extends State<NapScreen> {
   }
 
   Future<void> _delete(NapSession session) async {
-    await NapStorage.deleteSession(session.id);
+    try {
+      await NapStorage.deleteSession(session.id);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text("Couldn't delete that nap. Please try again.")),
+        );
+      }
+    }
     _loadHistory();
   }
 
@@ -95,6 +123,7 @@ class _NapScreenState extends State<NapScreen> {
       label: _labelController.text,
       target: _targetMinutes == null ? null : Duration(minutes: _targetMinutes!),
     );
+    if (!mounted) return;
     _labelController.clear();
   }
 
@@ -188,7 +217,7 @@ class _NapScreenState extends State<NapScreen> {
             for (final s in _labelSuggestions)
               _Chip(
                 label: s,
-                selected: _labelController.text == s,
+                selected: _labelController.text.trim() == s,
                 onTap: () => setState(() => _labelController.text = s),
               ),
           ],
@@ -232,10 +261,11 @@ class _NapScreenState extends State<NapScreen> {
       children: [
         _MoonBadge(active: true),
         const SizedBox(height: 16),
-        Text(nap.displayName, style: sansFont(fontSize: 14, fontWeight: FontWeight.w700)),
+        Text(nap.displayName, textAlign: TextAlign.center, style: sansFont(fontSize: 14, fontWeight: FontWeight.w700)),
         const SizedBox(height: 4),
         Text(
           timeUp ? "Time's up" : _formatDuration(countdown ? remaining : _timer.elapsed),
+          textAlign: TextAlign.center,
           style: displayFont(fontSize: 44, fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 4),
@@ -243,6 +273,7 @@ class _NapScreenState extends State<NapScreen> {
           countdown
               ? 'Alarm at ${DateFormat('h:mm a').format(nap.alarmAt!)} · ${_minutesLabel(nap.target!)} nap'
               : 'Since ${DateFormat('h:mm a').format(nap.startTime)}',
+          textAlign: TextAlign.center,
           style: sansFont(fontSize: 13, color: AppColors.mutedForeground),
         ),
         if (countdown) ...[
@@ -406,7 +437,11 @@ class _PrimaryButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(AppRadius.x2l),
             boxShadow: const [BoxShadow(color: AppColors.shadowSoft, blurRadius: 20, offset: Offset(0, 4))],
           ),
-          child: Text(label, style: sansFont(fontWeight: FontWeight.w700, color: AppColors.primaryForeground)),
+          child: Text(
+            label,
+            textAlign: TextAlign.center,
+            style: sansFont(fontWeight: FontWeight.w700, color: AppColors.primaryForeground),
+          ),
         ),
       ),
     );

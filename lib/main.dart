@@ -34,10 +34,23 @@ void _handleNotificationResponse(NotificationResponse response) {
   }
   switch (response.payload) {
     case NapNotifications.payload:
-      appRouter.push('/nap');
+      _openOnce('/nap');
     case ReminderNotifications.payload:
-      appRouter.push('/reminders');
+      _openOnce('/reminders');
   }
+}
+
+/// Pushes [location] unless it's already the top screen, so repeated
+/// notification taps don't stack duplicate copies of the same screen.
+void _openOnce(String location) {
+  try {
+    final current = appRouter.routerDelegate.currentConfiguration;
+    final top = current.isEmpty ? null : current.last.matchedLocation;
+    if (top == location) return;
+  } catch (_) {
+    // Router not ready yet; fall through to a plain push.
+  }
+  appRouter.push(location);
 }
 
 class AanyaApp extends StatelessWidget {
@@ -46,7 +59,7 @@ class AanyaApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'Aanya — Pregnancy Care Companion',
+      title: 'Natal IQ',
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
       routerConfig: appRouter,

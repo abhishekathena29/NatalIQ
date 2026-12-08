@@ -22,9 +22,14 @@ class _LikeButtonState extends State<LikeButton> {
 
   Future<void> _toggle() async {
     if (_busy) return;
+    final messenger = ScaffoldMessenger.of(context);
     setState(() => _busy = true);
     try {
       await CommunityService.toggleLike(widget.postId);
+    } catch (_) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(const SnackBar(content: Text("Couldn't update your like. Please try again.")));
     } finally {
       if (mounted) setState(() => _busy = false);
     }

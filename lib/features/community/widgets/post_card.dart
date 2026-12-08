@@ -5,6 +5,7 @@ import 'package:natal_iq/core/theme/app_theme.dart';
 import 'package:natal_iq/core/widgets/common.dart';
 import 'package:natal_iq/features/community/models/community_post.dart';
 import 'package:natal_iq/features/community/widgets/like_button.dart';
+import 'package:natal_iq/features/community/widgets/moderation.dart';
 
 /// Shared post-card UI used by the full Community list and Home's
 /// horizontal "From the community" preview.
@@ -46,6 +47,18 @@ class PostCard extends StatelessWidget {
                       Text('Week ${post.week}', style: sansFont(fontSize: 10, color: AppColors.mutedForeground)),
                     ],
                   ],
+                ),
+              ),
+              SizedBox(
+                width: 32,
+                height: 32,
+                child: ContentActionsButton(
+                  type: 'post',
+                  targetId: post.id,
+                  postId: post.id,
+                  communityId: post.communityId,
+                  authorUid: post.authorUid,
+                  authorName: post.authorName,
                 ),
               ),
             ],

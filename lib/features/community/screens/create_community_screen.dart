@@ -80,18 +80,32 @@ class _CreateCommunityScreenState extends State<CreateCommunityScreen> {
               children: [
                 CommunityAvatar(communityId: 'new', imageBytes: _image, size: 64),
                 const SizedBox(width: 14),
-                TextButton(
-                  onPressed: _pickImage,
-                  child: Text(
-                    _image == null ? 'Choose a photo' : 'Change photo',
-                    style: sansFont(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primary),
+                Expanded(
+                  child: Wrap(
+                    spacing: 4,
+                    children: [
+                      TextButton(
+                        onPressed: _submitting ? null : _pickImage,
+                        child: Text(
+                          _image == null ? 'Choose a photo' : 'Change photo',
+                          style: sansFont(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primary),
+                        ),
+                      ),
+                      if (_image != null)
+                        TextButton(
+                          onPressed: _submitting ? null : () => setState(() => _image = null),
+                          child: Text(
+                            'Remove',
+                            style: sansFont(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.mutedForeground,
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
                 ),
-                if (_image != null)
-                  TextButton(
-                    onPressed: () => setState(() => _image = null),
-                    child: Text('Remove', style: sansFont(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.mutedForeground)),
-                  ),
               ],
             ),
             const SizedBox(height: 16),

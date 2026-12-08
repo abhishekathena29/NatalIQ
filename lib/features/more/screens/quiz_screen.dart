@@ -99,7 +99,7 @@ class QuizScreen extends StatefulWidget {
 
 class _QuizScreenState extends State<QuizScreen> {
   late final List<_Question> _asked = () {
-    final week = AuthService.instance.onboarding?.pregnancyWeek;
+    final week = AuthService.instance.onboarding?.currentWeek;
     if (week == null) return _questions;
     return _questions.where((q) => week >= q.minWeek && week <= q.maxWeek).toList();
   }();
@@ -111,7 +111,10 @@ class _QuizScreenState extends State<QuizScreen> {
   void _answer(bool yes) {
     setState(() {
       _answers[_asked[_i].id] = yes;
-      if (_i + 1 >= _asked.length) {
+      // A "yes" to self-harm skips straight to the urgent/crisis result.
+      if (yes && _asked[_i].id == 'harm') {
+        _done = true;
+      } else if (_i + 1 >= _asked.length) {
         _done = true;
       } else {
         _i += 1;

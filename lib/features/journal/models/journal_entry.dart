@@ -55,14 +55,17 @@ class JournalEntry {
         'updatedAt': updatedAt,
       };
 
-  factory JournalEntry.fromJson(Map<String, dynamic> json) => JournalEntry(
-        id: json['id'] as String,
-        title: json['title'] as String,
-        body: json['body'] as String,
-        mood: (json['mood'] as String?) != null
-            ? JournalMood.values.firstWhere((m) => m.name == json['mood'], orElse: () => JournalMood.calm)
-            : null,
-        createdAt: json['createdAt'] as int,
-        updatedAt: json['updatedAt'] as int,
-      );
+  /// Tolerates missing optional fields; only `id` and `body` are required.
+  factory JournalEntry.fromJson(Map<String, dynamic> json) {
+    final created = (json['createdAt'] as num?)?.toInt() ?? (json['updatedAt'] as num?)?.toInt() ?? 0;
+    final moodName = json['mood'];
+    return JournalEntry(
+      id: json['id'] as String,
+      title: json['title'] as String? ?? '',
+      body: json['body'] as String,
+      mood: moodName is String ? JournalMood.values.where((m) => m.name == moodName).firstOrNull : null,
+      createdAt: created,
+      updatedAt: (json['updatedAt'] as num?)?.toInt() ?? created,
+    );
+  }
 }

@@ -13,18 +13,41 @@ class NapStorage {
   static const _key = 'aanya.nap.sessions.v1';
   static const _uuid = Uuid();
 
+  /// Parses each record on its own so one corrupt item never wipes the
+  /// rest. If anything can't be read, the raw string is copied to
+  /// `<key>.corrupt.bak` before any later save can overwrite it.
   static Future<List<NapSession>> loadSessions() async {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString(_key);
-    if (raw == null) return [];
+    if (raw == null || raw.isEmpty) return [];
+    Object? parsed;
     try {
-      final parsed = jsonDecode(raw) as List;
-      final sessions = parsed.map((e) => NapSession.fromJson(e as Map<String, dynamic>)).toList();
-      sessions.sort((a, b) => b.startTime.compareTo(a.startTime));
-      return sessions;
+      parsed = jsonDecode(raw);
     } catch (_) {
+      parsed = null;
+    }
+    if (parsed is! List) {
+      await _backupCorrupt(prefs, raw);
       return [];
     }
+    final sessions = <NapSession>[];
+    var skipped = false;
+    for (final item in parsed) {
+      try {
+        sessions.add(NapSession.fromJson(Map<String, dynamic>.from(item as Map)));
+      } catch (_) {
+        skipped = true;
+      }
+    }
+    if (skipped) await _backupCorrupt(prefs, raw);
+    sessions.sort((a, b) => b.startTime.compareTo(a.startTime));
+    return sessions;
+  }
+
+  static Future<void> _backupCorrupt(SharedPreferences prefs, String raw) async {
+    try {
+      await prefs.setString('$_key.corrupt.bak', raw);
+    } catch (_) {}
   }
 
   static Future<void> _saveSessions(List<NapSession> sessions) async {

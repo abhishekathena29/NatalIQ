@@ -10,6 +10,7 @@ import 'package:natal_iq/features/learn/data/module_visuals.dart';
 import 'package:natal_iq/features/learn/models/learn_module.dart';
 import 'package:natal_iq/features/learn/services/learn_content_service.dart';
 import 'package:natal_iq/features/learn/widgets/lesson_link_card.dart';
+import 'package:natal_iq/features/learn/widgets/not_found_view.dart';
 
 const _takeawayPrefixes = [
   'Quick takeaway:',
@@ -46,11 +47,17 @@ class LearnLessonScreen extends StatelessWidget {
           }
         }
 
+        final loading = snapshot.connectionState != ConnectionState.done && !snapshot.hasData;
         return MobileShell(
           title: lesson?.title ?? 'Lesson',
           subtitle: module?.title,
           child: lesson == null
-              ? const SizedBox.shrink()
+              ? (loading
+                    ? const LoadingView()
+                    : const NotFoundView(
+                        title: 'Lesson not found',
+                        message: "This lesson may have moved or been removed. Browse Learn for the latest version.",
+                      ))
               : Padding(
                   padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
                   child: Column(
@@ -58,10 +65,7 @@ class LearnLessonScreen extends StatelessWidget {
                     children: [
                       _LessonHeader(moduleId: moduleId, module: module!, lesson: lesson),
                       const SizedBox(height: 20),
-                      for (final para in lesson.body) ...[
-                        _LessonParagraph(text: para),
-                        const SizedBox(height: 12),
-                      ],
+                      for (final para in lesson.body) ...[_LessonParagraph(text: para), const SizedBox(height: 12)],
                       if (lesson.keyPoints.isNotEmpty) ...[
                         const SizedBox(height: 8),
                         _Callout(
@@ -73,17 +77,13 @@ class LearnLessonScreen extends StatelessWidget {
                         const SizedBox(height: 16),
                       ],
                       for (final extra in lesson.extras) ...[
-                        _Callout(
-                          icon: LucideIcons.sparkles,
-                          tone: AppTone.peach,
-                          heading: extra.heading,
-                          items: extra.items,
-                        ),
+                        _Callout(icon: LucideIcons.sparkles, tone: AppTone.peach, heading: extra.heading, items: extra.items),
                         const SizedBox(height: 16),
                       ],
                       if (lesson.movementCard) ...[
                         const MaternityContactCard(
-                          message: 'Notice your baby’s usual pattern. If movements are reduced, stopped, or changed, '
+                          message:
+                              'Notice your baby’s usual pattern. If movements are reduced, stopped, or changed, '
                               'call your midwife or maternity unit now — do not wait until the next day.',
                         ),
                         const SizedBox(height: 16),
@@ -97,10 +97,7 @@ class LearnLessonScreen extends StatelessWidget {
                         Container(
                           width: double.infinity,
                           padding: const EdgeInsets.all(14),
-                          decoration: BoxDecoration(
-                            color: AppColors.muted,
-                            borderRadius: BorderRadius.circular(AppRadius.x2l),
-                          ),
+                          decoration: BoxDecoration(color: AppColors.muted, borderRadius: BorderRadius.circular(AppRadius.x2l)),
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -151,41 +148,39 @@ class _LessonHeader extends StatelessWidget {
     };
     return Container(
       width: double.infinity,
-      height: 132,
+      constraints: const BoxConstraints(minHeight: 132),
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(gradient: gradient, borderRadius: BorderRadius.circular(AppRadius.x2l)),
       child: Stack(
         children: [
-          Positioned(
-            right: -18,
-            bottom: -22,
-            child: Icon(visuals.icon, size: 150, color: AppColors.card.withValues(alpha: 0.35)),
-          ),
+          Positioned(right: -18, bottom: -22, child: Icon(visuals.icon, size: 150, color: AppColors.card.withValues(alpha: 0.35))),
           Padding(
             padding: const EdgeInsets.all(18),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: AppColors.card.withValues(alpha: 0.85),
-                    borderRadius: BorderRadius.circular(999),
+            // Grows with large text instead of clipping at a fixed height.
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 132 - 36),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(color: AppColors.card.withValues(alpha: 0.85), borderRadius: BorderRadius.circular(999)),
+                    child: Text(
+                      isWeekly ? 'WEEK BY WEEK' : 'LESSON ${lesson.number} OF ${module.lessons.length}',
+                      style: sansFont(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.primary, letterSpacing: 1.1),
+                    ),
                   ),
-                  child: Text(
-                    isWeekly ? 'WEEK BY WEEK' : 'LESSON ${lesson.number} OF ${module.lessons.length}',
-                    style: sansFont(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.primary, letterSpacing: 1.1),
-                  ),
-                ),
-                if (isWeekly)
-                  Text(
-                    lesson.number >= 41 ? 'Week 41+' : 'Week ${lesson.number}',
-                    style: displayFont(fontSize: 30, fontWeight: FontWeight.w600, color: visuals.tone.foreground),
-                  )
-                else
-                  ToneIconTile(icon: visuals.icon, tone: visuals.tone, size: 48, iconSize: 22),
-              ],
+                  const SizedBox(height: 12),
+                  if (isWeekly)
+                    Text(
+                      lesson.number >= 41 ? 'Week 41+' : 'Week ${lesson.number}',
+                      style: displayFont(fontSize: 30, fontWeight: FontWeight.w600, color: visuals.tone.foreground),
+                    )
+                  else
+                    ToneIconTile(icon: visuals.icon, tone: visuals.tone, size: 48, iconSize: 22),
+                ],
+              ),
             ),
           ),
         ],
@@ -227,14 +222,17 @@ class _LessonParagraph extends StatelessWidget {
     for (final prefix in _takeawayPrefixes) {
       if (text.startsWith(prefix)) {
         final rest = text.substring(prefix.length);
-        return RichText(
-          text: TextSpan(
-            style: sansFont(fontSize: 14, height: 1.6, color: AppColors.foreground),
+        return Text.rich(
+          TextSpan(
             children: [
-              TextSpan(text: prefix, style: sansFont(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary, height: 1.6)),
+              TextSpan(
+                text: prefix,
+                style: sansFont(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary, height: 1.6),
+              ),
               TextSpan(text: rest),
             ],
           ),
+          style: sansFont(fontSize: 14, height: 1.6, color: AppColors.foreground),
         );
       }
     }
@@ -285,10 +283,7 @@ class _Callout extends StatelessWidget {
           for (final item in items)
             Padding(
               padding: const EdgeInsets.only(bottom: 6),
-              child: Text(
-                '•  $item',
-                style: sansFont(fontSize: 13, height: 1.5, color: tone.foreground),
-              ),
+              child: Text('•  $item', style: sansFont(fontSize: 13, height: 1.5, color: tone.foreground)),
             ),
         ],
       ),
@@ -317,9 +312,13 @@ class _SourceTile extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      'Read the original · ${Uri.parse(url).host.replaceFirst('www.', '')}',
-                      style: sansFont(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primary),
+                    Flexible(
+                      child: Text(
+                        'Read the original · ${Uri.tryParse(url)?.host.replaceFirst('www.', '') ?? ''}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: sansFont(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.primary),
+                      ),
                     ),
                     const SizedBox(width: 4),
                     const Icon(LucideIcons.externalLink, size: 11, color: AppColors.primary),

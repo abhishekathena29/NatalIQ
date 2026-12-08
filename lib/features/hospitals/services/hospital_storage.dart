@@ -12,18 +12,41 @@ class HospitalStorage {
   static const _key = 'aanya.hospitals.v1';
   static const _uuid = Uuid();
 
+  /// Parses each record on its own so one corrupt item never wipes the
+  /// rest. If anything can't be read, the raw string is copied to
+  /// `<key>.corrupt.bak` before any later save can overwrite it.
   static Future<List<SavedHospital>> load() async {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString(_key);
-    if (raw == null) return [];
+    if (raw == null || raw.isEmpty) return [];
+    Object? parsed;
     try {
-      final parsed = jsonDecode(raw) as List;
-      final all = parsed.map((e) => SavedHospital.fromJson(e as Map<String, dynamic>)).toList();
-      all.sort((a, b) => a.isMyUnit == b.isMyUnit ? a.name.compareTo(b.name) : (a.isMyUnit ? -1 : 1));
-      return all;
+      parsed = jsonDecode(raw);
     } catch (_) {
+      parsed = null;
+    }
+    if (parsed is! List) {
+      await _backupCorrupt(prefs, raw);
       return [];
     }
+    final all = <SavedHospital>[];
+    var skipped = false;
+    for (final item in parsed) {
+      try {
+        all.add(SavedHospital.fromJson(Map<String, dynamic>.from(item as Map)));
+      } catch (_) {
+        skipped = true;
+      }
+    }
+    if (skipped) await _backupCorrupt(prefs, raw);
+    all.sort((a, b) => a.isMyUnit == b.isMyUnit ? a.name.compareTo(b.name) : (a.isMyUnit ? -1 : 1));
+    return all;
+  }
+
+  static Future<void> _backupCorrupt(SharedPreferences prefs, String raw) async {
+    try {
+      await prefs.setString('$_key.corrupt.bak', raw);
+    } catch (_) {}
   }
 
   static Future<SavedHospital?> myUnit() async {

@@ -36,6 +36,7 @@ class _MaternityContactCardState extends State<MaternityContactCard> {
   Widget build(BuildContext context) {
     final unit = _unit;
     final canCall = unit != null && unit.phone.isNotEmpty;
+    final needsPhone = unit != null && unit.phone.isEmpty;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
@@ -64,11 +65,12 @@ class _MaternityContactCardState extends State<MaternityContactCard> {
                       ? () => ExternalLinks.call(context, unit.phone)
                       : () async {
                           await context.push('/hospitals');
-                          _load();
+                          if (mounted) _load();
                         },
                   icon: Icon(canCall ? LucideIcons.phone : LucideIcons.plus, size: 16),
                   label: Text(
-                    canCall ? 'Call maternity unit' : 'Save maternity unit',
+                    canCall ? 'Call maternity unit' : (needsPhone ? 'Add phone number' : 'Save maternity unit'),
+                    textAlign: TextAlign.center,
                     style: sansFont(fontSize: 13, fontWeight: FontWeight.w700),
                   ),
                   style: ElevatedButton.styleFrom(
@@ -88,7 +90,7 @@ class _MaternityContactCardState extends State<MaternityContactCard> {
                     side: const BorderSide(color: AppColors.border),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg)),
                   ),
-                  child: Text('Find maternity care', style: sansFont(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.foreground)),
+                  child: Text('Find maternity care', textAlign: TextAlign.center, style: sansFont(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.foreground)),
                 ),
               ),
             ],

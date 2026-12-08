@@ -9,6 +9,7 @@ import 'package:natal_iq/core/widgets/mobile_shell.dart';
 import 'package:natal_iq/features/learn/data/exercises_data.dart';
 import 'package:natal_iq/features/learn/models/exercise.dart';
 import 'package:natal_iq/features/learn/widgets/support_sheet.dart';
+import 'package:natal_iq/features/learn/widgets/not_found_view.dart';
 
 /// Guided, step-by-step practice flow for one exercise — lets a user "play
 /// through" the steps one at a time rather than just reading a list. Every
@@ -64,7 +65,11 @@ class _ExercisePracticeScreenState extends State<ExercisePracticeScreen> {
               ? 'Quick check-in'
               : (_finished ? 'Complete' : 'Step ${_stepIndex + 1} of ${exercise.steps.length}'),
       child: exercise == null
-          ? const SizedBox.shrink()
+          ? const NotFoundView(
+              title: 'Exercise not found',
+              message: 'This exercise may have moved or been removed.',
+              fallbackLocation: '/learn/exercises',
+            )
           : Padding(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
               child: needsCheckIn
@@ -147,7 +152,9 @@ class _StepCard extends StatelessWidget {
                   children: [
                     const Icon(LucideIcons.triangleAlert, size: 14, color: AppColors.peachForeground),
                     const SizedBox(width: 6),
-                    Text('What to remember', style: sansFont(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.peachForeground)),
+                    Flexible(
+                      child: Text('What to remember', style: sansFont(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.peachForeground)),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 8),
@@ -193,8 +200,9 @@ class _StepCard extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 8),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+        Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             TextButton(
               onPressed: onRest,

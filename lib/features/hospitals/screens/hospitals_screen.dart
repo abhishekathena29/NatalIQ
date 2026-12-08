@@ -12,10 +12,25 @@ import 'package:natal_iq/features/hospitals/services/hospital_storage.dart';
 /// supplies the listings, reviews, phone numbers and directions.
 const kNearbyCareSearches = [
   (label: 'Maternity hospitals', note: 'Labour wards & maternity units', query: 'maternity hospital near me', icon: LucideIcons.hospital),
-  (label: 'Obstetricians & gynaecologists', note: 'Pregnancy specialists', query: 'obstetrician gynaecologist near me', icon: LucideIcons.stethoscope),
+  (
+    label: 'Obstetricians & gynaecologists',
+    note: 'Pregnancy specialists',
+    query: 'obstetrician gynaecologist near me',
+    icon: LucideIcons.stethoscope,
+  ),
   (label: '24-hour emergency', note: 'Open now, any time', query: '24 hour emergency hospital near me', icon: LucideIcons.siren),
-  (label: 'Scan & ultrasound centres', note: 'Dating and anomaly scans', query: 'pregnancy ultrasound scan centre near me', icon: LucideIcons.scanHeart),
-  (label: 'Pelvic-health physiotherapy', note: 'Pregnancy & after birth', query: 'pelvic health physiotherapist near me', icon: LucideIcons.activity),
+  (
+    label: 'Scan & ultrasound centres',
+    note: 'Dating and anomaly scans',
+    query: 'pregnancy ultrasound scan centre near me',
+    icon: LucideIcons.scanHeart,
+  ),
+  (
+    label: 'Pelvic-health physiotherapy',
+    note: 'Pregnancy & after birth',
+    query: 'pelvic health physiotherapist near me',
+    icon: LucideIcons.activity,
+  ),
 ];
 
 /// The care directory that replaced "Doctors & experts": the user's own
@@ -50,11 +65,17 @@ class _HospitalsScreenState extends State<HospitalsScreen> {
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
       builder: (_) => _HospitalEditor(existing: existing, asMyUnit: asMyUnit),
     );
-    if (result == null) return;
-    if (result.delete && existing != null) {
-      await HospitalStorage.delete(existing.id);
-    } else if (result.hospital != null) {
-      await HospitalStorage.upsert(result.hospital!);
+    if (result == null || !mounted) return;
+    try {
+      if (result.delete && existing != null) {
+        await HospitalStorage.delete(existing.id);
+      } else if (result.hospital != null) {
+        await HospitalStorage.upsert(result.hospital!);
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Couldn't save your changes. Please try again.")));
+      }
     }
     await _load();
   }
@@ -103,7 +124,11 @@ class _HospitalsScreenState extends State<HospitalsScreen> {
                 ),
               )
             else
-              _HospitalCard(hospital: myUnit, highlighted: true, onEdit: () => _openEditor(existing: myUnit)),
+              _HospitalCard(
+                hospital: myUnit,
+                highlighted: true,
+                onEdit: () => _openEditor(existing: myUnit),
+              ),
             const SizedBox(height: 24),
             SectionLabel('Find care nearby', padding: const EdgeInsets.only(bottom: 8)),
             Container(
@@ -155,7 +180,10 @@ class _HospitalsScreenState extends State<HospitalsScreen> {
             for (final h in others)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
-                child: _HospitalCard(hospital: h, onEdit: () => _openEditor(existing: h)),
+                child: _HospitalCard(
+                  hospital: h,
+                  onEdit: () => _openEditor(existing: h),
+                ),
               ),
             InkWell(
               onTap: () => _openEditor(),
@@ -173,7 +201,14 @@ class _HospitalsScreenState extends State<HospitalsScreen> {
                   children: [
                     const Icon(LucideIcons.plus, size: 16, color: AppColors.mutedForeground),
                     const SizedBox(width: 8),
-                    Text('Save a hospital or clinic', style: sansFont(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.mutedForeground)),
+                    Flexible(
+                      child: Text(
+                        'Save a hospital or clinic',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: sansFont(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.mutedForeground),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -287,7 +322,7 @@ class _ActionButton extends StatelessWidget {
       borderRadius: BorderRadius.circular(AppRadius.lg),
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 10),
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: filled ? AppColors.primary : AppColors.background,
@@ -299,7 +334,18 @@ class _ActionButton extends StatelessWidget {
           children: [
             Icon(icon, size: 16, color: filled ? AppColors.primaryForeground : AppColors.foreground),
             const SizedBox(width: 6),
-            Text(label, style: sansFont(fontSize: 13, fontWeight: FontWeight.w700, color: filled ? AppColors.primaryForeground : AppColors.foreground)),
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: sansFont(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: filled ? AppColors.primaryForeground : AppColors.foreground,
+                ),
+              ),
+            ),
           ],
         ),
       ),
@@ -311,9 +357,7 @@ class _EditorResult {
   final SavedHospital? hospital;
   final bool delete;
   const _EditorResult.save(this.hospital) : delete = false;
-  const _EditorResult.delete()
-      : hospital = null,
-        delete = true;
+  const _EditorResult.delete() : hospital = null, delete = true;
 }
 
 class _HospitalEditor extends StatefulWidget {
@@ -354,14 +398,43 @@ class _HospitalEditorState extends State<_HospitalEditor> {
     if (name.isEmpty) return;
     Navigator.pop(
       context,
-      _EditorResult.save(SavedHospital(
-        id: widget.existing?.id ?? HospitalStorage.newId(),
-        name: name,
-        area: _area.text.trim(),
-        phone: _phone.text.trim(),
-        isMyUnit: _isMyUnit,
-      )),
+      _EditorResult.save(
+        SavedHospital(
+          id: widget.existing?.id ?? HospitalStorage.newId(),
+          name: name,
+          area: _area.text.trim(),
+          phone: _phone.text.trim(),
+          isMyUnit: _isMyUnit,
+        ),
+      ),
     );
+  }
+
+  Future<void> _confirmRemove() async {
+    final name = widget.existing?.name ?? 'this hospital';
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: AppColors.card,
+        title: Text('Remove hospital?', style: displayFont(fontSize: 18)),
+        content: Text('$name will be removed from your saved hospitals.', style: sansFont(fontSize: 13, color: AppColors.mutedForeground)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text('Cancel', style: sansFont(fontWeight: FontWeight.w700)),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(
+              'Remove',
+              style: sansFont(fontWeight: FontWeight.w700, color: AppColors.destructive),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    Navigator.pop(context, const _EditorResult.delete());
   }
 
   Widget _field(String label, TextEditingController controller, String hint, {TextInputType? keyboard}) {
@@ -398,60 +471,73 @@ class _HospitalEditorState extends State<_HospitalEditor> {
     final isEdit = widget.existing != null;
     return Padding(
       padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + MediaQuery.of(context).viewInsets.bottom),
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(isEdit ? 'Edit hospital' : 'Save a hospital', style: displayFont(fontSize: 20)),
-            const SizedBox(height: 16),
-            _field('Name', _name, 'e.g. City Maternity Hospital'),
-            _field('Area or city (optional)', _area, 'Helps Maps find the right branch'),
-            _field('Phone (optional)', _phone, 'e.g. maternity triage number', keyboard: TextInputType.phone),
-            SwitchListTile.adaptive(
-              contentPadding: EdgeInsets.zero,
-              value: _isMyUnit,
-              activeTrackColor: AppColors.primary,
-              onChanged: (v) => setState(() => _isMyUnit = v),
-              title: Text('This is my maternity unit', style: sansFont(fontSize: 14, fontWeight: FontWeight.w700)),
-              subtitle: Text('Shown first, with a quick Call button', style: sansFont(fontSize: 12, color: AppColors.mutedForeground)),
-            ),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                if (isEdit) ...[
+      child: SafeArea(
+        top: false,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(isEdit ? 'Edit hospital' : 'Save a hospital', style: displayFont(fontSize: 20)),
+              const SizedBox(height: 16),
+              _field('Name', _name, 'e.g. City Maternity Hospital'),
+              _field('Area or city (optional)', _area, 'Helps Maps find the right branch'),
+              _field('Phone (optional)', _phone, 'e.g. maternity triage number', keyboard: TextInputType.phone),
+              SwitchListTile.adaptive(
+                contentPadding: EdgeInsets.zero,
+                value: _isMyUnit,
+                activeTrackColor: AppColors.primary,
+                onChanged: (v) => setState(() => _isMyUnit = v),
+                title: Text('This is my maternity unit', style: sansFont(fontSize: 14, fontWeight: FontWeight.w700)),
+                subtitle: Text('Shown first, with a quick Call button', style: sansFont(fontSize: 12, color: AppColors.mutedForeground)),
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  if (isEdit) ...[
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: _confirmRemove,
+                        style: OutlinedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          side: const BorderSide(color: AppColors.border),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.x2l)),
+                        ),
+                        child: Text(
+                          'Remove',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: sansFont(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.destructive),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                  ],
                   Expanded(
-                    child: OutlinedButton(
-                      onPressed: () => Navigator.pop(context, const _EditorResult.delete()),
-                      style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        side: const BorderSide(color: AppColors.border),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.x2l)),
+                    flex: isEdit ? 1 : 2,
+                    child: ValueListenableBuilder<TextEditingValue>(
+                      valueListenable: _name,
+                      builder: (context, value, _) => ElevatedButton(
+                        onPressed: value.text.trim().isEmpty ? null : _submit,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.primary,
+                          foregroundColor: AppColors.primaryForeground,
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.x2l)),
+                        ),
+                        child: Text(
+                          'Save',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: sansFont(fontSize: 14, fontWeight: FontWeight.w700),
+                        ),
                       ),
-                      child: Text('Remove', style: sansFont(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.destructive)),
                     ),
                   ),
-                  const SizedBox(width: 12),
                 ],
-                Expanded(
-                  flex: 2,
-                  child: ValueListenableBuilder<TextEditingValue>(
-                    valueListenable: _name,
-                    builder: (context, value, _) => ElevatedButton(
-                      onPressed: value.text.trim().isEmpty ? null : _submit,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primary,
-                        foregroundColor: AppColors.primaryForeground,
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.x2l)),
-                      ),
-                      child: Text('Save', style: sansFont(fontSize: 14, fontWeight: FontWeight.w700)),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -10,9 +10,11 @@ class LearnScreen extends StatelessWidget {
   const LearnScreen({super.key});
 
   static const _trimesters = [
-    (n: 1, weeks: '1–13', title: 'First trimester', body: 'Big changes, tiny beginnings.', tone: AppTone.blush),
-    (n: 2, weeks: '14–27', title: 'Second trimester', body: 'Energy returns. Feel the flutters.', tone: AppTone.peach),
-    (n: 3, weeks: '28–40', title: 'Third trimester', body: 'Preparing to meet your baby.', tone: AppTone.sage),
+    // `lesson` is the first baby-development lesson of that trimester
+    // (the module starts at week 4).
+    (n: 1, weeks: '1–13', title: 'First trimester', body: 'Big changes, tiny beginnings.', tone: AppTone.blush, lesson: 'week-4'),
+    (n: 2, weeks: '14–27', title: 'Second trimester', body: 'Energy returns. Feel the flutters.', tone: AppTone.peach, lesson: 'week-14'),
+    (n: 3, weeks: '28–40', title: 'Third trimester', body: 'Preparing to meet your baby.', tone: AppTone.sage, lesson: 'week-28'),
   ];
 
   static const _modules = [
@@ -24,6 +26,33 @@ class LearnScreen extends StatelessWidget {
     (title: 'Myths vs facts', icon: LucideIcons.sparkles, tag: '10 quick reads', path: '/learn/myths'),
     (title: 'Exercises', icon: LucideIcons.dumbbell, tag: 'Practice safely', path: '/learn/exercises'),
   ];
+
+  static Widget _moduleCard(BuildContext context, ({String title, IconData icon, String tag, String path}) m) {
+    return AppCard(
+      onTap: () => context.push(m.path),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ToneIconTile(icon: m.icon, tone: AppTone.peach),
+          const SizedBox(height: 10),
+          Text(
+            m.title,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: sansFont(fontSize: 14, fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            m.tag,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: sansFont(fontSize: 11, color: AppColors.mutedForeground),
+          ),
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -37,38 +66,54 @@ class LearnScreen extends StatelessWidget {
             padding: const EdgeInsets.only(left: 20, bottom: 8),
             child: SectionLabel('Trimesters'),
           ),
-          SizedBox(
-            height: 118,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              itemCount: _trimesters.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 12),
-              itemBuilder: (context, i) {
-                final t = _trimesters[i];
-                return Container(
-                  width: 208,
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: t.tone.background,
-                    border: Border.all(color: AppColors.border),
-                    borderRadius: BorderRadius.circular(AppRadius.x2l),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'WEEKS ${t.weeks}',
-                        style: sansFont(fontSize: 11, fontWeight: FontWeight.w700, color: t.tone.foreground.withValues(alpha: 0.7), letterSpacing: 1.1),
+          // Horizontal scroller whose height follows the content (so large
+          // text sizes don't clip): IntrinsicHeight + stretch keeps the cards
+          // the same height as the tallest one.
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final t in _trimesters) ...[
+                    if (t.n > 1) const SizedBox(width: 12),
+                    SizedBox(
+                      width: 208,
+                      child: Material(
+                        color: Colors.transparent,
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(AppRadius.x2l),
+                          onTap: () => context.push('/learn/baby-development/${t.lesson}'),
+                          child: Ink(
+                            padding: const EdgeInsets.all(16),
+                            decoration: BoxDecoration(
+                              color: t.tone.background,
+                              border: Border.all(color: AppColors.border),
+                              borderRadius: BorderRadius.circular(AppRadius.x2l),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'WEEKS ${t.weeks}',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: sansFont(fontSize: 11, fontWeight: FontWeight.w700, color: t.tone.foreground.withValues(alpha: 0.7), letterSpacing: 1.1),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(t.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: displayFont(fontSize: 17, color: t.tone.foreground)),
+                                const SizedBox(height: 6),
+                                Text(t.body, maxLines: 3, overflow: TextOverflow.ellipsis, style: sansFont(fontSize: 12, color: t.tone.foreground.withValues(alpha: 0.8))),
+                              ],
+                            ),
+                          ),
+                        ),
                       ),
-                      const SizedBox(height: 4),
-                      Text(t.title, style: displayFont(fontSize: 17, color: t.tone.foreground)),
-                      const SizedBox(height: 6),
-                      Text(t.body, style: sansFont(fontSize: 12, color: t.tone.foreground.withValues(alpha: 0.8))),
-                    ],
-                  ),
-                );
-              },
+                    ),
+                  ],
+                ],
+              ),
             ),
           ),
           Padding(
@@ -77,44 +122,23 @@ class LearnScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SectionLabel('Modules', padding: const EdgeInsets.only(bottom: 12)),
-                GridView.count(
-                  crossAxisCount: 2,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  mainAxisSpacing: 12,
-                  crossAxisSpacing: 12,
-                  childAspectRatio: 1.15,
-                  children: _modules.map((m) {
-                    return AppCard(
-                      onTap: () => context.push(m.path),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          ToneIconTile(icon: m.icon, tone: AppTone.peach),
-                          const SizedBox(height: 10),
-                          Flexible(
-                            child: Text(
-                              m.title,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: sansFont(fontSize: 14, fontWeight: FontWeight.w700),
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Flexible(
-                            child: Text(
-                              m.tag,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: sansFont(fontSize: 11, color: AppColors.mutedForeground),
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
-                  }).toList(),
-                ),
+                // Rows of Expanded cards instead of a fixed-aspect grid so
+                // card height follows the content at large text sizes.
+                for (var i = 0; i < _modules.length; i += 2) ...[
+                  if (i > 0) const SizedBox(height: 12),
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(child: _moduleCard(context, _modules[i])),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: i + 1 < _modules.length ? _moduleCard(context, _modules[i + 1]) : const SizedBox.shrink(),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 20),
               ],
             ),

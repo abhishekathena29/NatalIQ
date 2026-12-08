@@ -141,7 +141,10 @@ class _SignupScreenState extends State<SignupScreen> {
                                   height: 18,
                                   child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.primaryForeground),
                                 )
-                              : Text('Create account', style: sansFont(fontWeight: FontWeight.w700, color: AppColors.primaryForeground)),
+                              : Text(
+                                  'Create account',
+                                  style: sansFont(fontWeight: FontWeight.w700, color: AppColors.primaryForeground),
+                                ),
                         ),
                       ),
                     ),

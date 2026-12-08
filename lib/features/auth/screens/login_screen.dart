@@ -51,9 +51,27 @@ class _LoginScreenState extends State<LoginScreen> {
         _formError = e.message;
       });
       return;
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _submitting = false;
+        _formError = 'Something went wrong. Please try again.';
+      });
+      return;
     }
     if (!mounted) return;
     setState(() => _submitting = false);
+  }
+
+  Future<void> _forgotPassword() async {
+    final sentTo = await showDialog<String>(
+      context: context,
+      builder: (ctx) => _ForgotPasswordDialog(initialEmail: _emailController.text.trim()),
+    );
+    if (sentTo == null || !mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('If an account exists for $sentTo, a reset link is on its way. Check your inbox and spam folder.')),
+    );
   }
 
   @override
@@ -109,6 +127,16 @@ class _LoginScreenState extends State<LoginScreen> {
                         onPressed: () => setState(() => _obscure = !_obscure),
                       ),
                     ),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton(
+                        onPressed: _submitting ? null : _forgotPassword,
+                        child: Text(
+                          'Forgot password?',
+                          style: sansFont(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primary),
+                        ),
+                      ),
+                    ),
                     if (_formError != null) ...[
                       const SizedBox(height: 16),
                       Container(
@@ -121,7 +149,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: Text(_formError!, style: sansFont(fontSize: 13, color: AppColors.destructive)),
                       ),
                     ],
-                    const SizedBox(height: 32),
+                    const SizedBox(height: 24),
                     SizedBox(
                       width: double.infinity,
                       child: InkWell(
@@ -141,7 +169,10 @@ class _LoginScreenState extends State<LoginScreen> {
                                   height: 18,
                                   child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.primaryForeground),
                                 )
-                              : Text('Log in', style: sansFont(fontWeight: FontWeight.w700, color: AppColors.primaryForeground)),
+                              : Text(
+                                  'Log in',
+                                  style: sansFont(fontWeight: FontWeight.w700, color: AppColors.primaryForeground),
+                                ),
                         ),
                       ),
                     ),
@@ -171,6 +202,100 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _ForgotPasswordDialog extends StatefulWidget {
+  final String initialEmail;
+  const _ForgotPasswordDialog({required this.initialEmail});
+
+  @override
+  State<_ForgotPasswordDialog> createState() => _ForgotPasswordDialogState();
+}
+
+class _ForgotPasswordDialogState extends State<_ForgotPasswordDialog> {
+  late final _controller = TextEditingController(text: widget.initialEmail);
+  bool _sending = false;
+  String? _error;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _send() async {
+    final email = _controller.text.trim();
+    if (!_LoginScreenState._emailRegex.hasMatch(email)) {
+      setState(() => _error = 'Enter a valid email address');
+      return;
+    }
+    setState(() {
+      _sending = true;
+      _error = null;
+    });
+    try {
+      await AuthService.instance.sendPasswordResetEmail(email);
+      if (!mounted) return;
+      Navigator.pop(context, email);
+    } on AuthException catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _sending = false;
+        _error = e.message;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _sending = false;
+        _error = 'Something went wrong. Please try again.';
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      backgroundColor: AppColors.card,
+      title: Text('Reset password', style: displayFont(fontSize: 18)),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "Enter your account email and we'll send you a link to set a new password.",
+              style: sansFont(fontSize: 13, color: AppColors.mutedForeground, height: 1.4),
+            ),
+            const SizedBox(height: 16),
+            LineTextField(
+              label: 'Email',
+              controller: _controller,
+              hintText: 'you@example.com',
+              keyboardType: TextInputType.emailAddress,
+              textInputAction: TextInputAction.done,
+              errorText: _error,
+              onSubmitted: (_) => _sending ? null : _send(),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _sending ? null : () => Navigator.pop(context),
+          child: Text('Cancel', style: sansFont(fontWeight: FontWeight.w700)),
+        ),
+        TextButton(
+          onPressed: _sending ? null : _send,
+          child: _sending
+              ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+              : Text(
+                  'Send link',
+                  style: sansFont(fontWeight: FontWeight.w700, color: AppColors.primary),
+                ),
+        ),
+      ],
     );
   }
 }

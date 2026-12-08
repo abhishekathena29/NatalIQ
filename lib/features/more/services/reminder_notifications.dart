@@ -15,12 +15,16 @@ class ReminderNotifications {
   static const payload = 'reminder';
 
   /// Cancels any previous schedule for [reminder], then schedules it again
-  /// if enabled. Never throws.
-  Future<void> sync(Reminder reminder) async {
+  /// if enabled. Returns false when the reminder is enabled but couldn't be
+  /// scheduled because notifications aren't allowed (or scheduling failed).
+  /// Pass [askPermission] when the user just turned the reminder on, so the
+  /// system prompt is shown again if needed. Never throws.
+  Future<bool> sync(Reminder reminder, {bool askPermission = false}) async {
     await cancel(reminder);
-    if (!reminder.enabled) return;
+    if (!reminder.enabled) return true;
     try {
-      await LocalNotifications.instance.ensurePermission();
+      final allowed = await LocalNotifications.instance.ensurePermission(force: askPermission);
+      if (!allowed) return false;
       final now = tz.TZDateTime.now(tz.local);
       var next = tz.TZDateTime(tz.local, now.year, now.month, now.day, reminder.time.hour, reminder.time.minute);
       if (!next.isAfter(now)) next = next.add(const Duration(days: 1));
@@ -45,8 +49,10 @@ class ReminderNotifications {
         ),
         androidScheduleMode: await LocalNotifications.instance.bestScheduleMode(),
       );
+      return true;
     } catch (e) {
       debugPrint('ReminderNotifications: could not schedule ${reminder.id}: $e');
+      return false;
     }
   }
 

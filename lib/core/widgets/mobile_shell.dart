@@ -47,6 +47,12 @@ class MobileShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final location = GoRouterState.of(context).matchedLocation;
+    // Keep floating chrome above the system nav bar / gesture area.
+    final safeBottom = MediaQuery.viewPaddingOf(context).bottom;
+    // Hide the floating pill while the keyboard is up so it doesn't cover
+    // text fields or their Post/Send buttons.
+    final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
+    final showNav = !hideNav && !keyboardOpen;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -64,17 +70,17 @@ class MobileShell extends StatelessWidget {
                       if (title != null) _Header(title: title!, subtitle: subtitle),
                       Expanded(
                         child: SingleChildScrollView(
-                          padding: EdgeInsets.only(bottom: hideNav ? 0 : 96),
+                          padding: EdgeInsets.only(bottom: (hideNav ? 0 : 96) + safeBottom),
                           child: child,
                         ),
                       ),
                     ],
                   ),
-                  if (!hideNav)
+                  if (showNav)
                     Positioned(
                       left: 12,
                       right: 12,
-                      bottom: 12,
+                      bottom: 12 + safeBottom,
                       child: _BottomNav(
                         location: location,
                         isActive: _isActive,
@@ -85,7 +91,7 @@ class MobileShell extends StatelessWidget {
                       right: 20,
                       // Clears the floating bottom-nav pill (height ~56px + its
                       // own 12px offset) when the nav is visible.
-                      bottom: hideNav ? 20 : 88,
+                      bottom: (showNav ? 88 : 20) + safeBottom,
                       child: floatingActionButton!,
                     ),
                 ],
@@ -210,13 +216,18 @@ class _BottomNav extends StatelessWidget {
                           color: active ? AppColors.primaryForeground : AppColors.mutedForeground,
                         ),
                         const SizedBox(height: 2),
-                        Text(
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
                           t.label,
+                          maxLines: 1,
+                          softWrap: false,
                           style: sansFont(
                             fontSize: 10,
                             fontWeight: FontWeight.w700,
                             color: active ? AppColors.primaryForeground : AppColors.mutedForeground,
                           ),
+                        ),
                         ),
                       ],
                     ),

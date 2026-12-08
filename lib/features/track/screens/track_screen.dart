@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -17,29 +18,48 @@ class TrackScreen extends StatefulWidget {
   State<TrackScreen> createState() => _TrackScreenState();
 }
 
+String _todayKey() {
+  final now = DateTime.now();
+  return '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+}
+
+/// One day's check-in. [date] is the local day (yyyy-mm-dd) it belongs to;
+/// a stored state from an earlier day is discarded on load.
 class _TrackState {
+  String date;
   int water;
   String? mood;
   int steps;
-  int sleep;
+  double sleep;
   int kicks;
 
-  _TrackState({required this.water, required this.mood, required this.steps, required this.sleep, required this.kicks});
+  _TrackState({
+    required this.date,
+    required this.water,
+    required this.mood,
+    required this.steps,
+    required this.sleep,
+    required this.kicks,
+  });
 
-  Map<String, dynamic> toJson() => {'water': water, 'mood': mood, 'steps': steps, 'sleep': sleep, 'kicks': kicks};
+  factory _TrackState.fresh() => _TrackState(date: _todayKey(), water: 0, mood: null, steps: 0, sleep: 0, kicks: 0);
+
+  Map<String, dynamic> toJson() =>
+      {'date': date, 'water': water, 'mood': mood, 'steps': steps, 'sleep': sleep, 'kicks': kicks};
 
   factory _TrackState.fromJson(Map<String, dynamic> json) => _TrackState(
-        water: json['water'] as int,
+        date: json['date'] as String? ?? '',
+        water: (json['water'] as num?)?.toInt() ?? 0,
         mood: json['mood'] as String?,
-        steps: json['steps'] as int,
-        sleep: json['sleep'] as int,
-        kicks: json['kicks'] as int,
+        steps: (json['steps'] as num?)?.toInt() ?? 0,
+        sleep: (json['sleep'] as num?)?.toDouble() ?? 0,
+        kicks: (json['kicks'] as num?)?.toInt() ?? 0,
       );
 }
 
-class _TrackScreenState extends State<TrackScreen> {
+class _TrackScreenState extends State<TrackScreen> with WidgetsBindingObserver {
   static const _key = 'aanya.track.v1';
-  var _s = _TrackState(water: 4, mood: 'Great', steps: 3200, sleep: 7, kicks: 8);
+  var _s = _TrackState.fresh();
 
   static const _moods = [
     (label: 'Great', icon: LucideIcons.smile, tone: AppTone.sage),
@@ -50,15 +70,32 @@ class _TrackScreenState extends State<TrackScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _load();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Start a fresh day if the app was left open past midnight.
+    if (state == AppLifecycleState.resumed && _s.date != _todayKey() && mounted) {
+      setState(() => _s = _TrackState.fresh());
+    }
   }
 
   Future<void> _load() async {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString(_key);
-    if (raw == null) return;
+    if (raw == null || !mounted) return;
     try {
-      setState(() => _s = _TrackState.fromJson(jsonDecode(raw) as Map<String, dynamic>));
+      final loaded = _TrackState.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+      if (loaded.date != _todayKey()) return; // yesterday's log: start fresh
+      setState(() => _s = loaded);
     } catch (_) {}
   }
 
@@ -68,9 +105,82 @@ class _TrackScreenState extends State<TrackScreen> {
   }
 
   void _update(void Function() mutate) {
-    setState(mutate);
+    setState(() {
+      if (_s.date != _todayKey()) _s = _TrackState.fresh();
+      mutate();
+    });
     _persist();
   }
+
+  Future<void> _editSteps() async {
+    final controller = TextEditingController(text: _s.steps == 0 ? '' : '${_s.steps}');
+    final result = await showDialog<int>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text('Steps today', style: displayFont(fontSize: 20)),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          keyboardType: TextInputType.number,
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(6)],
+          decoration: const InputDecoration(hintText: 'e.g. 4000'),
+          onSubmitted: (v) => Navigator.pop(context, int.tryParse(v) ?? 0),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.pop(context, int.tryParse(controller.text) ?? 0),
+            child: const Text('Save'),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (result == null || !mounted) return;
+    _update(() => _s.steps = result.clamp(0, 100000));
+  }
+
+  Future<void> _editSleep() async {
+    var value = _s.sleep;
+    final result = await showDialog<double>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: Text('Sleep last night', style: displayFont(fontSize: 20)),
+          content: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              _RoundIconButton(
+                icon: LucideIcons.minus,
+                size: 40,
+                onTap: () => setDialogState(() => value = (value - 0.5).clamp(0, 16)),
+              ),
+              Flexible(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Text(_formatHours(value), maxLines: 1, style: displayFont(fontSize: 28)),
+                ),
+              ),
+              _RoundIconButton(
+                icon: LucideIcons.plus,
+                filled: true,
+                size: 40,
+                onTap: () => setDialogState(() => value = (value + 0.5).clamp(0, 16)),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+            TextButton(onPressed: () => Navigator.pop(context, value), child: const Text('Save')),
+          ],
+        ),
+      ),
+    );
+    if (result == null || !mounted) return;
+    _update(() => _s.sleep = result);
+  }
+
+  static String _formatHours(double h) => h == h.roundToDouble() ? '${h.toInt()}h' : '${h.toStringAsFixed(1)}h';
 
   @override
   Widget build(BuildContext context) {
@@ -89,22 +199,21 @@ class _TrackScreenState extends State<TrackScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Row(
-                        children: [
-                          const ToneIconTile(icon: LucideIcons.droplet, tone: AppTone.sage),
-                          const SizedBox(width: 12),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text('Water', style: sansFont(fontWeight: FontWeight.w700)),
-                              Text('Goal: 8 glasses', style: sansFont(fontSize: 12, color: AppColors.mutedForeground)),
-                            ],
-                          ),
-                        ],
+                      const ToneIconTile(icon: LucideIcons.droplet, tone: AppTone.sage),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('Water', maxLines: 1, overflow: TextOverflow.ellipsis, style: sansFont(fontWeight: FontWeight.w700)),
+                            Text('Goal: 8 glasses', maxLines: 1, overflow: TextOverflow.ellipsis, style: sansFont(fontSize: 12, color: AppColors.mutedForeground)),
+                          ],
+                        ),
                       ),
+                      const SizedBox(width: 8),
                       Row(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
                           _RoundIconButton(
                             icon: LucideIcons.minus,
@@ -112,7 +221,10 @@ class _TrackScreenState extends State<TrackScreen> {
                           ),
                           SizedBox(
                             width: 32,
-                            child: Text('${_s.water}', textAlign: TextAlign.center, style: displayFont(fontSize: 20)),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text('${_s.water}', textAlign: TextAlign.center, style: displayFont(fontSize: 20)),
+                            ),
                           ),
                           _RoundIconButton(
                             icon: LucideIcons.plus,
@@ -190,17 +302,19 @@ class _TrackScreenState extends State<TrackScreen> {
                 Expanded(
                   child: AppCard(
                     withShadow: true,
+                    onTap: _editSteps,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(children: [
                           const Icon(LucideIcons.footprints, size: 16, color: AppColors.primary),
                           const SizedBox(width: 6),
-                          Expanded(child: SectionLabel('Steps')),
+                          const Expanded(child: SectionLabel('Steps')),
+                          const Icon(LucideIcons.pencil, size: 12, color: AppColors.mutedForeground),
                         ]),
                         const SizedBox(height: 6),
-                        Text(_formatNumber(_s.steps), style: displayFont(fontSize: 22)),
-                        Text('Gentle walk today', style: sansFont(fontSize: 11, color: AppColors.mutedForeground)),
+                        Text(_formatNumber(_s.steps), maxLines: 1, overflow: TextOverflow.ellipsis, style: displayFont(fontSize: 22)),
+                        Text(_s.steps == 0 ? 'Tap to log' : 'Gentle walk today', maxLines: 1, overflow: TextOverflow.ellipsis, style: sansFont(fontSize: 11, color: AppColors.mutedForeground)),
                       ],
                     ),
                   ),
@@ -209,17 +323,19 @@ class _TrackScreenState extends State<TrackScreen> {
                 Expanded(
                   child: AppCard(
                     withShadow: true,
+                    onTap: _editSleep,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(children: [
                           const Icon(LucideIcons.moon, size: 16, color: AppColors.primary),
                           const SizedBox(width: 6),
-                          Expanded(child: SectionLabel('Sleep')),
+                          const Expanded(child: SectionLabel('Sleep')),
+                          const Icon(LucideIcons.pencil, size: 12, color: AppColors.mutedForeground),
                         ]),
                         const SizedBox(height: 6),
-                        Text('${_s.sleep}h', style: displayFont(fontSize: 22)),
-                        Text('Rest is medicine', style: sansFont(fontSize: 11, color: AppColors.mutedForeground)),
+                        Text(_formatHours(_s.sleep), maxLines: 1, overflow: TextOverflow.ellipsis, style: displayFont(fontSize: 22)),
+                        Text(_s.sleep == 0 ? 'Tap to log' : 'Rest is medicine', maxLines: 1, overflow: TextOverflow.ellipsis, style: sansFont(fontSize: 11, color: AppColors.mutedForeground)),
                       ],
                     ),
                   ),
@@ -231,35 +347,65 @@ class _TrackScreenState extends State<TrackScreen> {
             // Baby kicks.
             AppCard(
               withShadow: true,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
                     children: [
                       const ToneIconTile(icon: LucideIcons.heart, tone: AppTone.blush),
                       const SizedBox(width: 12),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('Baby kicks', maxLines: 1, overflow: TextOverflow.ellipsis, style: sansFont(fontWeight: FontWeight.w700)),
+                            Text('Tap + for each movement you feel', maxLines: 2, overflow: TextOverflow.ellipsis, style: sansFont(fontSize: 12, color: AppColors.mutedForeground)),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text('Baby kicks', style: sansFont(fontWeight: FontWeight.w700)),
-                          Text('Aim for 10 in 2 hours', style: sansFont(fontSize: 12, color: AppColors.mutedForeground)),
+                          _RoundIconButton(
+                            icon: LucideIcons.minus,
+                            size: 36,
+                            onTap: () => _update(() => _s.kicks = (_s.kicks - 1).clamp(0, 999)),
+                          ),
+                          SizedBox(
+                            width: 40,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text('${_s.kicks}', textAlign: TextAlign.center, style: displayFont(fontSize: 22)),
+                            ),
+                          ),
+                          _RoundIconButton(
+                            icon: LucideIcons.plus,
+                            filled: true,
+                            tone: AppTone.blush,
+                            size: 36,
+                            onTap: () => _update(() => _s.kicks = (_s.kicks + 1).clamp(0, 999)),
+                          ),
                         ],
                       ),
                     ],
                   ),
-                  Row(
-                    children: [
-                      SizedBox(width: 40, child: Text('${_s.kicks}', textAlign: TextAlign.center, style: displayFont(fontSize: 22))),
-                      const SizedBox(width: 8),
-                      _RoundIconButton(
-                        icon: LucideIcons.plus,
-                        filled: true,
-                        tone: AppTone.blush,
-                        size: 36,
-                        onTap: () => _update(() => _s.kicks += 1),
-                      ),
-                    ],
+                  const SizedBox(height: 10),
+                  Text(
+                    'A common guide is about 10 movements within 2 hours while your baby is active. '
+                    'If movements slow down or change, contact your doctor or maternity unit straight away.',
+                    style: sansFont(fontSize: 11, color: AppColors.mutedForeground, height: 1.4),
                   ),
+                  if (_s.kicks > 0)
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton.icon(
+                        onPressed: () => _update(() => _s.kicks = 0),
+                        icon: const Icon(LucideIcons.rotateCcw, size: 14),
+                        label: const Text('Reset count'),
+                        style: TextButton.styleFrom(foregroundColor: AppColors.primary),
+                      ),
+                    ),
                 ],
               ),
             ),
@@ -278,9 +424,12 @@ class _TrackScreenState extends State<TrackScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text('Nap timer', style: sansFont(fontWeight: FontWeight.w700)),
-                        Text(
-                          NapTimerService.instance.isRunning ? 'Currently napping — tap to view' : 'Start tracking a nap',
-                          style: sansFont(fontSize: 12, color: AppColors.mutedForeground),
+                        ListenableBuilder(
+                          listenable: NapTimerService.instance,
+                          builder: (context, _) => Text(
+                            NapTimerService.instance.isRunning ? 'Currently napping — tap to view' : 'Start tracking a nap',
+                            style: sansFont(fontSize: 12, color: AppColors.mutedForeground),
+                          ),
                         ),
                       ],
                     ),

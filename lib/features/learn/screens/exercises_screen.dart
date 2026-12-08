@@ -92,7 +92,8 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const SectionLabel('Watch & follow along'),
+                const Flexible(child: SectionLabel('Watch & follow along')),
+                const SizedBox(width: 8),
                 GestureDetector(
                   onTap: () => context.push('/videos'),
                   child: Text('All videos', style: sansFont(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),

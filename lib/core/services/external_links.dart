@@ -7,6 +7,9 @@ import 'package:url_launcher/url_launcher.dart';
 class ExternalLinks {
   ExternalLinks._();
 
+  static const privacyPolicyUrl = 'https://natal-iq.web.app/privacy-policy.html';
+  static const deleteAccountUrl = 'https://natal-iq.web.app/delete-account.html';
+
   static Future<void> open(BuildContext context, String url) async {
     final messenger = ScaffoldMessenger.maybeOf(context);
     final ok = await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication).catchError((_) => false);

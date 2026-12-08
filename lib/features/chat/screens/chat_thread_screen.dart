@@ -13,7 +13,7 @@ const _uuid = Uuid();
 
 const _suggestions = [
   'What foods should I avoid this trimester?',
-  'Is mild cramping in week 22 normal?',
+  'Is mild cramping normal right now?',
   'How much water should I drink daily?',
   'Gentle exercises safe for me right now?',
 ];
@@ -27,13 +27,23 @@ class ChatThreadScreen extends StatefulWidget {
   final String threadId;
   final String? seedQuestion;
 
-  const ChatThreadScreen({super.key, required this.threadId, this.seedQuestion});
+  /// null, or [kChatModeCaregiver] when a caregiver/partner is asking.
+  final String? mode;
+
+  const ChatThreadScreen({super.key, required this.threadId, this.seedQuestion, this.mode});
 
   @override
   State<ChatThreadScreen> createState() => _ChatThreadScreenState();
 }
 
 enum _Status { ready, submitted, streaming }
+
+/// Context sent to the AI (not shown in the bubble) for caregiver threads.
+const _caregiverPrefix = "I'm a caregiver/partner supporting a pregnant person. ";
+
+/// Thread ids whose deep-link question was already auto-sent in this app
+/// session, so rebuilding/re-opening the route never sends it twice.
+final _seededThreads = <String>{};
 
 class _ChatThreadScreenState extends State<ChatThreadScreen> {
   final _messages = <ChatMessage>[];
@@ -43,6 +53,8 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
   _Status _status = _Status.ready;
   bool _error = false;
   bool _loadedFromStorage = false;
+  bool _storageError = false;
+  String? _mode;
 
   @override
   void initState() {
@@ -61,14 +73,23 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
   }
 
   Future<void> _load() async {
-    final existing = await ChatStorage.getThread(widget.threadId);
+    ChatThread? existing;
+    var failed = false;
+    try {
+      existing = await ChatStorage.getThread(widget.threadId);
+    } catch (_) {
+      failed = true;
+    }
     if (!mounted) return;
     setState(() {
       _messages.addAll(existing?.messages ?? const []);
+      _mode = existing?.mode ?? (widget.mode == kChatModeCaregiver ? kChatModeCaregiver : null);
+      _storageError = failed;
       _loadedFromStorage = true;
     });
-    if (_messages.isEmpty && widget.seedQuestion != null && widget.seedQuestion!.trim().isNotEmpty) {
-      _send(widget.seedQuestion!.trim());
+    final seed = widget.seedQuestion?.trim();
+    if (seed != null && seed.isNotEmpty && _messages.isEmpty && _seededThreads.add(widget.threadId)) {
+      _send(seed);
     }
     _inputFocus.requestFocus();
   }
@@ -83,16 +104,40 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
 
   bool get _isLoading => _status == _Status.submitted || _status == _Status.streaming;
 
+  /// Saves the thread. Nothing is stored until the first message exists, so
+  /// opening "New chat" and leaving doesn't leave empty threads behind.
   Future<void> _persist() async {
-    final existing = await ChatStorage.getThread(widget.threadId);
-    await ChatStorage.upsertThread(ChatThread(
-      id: widget.threadId,
-      title: existing?.title != null && existing!.title != 'New conversation'
-          ? existing.title
-          : ChatStorage.deriveTitle(_messages),
-      updatedAt: DateTime.now().millisecondsSinceEpoch,
-      messages: List.of(_messages),
-    ));
+    if (_messages.isEmpty) return;
+    try {
+      final existing = await ChatStorage.getThread(widget.threadId);
+      await ChatStorage.upsertThread(ChatThread(
+        id: widget.threadId,
+        title: existing != null && existing.title != ChatStorage.defaultTitle
+            ? existing.title
+            : ChatStorage.deriveTitle(_messages),
+        updatedAt: DateTime.now().millisecondsSinceEpoch,
+        messages: List.of(_messages),
+        mode: _mode,
+      ));
+      if (_storageError && mounted) setState(() => _storageError = false);
+    } catch (_) {
+      if (mounted && !_storageError) {
+        setState(() => _storageError = true);
+      }
+    }
+  }
+
+  /// History as sent to the AI: in caregiver threads the first user message
+  /// carries context that a caregiver is asking (the bubble shows the
+  /// question as typed; the header says "Asking as a caregiver").
+  List<ChatMessage> _historyForAi() {
+    if (_mode != kChatModeCaregiver) return List.of(_messages);
+    var prefixed = false;
+    return _messages.map((m) {
+      if (prefixed || m.role != ChatRole.user) return m;
+      prefixed = true;
+      return ChatMessage(id: m.id, role: m.role, text: '$_caregiverPrefix${m.text}');
+    }).toList();
   }
 
   void _scrollToBottom() {
@@ -117,7 +162,7 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
     _scrollToBottom();
 
     try {
-      final reply = await GroqAiService.reply(_messages);
+      final reply = await GroqAiService.reply(_historyForAi());
       if (!mounted) return;
       setState(() {
         _messages.add(ChatMessage(id: _uuid.v4(), role: ChatRole.assistant, text: reply));
@@ -181,7 +226,7 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
           children: [
             InkWell(
               borderRadius: BorderRadius.circular(999),
-              onTap: () => context.canPop() ? context.pop() : context.go('/'),
+              onTap: () => context.canPop() ? context.pop() : context.go('/chat'),
               child: Container(
                 width: 36,
                 height: 36,
@@ -209,7 +254,14 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text('Aanya', style: sansFont(fontSize: 14, fontWeight: FontWeight.w700)),
-                  Text('Guidance, not diagnosis', style: sansFont(fontSize: 11, color: AppColors.mutedForeground)),
+                  Text(
+                    _mode == kChatModeCaregiver
+                        ? 'Asking as a caregiver · Guidance, not diagnosis'
+                        : 'Guidance, not diagnosis',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: sansFont(fontSize: 11, color: AppColors.mutedForeground),
+                  ),
                 ],
               ),
             ),
@@ -220,15 +272,24 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
   }
 
   Widget _buildBody(BuildContext context) {
-    if (!_loadedFromStorage) return const SizedBox.shrink();
+    if (!_loadedFromStorage) return const Center(child: CircularProgressIndicator());
     if (_messages.isEmpty) return _buildEmptyState(context);
 
     return ListView.builder(
       controller: _scrollController,
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-      itemCount: _messages.length + (_status == _Status.submitted ? 1 : 0) + (_error ? 1 : 0),
+      itemCount: _messages.length + (_status == _Status.submitted ? 1 : 0) + (_error ? 1 : 0) + (_storageError ? 1 : 0),
       itemBuilder: (context, i) {
         if (i < _messages.length) return _MessageBubble(message: _messages[i]);
+        if (_storageError && i == _messages.length + (_status == _Status.submitted ? 1 : 0) + (_error ? 1 : 0)) {
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Text(
+              "This conversation couldn't be saved on your device.",
+              style: sansFont(fontSize: 12, color: AppColors.mutedForeground),
+            ),
+          );
+        }
         if (_status == _Status.submitted && i == _messages.length) {
           return Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),

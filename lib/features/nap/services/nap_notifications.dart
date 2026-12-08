@@ -56,13 +56,35 @@ class NapNotifications {
   }
 
   /// Re-posts the ongoing notification after an app restart mid-nap, in case
-  /// the system cleared it. Scheduled alarms survive on their own.
+  /// the system cleared it, and re-schedules the wake-up alarm / check-in
+  /// (same ids, so this replaces rather than duplicates). If the alarm time
+  /// has already passed, the OS alarm has fired (or was missed); we don't
+  /// ring again on launch — the ongoing notification and the nap screen show
+  /// "Time's up" until the user stops the nap.
   Future<void> restoreOngoing(NapSession nap) async {
     try {
       await LocalNotifications.instance.init();
       await _showOngoing(nap);
+      await reschedule(nap);
     } catch (e) {
       debugPrint('NapNotifications: could not restore ongoing notification: $e');
+    }
+  }
+
+  /// Re-schedules the alarm (or "still napping" check-in) for a running nap,
+  /// e.g. after exact-alarm permission is granted so it becomes exact.
+  /// Times already in the past are skipped. Never throws.
+  Future<void> reschedule(NapSession nap) async {
+    try {
+      await LocalNotifications.instance.init();
+      final alarmAt = nap.alarmAt;
+      if (alarmAt != null) {
+        await _scheduleAlarm(nap, alarmAt);
+      } else {
+        await _scheduleStillNapping(nap.startTime);
+      }
+    } catch (e) {
+      debugPrint('NapNotifications: could not reschedule nap alarm: $e');
     }
   }
 

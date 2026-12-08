@@ -20,6 +20,7 @@ class NapTimerService extends ChangeNotifier {
   static const _kLegacyRunningStart = 'aanya.nap.running.startMillis.v1';
 
   NapSession? _running;
+  bool _stopping = false;
 
   NapSession? get running => _running;
   bool get isRunning => _running != null;
@@ -68,15 +69,50 @@ class NapTimerService extends ChangeNotifier {
     unawaited(NapNotifications.instance.onNapStarted(_running!));
   }
 
+  /// Ends the running nap and logs it once. `_running` is cleared before any
+  /// await, so a second tap / notification action can't log it twice.
   Future<void> stop({String? note}) async {
     final running = _running;
-    if (running == null) return;
-    final finished = running.copyWith(endTime: DateTime.now(), note: note);
-    await NapStorage.addSession(finished);
+    if (running == null || _stopping) return;
+    _stopping = true;
     _running = null;
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(_kRunning);
     notifyListeners();
+    var logged = false;
+    try {
+      final finished = running.copyWith(endTime: DateTime.now(), note: note);
+      await NapStorage.addSession(finished);
+      logged = true;
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove(_kRunning);
+    } catch (e) {
+      debugPrint('NapTimerService: could not stop nap: $e');
+      if (!logged) {
+        // Couldn't log it: keep the nap running (it's still persisted) so
+        // the user can try again rather than silently losing it.
+        _running ??= running;
+        notifyListeners();
+        return;
+      }
+    } finally {
+      _stopping = false;
+    }
     unawaited(NapNotifications.instance.cancelAll());
+  }
+
+  /// Re-schedules the running nap's alarm, e.g. after exact-alarm permission
+  /// was granted so it fires on time.
+  Future<void> rescheduleAlarm() async {
+    final running = _running;
+    if (running == null) return;
+    await NapNotifications.instance.reschedule(running);
+  }
+
+  /// Forgets the in-memory nap (used on logout / account deletion, after
+  /// local storage is wiped) and cancels its notifications.
+  Future<void> resetInMemory() async {
+    _running = null;
+    _stopping = false;
+    notifyListeners();
+    await NapNotifications.instance.cancelAll();
   }
 }

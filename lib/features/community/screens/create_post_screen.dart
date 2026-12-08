@@ -5,6 +5,7 @@ import 'package:natal_iq/core/theme/app_theme.dart';
 import 'package:natal_iq/core/widgets/mobile_shell.dart';
 import 'package:natal_iq/features/community/models/community.dart';
 import 'package:natal_iq/features/community/services/community_service.dart';
+import 'package:natal_iq/features/community/widgets/moderation.dart';
 
 class CreatePostScreen extends StatefulWidget {
   final String communityId;
@@ -18,6 +19,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
   final _controller = TextEditingController();
   bool _submitting = false;
   String? _error;
+  late final Stream<Community?> _community = CommunityService.watchCommunity(widget.communityId);
 
   @override
   void dispose() {
@@ -33,6 +35,10 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
       _error = null;
     });
     try {
+      if (!await ensureGuidelinesAccepted(context)) {
+        if (mounted) setState(() => _submitting = false);
+        return;
+      }
       await CommunityService.createPost(communityId: widget.communityId, body: body);
       if (!mounted) return;
       context.pop();
@@ -48,9 +54,17 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<Community?>(
-      stream: CommunityService.watchCommunity(widget.communityId),
+      stream: _community,
       builder: (context, snapshot) {
         final community = snapshot.data;
+        final missing =
+            snapshot.connectionState == ConnectionState.active && !snapshot.hasError && community == null;
+        if (missing) {
+          return const MobileShell(
+            title: 'New post',
+            child: CommunityUnavailableState(message: 'This community is no longer available.'),
+          );
+        }
         return MobileShell(
           title: 'New post',
           subtitle: community != null ? 'Posting in ${community.name}' : 'Share with the community',
@@ -71,9 +85,11 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                     autofocus: true,
                     minLines: 5,
                     maxLines: 10,
+                    maxLength: kMaxPostLength,
                     style: sansFont(fontSize: 14),
                     decoration: InputDecoration(
                       border: InputBorder.none,
+                      counterStyle: sansFont(fontSize: 11, color: AppColors.mutedForeground),
                       hintText: "What's on your mind? Ask a question or share an update…",
                       hintStyle: sansFont(fontSize: 14, color: AppColors.mutedForeground),
                     ),

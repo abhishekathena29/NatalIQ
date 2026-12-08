@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import 'package:natal_iq/core/services/local_notifications.dart';
 import 'package:natal_iq/core/theme/app_theme.dart';
 import 'package:natal_iq/core/widgets/common.dart';
 import 'package:natal_iq/core/widgets/mobile_shell.dart';
@@ -23,29 +24,96 @@ class RemindersScreen extends StatefulWidget {
   State<RemindersScreen> createState() => _RemindersScreenState();
 }
 
-class _RemindersScreenState extends State<RemindersScreen> {
+class _RemindersScreenState extends State<RemindersScreen> with WidgetsBindingObserver {
   List<Reminder>? _reminders;
+
+  /// True when at least one reminder is on but the OS blocks notifications.
+  bool _notificationsBlocked = false;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _load();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // The user may have changed notification settings while away.
+    if (state == AppLifecycleState.resumed) _load();
   }
 
   Future<void> _load() async {
     final reminders = await ReminderStorage.load();
-    if (mounted) setState(() => _reminders = reminders);
+    final anyOn = reminders.any((r) => r.enabled);
+    final blocked = anyOn && !await LocalNotifications.instance.areNotificationsEnabled();
+    if (!mounted) return;
+    setState(() {
+      _reminders = reminders;
+      _notificationsBlocked = blocked;
+    });
   }
 
-  Future<void> _save(Reminder reminder) async {
+  /// Saves and (re)schedules [reminder]. When it's on but notifications
+  /// aren't allowed, it's saved as paused and the user is told why.
+  Future<void> _save(Reminder reminder, {bool askPermission = false}) async {
     await ReminderStorage.upsert(reminder);
-    await ReminderNotifications.instance.sync(reminder);
+    final ok = await ReminderNotifications.instance.sync(reminder, askPermission: askPermission);
+    if (!ok && reminder.enabled) {
+      await ReminderStorage.upsert(reminder.copyWith(enabled: false));
+      _showBlockedSnack(reminder);
+    }
     await _load();
   }
 
-  Future<void> _delete(Reminder reminder) async {
+  void _showBlockedSnack(Reminder reminder) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+        duration: const Duration(seconds: 8),
+        content: const Text(
+          'Notifications are off for Natal IQ, so this reminder is saved but paused. '
+          'Allow notifications in your phone’s Settings → Apps → Natal IQ → Notifications, then switch it on.',
+        ),
+        action: SnackBarAction(
+          label: 'Try again',
+          onPressed: () => _save(reminder.copyWith(enabled: true), askPermission: true),
+        ),
+      ));
+  }
+
+  Future<void> _delete(Reminder reminder, {bool offerUndo = false}) async {
     await ReminderNotifications.instance.cancel(reminder);
     await ReminderStorage.delete(reminder.id);
+    await _load();
+    if (!offerUndo || !mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+        content: Text('Deleted “${reminder.label}”'),
+        action: SnackBarAction(label: 'Undo', onPressed: () => _save(reminder)),
+      ));
+  }
+
+  Future<void> _retryPermission() async {
+    final allowed = await LocalNotifications.instance.ensurePermission(force: true);
+    if (!mounted) return;
+    if (allowed) {
+      for (final r in _reminders ?? const <Reminder>[]) {
+        if (r.enabled) await ReminderNotifications.instance.sync(r);
+      }
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: Text('Please allow notifications in your phone’s Settings → Apps → Natal IQ → Notifications.'),
+      ));
+    }
     await _load();
   }
 
@@ -59,9 +127,9 @@ class _RemindersScreenState extends State<RemindersScreen> {
     );
     if (result == null) return;
     if (result.delete && existing != null) {
-      await _delete(existing);
+      await _delete(existing, offerUndo: true);
     } else if (result.reminder != null) {
-      await _save(result.reminder!);
+      await _save(result.reminder!, askPermission: result.reminder!.enabled);
     }
   }
 
@@ -76,6 +144,25 @@ class _RemindersScreenState extends State<RemindersScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (_notificationsBlocked)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: AppCard(
+                  onTap: _retryPermission,
+                  child: Row(
+                    children: [
+                      const Icon(LucideIcons.bellOff, size: 18, color: AppColors.destructive),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          'Notifications are off for Natal IQ, so reminders won’t appear. Tap to allow, or turn them on in your phone’s Settings.',
+                          style: sansFont(fontSize: 12, height: 1.4),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             if (reminders == null)
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 40),
@@ -99,7 +186,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
                       key: ValueKey(r.id),
                       direction: DismissDirection.endToStart,
                       confirmDismiss: (_) async {
-                        await _delete(r);
+                        await _delete(r, offerUndo: true);
                         return false;
                       },
                       background: Container(
@@ -121,14 +208,14 @@ class _RemindersScreenState extends State<RemindersScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(r.label, style: sansFont(fontSize: 14, fontWeight: FontWeight.w700)),
+                                  Text(r.label, maxLines: 2, overflow: TextOverflow.ellipsis, style: sansFont(fontSize: 14, fontWeight: FontWeight.w700)),
                                   Text('Every day · ${r.time.format(context)}', style: sansFont(fontSize: 11, color: AppColors.mutedForeground)),
                                 ],
                               ),
                             ),
                             _ReminderSwitch(
                               on: r.enabled,
-                              onChanged: () => _save(r.copyWith(enabled: !r.enabled)),
+                              onChanged: () => _save(r.copyWith(enabled: !r.enabled), askPermission: !r.enabled),
                             ),
                           ],
                         ),
@@ -221,7 +308,15 @@ class _ReminderEditorState extends State<_ReminderEditor> {
   Widget build(BuildContext context) {
     final isEdit = widget.existing != null;
     return Padding(
-      padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + MediaQuery.of(context).viewInsets.bottom),
+      padding: EdgeInsets.fromLTRB(
+        20,
+        20,
+        20,
+        20 +
+            (MediaQuery.viewInsetsOf(context).bottom > 0
+                ? MediaQuery.viewInsetsOf(context).bottom
+                : MediaQuery.viewPaddingOf(context).bottom),
+      ),
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -354,8 +449,15 @@ class _ReminderSwitch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    // Visual stays 44×24; the padding grows the hit area to 48×48.
+    return Semantics(
+      toggled: on,
+      button: true,
+      child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
       onTap: onChanged,
+      child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 12),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         width: 44,
@@ -379,6 +481,8 @@ class _ReminderSwitch extends StatelessWidget {
             ),
           ),
         ),
+      ),
+      ),
       ),
     );
   }

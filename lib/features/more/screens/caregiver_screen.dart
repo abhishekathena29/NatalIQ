@@ -3,17 +3,30 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import 'package:natal_iq/core/theme/app_theme.dart';
+import 'package:natal_iq/features/auth/services/auth_service.dart';
 import 'package:natal_iq/core/widgets/mobile_shell.dart';
 
 class CaregiverScreen extends StatelessWidget {
   const CaregiverScreen({super.key});
 
+  /// Trimester-level guidance for the "What to expect" card.
+  static String _expectFor(int? week) {
+    if (week == null) {
+      return 'Every week brings changes. Ask how she’s feeling, help with everyday chores, and go to appointments together when you can.';
+    }
+    if (week <= 13) {
+      return 'Early pregnancy often brings nausea and deep tiredness. Keep easy snacks handy, take over cooking if smells bother her, and protect her rest.';
+    }
+    if (week <= 27) {
+      return 'Energy often returns, but back aches and mild swelling are common. Offer to help with chores that involve standing long, and join scan appointments if you can.';
+    }
+    if (week <= 36) {
+      return 'Sleep gets harder and she may feel heavy or breathless. Help prepare the hospital bag, plan the route to the hospital, and share the load at home.';
+    }
+    return 'Baby could arrive any time now. Keep your phone charged and nearby, know the signs of labour, and have the hospital bag and route ready.';
+  }
+
   static const _tips = [
-    (
-      icon: LucideIcons.calendar,
-      title: 'Week 22 · What to expect',
-      body: 'She may feel back aches and mild swelling. Offer to help with chores that involve standing long.',
-    ),
     (
       icon: LucideIcons.messageCircleHeart,
       title: "Ask, don't assume",
@@ -28,6 +41,18 @@ class CaregiverScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final week = AuthService.instance.onboarding?.currentWeek;
+    final tips = [
+      (
+        icon: LucideIcons.calendar,
+        title: week == null ? 'What to expect' : 'Week $week · What to expect',
+        body: _expectFor(week),
+      ),
+      ..._tips,
+    ];
+    final starter = week == null
+        ? 'How can I best support my pregnant partner right now?'
+        : 'My partner is $week weeks pregnant. How can I best support her this week?';
     return MobileShell(
       title: 'Caregiver mode',
       subtitle: 'Supporting her, gently',
@@ -58,7 +83,7 @@ class CaregiverScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
-            ..._tips.map((t) => Padding(
+            ...tips.map((t) => Padding(
                   padding: const EdgeInsets.only(bottom: 12),
                   child: Container(
                     padding: const EdgeInsets.all(16),
@@ -94,7 +119,7 @@ class CaregiverScreen extends StatelessWidget {
                 )),
             InkWell(
               borderRadius: BorderRadius.circular(AppRadius.x2l),
-              onTap: () => context.go('/chat'),
+              onTap: () => context.push('/chat?q=${Uri.encodeComponent(starter)}&mode=caregiver'),
               child: Container(
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(vertical: 14),

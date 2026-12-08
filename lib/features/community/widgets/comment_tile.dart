@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:natal_iq/core/theme/app_theme.dart';
 import 'package:natal_iq/core/widgets/common.dart';
 import 'package:natal_iq/features/community/models/community_comment.dart';
+import 'package:natal_iq/features/community/widgets/moderation.dart';
 
 /// Single comment or reply row. Replies (comment.isReply) are indented and
 /// never offer their own "Reply" action, capping threads at 2 levels.
@@ -10,7 +11,10 @@ class CommentTile extends StatelessWidget {
   final CommunityComment comment;
   final VoidCallback? onReply;
 
-  const CommentTile({super.key, required this.comment, this.onReply});
+  /// Community the parent post lives in (for reports).
+  final String communityId;
+
+  const CommentTile({super.key, required this.comment, required this.communityId, this.onReply});
 
   @override
   Widget build(BuildContext context) {
@@ -29,8 +33,31 @@ class CommentTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(comment.authorName, style: sansFont(fontSize: 12, fontWeight: FontWeight.w700)),
-                const SizedBox(height: 2),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        comment.authorName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: sansFont(fontSize: 12, fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                    SizedBox(
+                      width: 28,
+                      height: 24,
+                      child: ContentActionsButton(
+                        type: 'comment',
+                        targetId: comment.id,
+                        postId: comment.postId,
+                        communityId: communityId,
+                        authorUid: comment.authorUid,
+                        authorName: comment.authorName,
+                        iconSize: 14,
+                      ),
+                    ),
+                  ],
+                ),
                 Text(comment.body, style: sansFont(fontSize: 13, height: 1.4)),
                 if (!comment.isReply && onReply != null) ...[
                   const SizedBox(height: 4),

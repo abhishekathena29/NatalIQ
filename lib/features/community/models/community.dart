@@ -6,6 +6,10 @@ import 'package:natal_iq/core/theme/app_theme.dart';
 /// asking the creator to pick an icon/colour.
 const _tones = [AppTone.blush, AppTone.peach, AppTone.sage];
 
+/// `creatorUid` of app-owned communities (e.g. General), which no user may
+/// manage as creator.
+const kSystemCreatorUid = 'system';
+
 AppTone toneForCommunity(String id) => _tones[id.hashCode.abs() % _tones.length];
 
 class Community {

@@ -21,9 +21,21 @@ class _JoinButtonState extends State<JoinButton> {
   Future<void> _toggle({required bool joined}) async {
     if (_busy) return;
     if (joined && !await confirmLeaveCommunity(context, widget.communityName)) return;
+    if (!mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
     setState(() => _busy = true);
     try {
       await CommunityService.toggleMembership(widget.communityId);
+    } catch (_) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(
+              joined ? "Couldn't leave right now. Please try again." : "Couldn't join right now. Please try again.",
+            ),
+          ),
+        );
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -35,24 +47,33 @@ class _JoinButtonState extends State<JoinButton> {
       stream: CommunityService.watchIsMember(widget.communityId),
       builder: (context, snapshot) {
         final joined = snapshot.data ?? false;
-        return SizedBox(
-          height: 32,
+        // minHeight (not a fixed height) so the label can grow with the
+        // system text scale instead of clipping.
+        return ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 32),
           child: joined
               ? OutlinedButton(
                   onPressed: _busy ? null : () => _toggle(joined: true),
                   style: OutlinedButton.styleFrom(
                     side: const BorderSide(color: AppColors.border),
-                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                    minimumSize: const Size(0, 32),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
                   ),
-                  child: Text('Joined', style: sansFont(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.foreground)),
+                  child: Text(
+                    'Joined',
+                    style: sansFont(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.foreground),
+                  ),
                 )
               : ElevatedButton(
                   onPressed: _busy ? null : () => _toggle(joined: false),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
                     foregroundColor: AppColors.primaryForeground,
-                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                    minimumSize: const Size(0, 32),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
                   ),
                   child: Text('Join', style: sansFont(fontSize: 12, fontWeight: FontWeight.w700)),
@@ -75,10 +96,16 @@ Future<bool> confirmLeaveCommunity(BuildContext context, String? name) async {
         style: sansFont(fontSize: 13, color: AppColors.mutedForeground),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text('Cancel', style: sansFont(fontWeight: FontWeight.w700))),
+        TextButton(
+          onPressed: () => Navigator.pop(ctx, false),
+          child: Text('Cancel', style: sansFont(fontWeight: FontWeight.w700)),
+        ),
         TextButton(
           onPressed: () => Navigator.pop(ctx, true),
-          child: Text('Leave', style: sansFont(fontWeight: FontWeight.w700, color: AppColors.destructive)),
+          child: Text(
+            'Leave',
+            style: sansFont(fontWeight: FontWeight.w700, color: AppColors.destructive),
+          ),
         ),
       ],
     ),
